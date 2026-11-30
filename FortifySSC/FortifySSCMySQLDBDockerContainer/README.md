@@ -1,4 +1,4 @@
-# 🛢️ FortifySSCMySQLDBDockerContainer (Fortify SSC MySQL Database Docker Container)
+# <img width="25" height="25" alt="image" src="https://www.citypng.com/public/uploads/preview/hd-mysql-dolphin-logo-sign-symbol-png-701751694771793vkktlflenp.png" /> FortifySSCMySQLDBDockerContainer (Fortify SSC MySQL Database Docker Container)
 
 This directory contains the complete setup and configuration scripts for **Fortify SSC’s MySQL Database Docker Containers**, used to host and manage the **Fortify Software Security Center (SSC)** database in isolated and reproducible environments.
 
