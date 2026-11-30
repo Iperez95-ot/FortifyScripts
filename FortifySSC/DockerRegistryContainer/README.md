@@ -1,4 +1,4 @@
-# 🐳 DockerRegistryContainer (Custom Docker Private Registry)
+# <img width="25" height="25" alt="image" src="https://www.svgrepo.com/show/353659/docker-icon.svg" /> DockerRegistryContainer (Custom Docker Private Registry)
 
 This directory contains the configuration files, certificates, and management scripts used to deploy and maintain the **private Docker Registry** that stores Fortify-related docker container images.
 
