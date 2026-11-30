@@ -44,7 +44,7 @@ Before using the scripts, ensure you have:
 
 - 🖥️ A **fully functional Linux Server** with:
   - 🌐 **Internet connection**.
-  - 🪟 **Graphical User Interface (GUI)**.
+  - 📺 **Graphical User Interface (GUI)**.
   - 🔑 **SSH access**.
 - 🌍 Any **web browser** installed.
 - 🐳 **Docker** properly installed and running.
