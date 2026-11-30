@@ -1,4 +1,4 @@
-# 🔒 Tomcat10SSLConfig (Fortify SSC Tomcat 10.x SSL Configuration Script)
+# <img width="25" height="25" alt="image" src="https://uxwing.com/wp-content/themes/uxwing/download/editing-user-action/padlock-icon.png" /> Tomcat10SSLConfig (Fortify SSC Tomcat 10.x SSL Configuration Script)
 
 This script automates the process of **configuring Secure Sockets Layer (SSL)** for an **Apache Tomcat 10.x** instance running the **OpenText Application Security (Fortify SSC)** web application on a Linux system.
 It creates and applies self-signed SSL certificates, updates Tomcat configuration files, modifies Fortify SSC settings, and ensures the service runs securely over HTTPS.
