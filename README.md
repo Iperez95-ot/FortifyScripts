@@ -59,7 +59,7 @@ Before using the scripts, ensure you have:
 - [<img width="25" height="25" alt="image" src="https://companieslogo.com/img/orig/MFGP-1d9cbb74.png?t=1720244492" /> NetIQ eDirectory documentation](https://www.netiq.com/documentation/edirectory/)
 - [<img width="25" height="25" alt="image" src="https://fortifyvsts.gallerycdn.vsassets.io/extensions/fortifyvsts/fortify-code-security/26.4.0/1789578007495/Microsoft.VisualStudio.Services.Icons.Default" /> OpenText eDirectory documentation](https://docs.microfocus.com/doc/40/25.4/home)
 - [<img width="25" height="25" alt="image" src="https://companieslogo.com/img/orig/MFGP-1d9cbb74.png?t=1720244492" /> NetIQ IdentityConsole documentation](https://www.netiq.com/documentation/identity-console/)
-- [<img width="25" height="25" alt="image" src="https://media.licdn.com/dms/image/v2/C4E0BAQGybGsDdJukLw/company-logo_400_400/company-logo_400_400/0/1631320099545?e=1797465600&v=beta&t=YahRRfCp60zh6Q1I8CMFmvNOfAUzuO7HakFDLpIQigw" /> OpenText IdentityConsole documentation](https://docs.microfocus.com/doc/29/25.4/home)
+- [<img width="25" height="25" alt="image" src="https://fortifyvsts.gallerycdn.vsassets.io/extensions/fortifyvsts/fortify-code-security/26.4.0/1789578007495/Microsoft.VisualStudio.Services.Icons.Default" /> OpenText IdentityConsole documentation](https://docs.microfocus.com/doc/29/25.4/home)
 
 ---
 
