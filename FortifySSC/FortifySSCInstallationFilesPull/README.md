@@ -1,4 +1,4 @@
-# 📦 FortifySSCInstallationFilesPull (Fortify SSC Installation/Binary Files Retrieval Script)
+# <img width="45" height="25" alt="image" src="https://1000logos.net/wp-content/uploads/2023/01/OneDrive-logo.png" /> FortifySSCInstallationFilesPull (Fortify SSC Installation/Binary Files Retrieval Script)
 
 This Bash script automates the process of **pulling Fortify SSC On-Premise standalone installation files** from the **OT-Latam OneDrive** storage into a Linux system.
 It ensures the **backup** and **installation directories** are properly created and synchronized for a specific Fortify SSC version.
