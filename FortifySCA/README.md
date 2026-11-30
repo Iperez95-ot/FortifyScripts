@@ -1,4 +1,4 @@
-# 🛡️ FortifySCA Automation Scripts
+# <img width="25" height="25" alt="image" src="https://github.com/user-attachments/assets/d10482ad-8bff-452f-a65f-9882c5bceed3" /> FortifySCA Automation Scripts
 
 A collection of Linux automation scripts for installing, configuring, and managing **Fortify Static Code Analyzer (SCA)**/**OpenText Application Security Testing (SAST)**, 
 and all required DevSecOps dependencies and runtimes.
