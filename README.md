@@ -13,6 +13,10 @@ A collection of automation scripts designed to simplify and optimize the **insta
 
 These scripts automate key DevSecOps and infrastructure activities such as:
 
+## ⚡ Overview
+
+These scripts automate key DevSecOps and infrastructure activities such as:
+
 - ☕ **Installing Java** (any version required for the Fortify release version you are going to install/upgrade).
 - 🪄 **Installing Helm** (latest version).
 - 🔒 **Installing, configuring (Service, SSL & memory) for Apache Tomcat (9 or 10)** for Fortify SSC deploy on it.
@@ -25,8 +29,16 @@ These scripts automate key DevSecOps and infrastructure activities such as:
 - 📦 **Deploying a Private Docker Registry** to storage Fortify Lab server related Docker Images.
   - [FrontEnd (Joxit UI)](https://github.com/Joxit/docker-registry-ui)  
   - [BackEnd (Docker Hub Registry)](https://hub.docker.com/_/registry)
-- 🐳 **Pulling all Fortify Docker Images** from **Fortify Docker Hub** into the **Private Docker Registry**
+- 🐳 **Pulling all Fortify Docker Images** from **Fortify Docker Hub** into the **Private Docker Registry**.
 - ⌨️ **Installing Fortify Command Line Interface (FCLI)** latest version in a Linux system.
+- 🛠️ **Installing/updating Debricked CLI** (latest version) on a Linux system.
+- 🧰 **Installing Dev Tools** (compilers, programming languages, databases, Android SDK, Terraform, Docker, build tools, and frameworks) on a Linux system.
+- 🟣 **Installing .NET (6 Runtime, 8 SDK, or 10 SDK)** and creating the **Fortify SCA / OpenText Static Application Security Testing & OpenText Application Security Tools** backup and installation directories.
+- 🔗 **Configuring global symlinks** in `/usr/local/bin` for **Fortify SCA / OpenText Static Application Security Testing & OpenText Application Security Tools**.
+- ☁️ **Pulling Fortify SCA / OpenText Static Application Security Testing & Tools** On-Premise standalone installation files from **OneDrive**.
+- 🔐 **Applying the Fortify SSC SSL Certificate** to the **Fortify SCA / OpenText Static Application Security Testing & OpenText Application Security Tools Java Keystores (`cacerts`)** and the Linux system CA trust store.
+- 🧪 **Setting up insecure sample projects** (Fortify `basic`/`advanced` samples and vulnerable GitHub repositories) for **Fortify SCA & Debricked** testing.
+- 🐳 **Deploying Fortify ScanCentral SAST Controller (SCC SAST)** in a **Docker Container**.
 
 ---
 
