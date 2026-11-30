@@ -1,4 +1,4 @@
-# 🔌 FortifySSCAPIScripts (Fortify SSC API scripts)
+# <img width="25" height="25" alt="image" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/swagger.svg" /> FortifySSCAPIScripts (Fortify SSC API scripts)
 
 A centralized collection of automation scripts for interacting with Fortify Software Security Center (SSC) via the REST API. This repository contains operational, administrative, and DevSecOps automation utilities designed for enterprise environments.
 
