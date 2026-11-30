@@ -14,7 +14,7 @@ A collection of automation scripts designed to simplify and optimize the **insta
 These scripts automate key DevSecOps and infrastructure activities such as:
 
 - <img width="25" height="25" alt="image" src="https://cdn-icons-png.flaticon.com/512/226/226777.png" /> **Installing Java** (any version required for the Fortify release version you are going to install/upgrade).
-- <img width="25" height="25" alt="image" src="https://avatars.githubusercontent.com/u/15859888?s=60&v=4" /> **Installing Helm** (latest version).
+- <img width="25" height="25" alt="image" src="https://helm.sh/img/helm.svg" /> Helm **Installing Helm** (latest version).
 - <img width="25" height="25" alt="image" src="https://uxwing.com/wp-content/themes/uxwing/download/editing-user-action/padlock-icon.png" /> **Installing, configuring (Service, SSL & memory) for Apache Tomcat (9 or 10)** for Fortify SSC deploy on it.
 - <img width="25" height="25" alt="image" src="https://www.citypng.com/public/uploads/preview/hd-mysql-dolphin-logo-sign-symbol-png-701751694771793vkktlflenp.png" /> **Installing MySQL 8.0 Client** on a Linux system.
 - <img width="25" height="25" alt="image" src="https://www.citypng.com/public/uploads/preview/hd-mysql-dolphin-logo-sign-symbol-png-701751694771793vkktlflenp.png" /> **Creating a MySQL Server Docker Container** to host the **Fortify SSC database**.
