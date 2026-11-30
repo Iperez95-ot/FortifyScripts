@@ -1,4 +1,4 @@
-# <img width="25" height="25" alt="image" src="https://en.wikipedia.org/wiki/Java_%28programming_language%29#/media/File:Java_programming_language_logo.svg" /> JavaInstaller (Java OpenJDK 17 & 21 Installers)
+# <img width="25" height="25" alt="image" src="https://cdn-icons-png.flaticon.com/512/226/226777.png" /> JavaInstaller (Java OpenJDK 17 & 21 Installers)
 
 A pair of Bash scripts that automate installing **Java OpenJDK 17** or **Java OpenJDK 21** (runtime + development kit) and 
 configuring the system-wide `JAVA_HOME` environment variable on RHEL-based Linux systems.
