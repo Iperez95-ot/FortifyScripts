@@ -1,6 +1,6 @@
 # <img width="25" height="25" alt="image" src="https://github.com/user-attachments/assets/d10482ad-8bff-452f-a65f-9882c5bceed3" /> FortifySSC Automation Scripts
 
-A collection of Linux, Docker, and REST API automation scripts for provisioning, configuring, securing, and managing **Fortify Software Security Center (SSC)** along with its supporting databases, 
+A collection of Linux, Docker, and REST API automation scripts for provisioning, configuring, securing, and managing **Fortify Software Security Center (SSC)/OpenText Application Security** along with its supporting databases, 
 application servers, LDAP directory services, and container/Kubernetes infrastructure. 
 
 ---
