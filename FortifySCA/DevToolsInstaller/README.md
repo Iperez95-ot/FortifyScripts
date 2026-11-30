@@ -1,4 +1,4 @@
-# <img width="25" height="25" alt="image" src="https://www.svgrepo.com/show/311475/window-dev-tools.svg" /> DevToolsInstaller (Linux Dev Tools Installer)
+# <img width="25" height="25" alt="image" src="https://www.svgrepo.com/show/295412/development-web-development.svg" /> DevToolsInstaller (Linux Dev Tools Installer)
 
 An all-in-one Bash provisioning script that installs and configures **compilers, programming languages, databases, build tools, mobile SDKs, 
 containerization, and frameworks** on `x86_64` RHEL-based Linux systems.
