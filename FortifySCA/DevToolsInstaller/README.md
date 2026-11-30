@@ -1,4 +1,4 @@
-# 🧰 Linux Dev Tools Installer
+# 🧰 DevToolsInstaller (Linux Dev Tools Installer)
 
 An all-in-one Bash provisioning script that installs and configures **compilers, programming languages, databases, build tools, mobile SDKs, 
 containerization, and frameworks** on `x86_64` RHEL-based Linux systems.
