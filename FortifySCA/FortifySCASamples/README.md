@@ -1,4 +1,4 @@
-# 🧪 Fortify & Debricked Sample Projects Setup
+# 🧪 FortifySCASamples (Fortify & Debricked Sample Projects Setup)
 
 A Bash script that provisions a centralized workspace of **intentionally vulnerable sample applications** 
 for testing **Fortify Static Code Analyzer (SCA)**, **OpenText Application Security Testing (SAST)**, and **Debricked** across multiple languages and frameworks.
