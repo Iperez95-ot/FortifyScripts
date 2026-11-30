@@ -1,4 +1,4 @@
-# <img width="25" height="25" alt="image" src="https://1000logos.net/wp-content/uploads/2023/01/OneDrive-logo.png" /> FortifySCA&ToolsInstallationFiles (Fortify SCA & OpenText SAST OneDrive Files Puller)
+# <img width="45" height="25" alt="image" src="https://1000logos.net/wp-content/uploads/2023/01/OneDrive-logo.png" /> FortifySCA&ToolsInstallationFiles (Fortify SCA & OpenText SAST OneDrive Files Puller)
 
 A Bash script that downloads On-Premise standalone installation files for **Fortify Static Code Analyzer (SCA)** / **OpenText Application Security Testing (SAST)** 
 and **Tools** from **OT-Latam OneDrive** using `rclone`, prepares local backup and installation directories, and sets executable permissions on `.run` installers.
