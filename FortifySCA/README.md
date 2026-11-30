@@ -13,8 +13,8 @@ and all required DevSecOps dependencies and runtimes.
 | 🧰 [**DevToolsInstaller**](./DevToolsInstaller) | Installs compilers (`gcc`/`g++`), programming languages, databases (PostgreSQL, MySQL, MongoDB, SQLite), Android SDK/CLI, Terraform, Docker, and build tools/frameworks. |
 | 🟣 [**DotNETInstaller**](./DotNETInstaller) | Installs **.NET 6 Runtime**, **.NET 8 SDK**, or **.NET 10 SDK** and provisions the Fortify SCA / OpenText AST backup and installation directories. |
 | 🖥️ [**FCLIInstaller**](./FCLIInstaller) | Installs or updates **Fortify Command Line Interface (FCLI)** to the latest version on Linux. |
-| 🔗 [**FortifySCA&ToolsConfig**](./FortifySCA%26ToolsConfig) | Configures global symbolic links in `/usr/local/bin` for **Fortify SCA / OpenText AST Application and Tools**. |
-| ☁️ [**FortifySCA&ToolsInstallationFilesPull**](./FortifySCA%26ToolsInstallationFilesPull) | Pulls On-Premise standalone installation files for **Fortify SCA / OpenText AST and Tools** from **OT-Latam OneDrive** using `rclone`. |
+| 🔗 [**FortifySCA&ToolsConfig**](./FortifySCA%26ToolsConfig) | Configures global symbolic links in `/usr/local/bin` for **Fortify SCA / OpenText SAST Application and Tools**. |
+| ☁️ [**FortifySCA&ToolsInstallationFilesPull**](./FortifySCA%26ToolsInstallationFilesPull) | Pulls On-Premise standalone installation files for **Fortify SCA / OpenText SAST and Tools** from **OT-Latam OneDrive** using `rclone`. |
 | 🔐 [**FortifySCASSLConfig**](./FortifySCASSLConfig) | Pulls the **Fortify SSC SSL certificate**, imports it into the Fortify SCA / Tools Java Keystores (`cacerts`), and registers it in the system CA trust store. |
 | 🧪 [**FortifySCASamples**](./FortifySCASamples) | Sets up the insecure sample projects workspace (`basic`, `advanced`, and 60+ GitHub vulnerable repos) for **Fortify SCA** and **Debricked** testing. |
 | 🐳 [**FortifySCCDockerContainer/docker_management_scripts**](./FortifySCCDockerContainer/docker_management_scripts) | Docker management scripts for **Fortify SSC** container deployment and operations. |
