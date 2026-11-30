@@ -13,28 +13,28 @@ A collection of automation scripts designed to simplify and optimize the **insta
 
 These scripts automate key DevSecOps and infrastructure activities such as:
 
-- ☕ **Installing Java** (any version required for the Fortify release version you are going to install/upgrade).
-- ☸️ **Installing Helm** (latest version).
-- 🔒 **Installing, configuring (Service, SSL & memory) for Apache Tomcat (9 or 10)** for Fortify SSC deploy on it.
-- 🐬 **Installing MySQL 8.0 Client** on a Linux system.
-- 🛢️ **Creating a MySQL Server Docker Container** to host the **Fortify SSC database**.
-- 🗂️ **Creating an OpenText eDirectory Docker Container** for **LDAP authentication to Fortify SSC**.
+- <img width="25" height="25" alt="image" src="https://cdn-icons-png.flaticon.com/512/226/226777.png" /> **Installing Java** (any version required for the Fortify release version you are going to install/upgrade).
+- <img width="25" height="25" alt="image" src="https://avatars.githubusercontent.com/u/15859888?s=60&v=4" /> **Installing Helm** (latest version).
+- <img width="25" height="25" alt="image" src="https://uxwing.com/wp-content/themes/uxwing/download/editing-user-action/padlock-icon.png" /> **Installing, configuring (Service, SSL & memory) for Apache Tomcat (9 or 10)** for Fortify SSC deploy on it.
+- <img width="25" height="25" alt="image" src="https://www.citypng.com/public/uploads/preview/hd-mysql-dolphin-logo-sign-symbol-png-701751694771793vkktlflenp.png" /> **Installing MySQL 8.0 Client** on a Linux system.
+- <img width="25" height="25" alt="image" src="https://www.citypng.com/public/uploads/preview/hd-mysql-dolphin-logo-sign-symbol-png-701751694771793vkktlflenp.png" /> **Creating a MySQL Server Docker Container** to host the **Fortify SSC database**.
+- <img width="25" height="25" alt="image" src="https://media.licdn.com/dms/image/v2/C4E0BAQGybGsDdJukLw/company-logo_400_400/company-logo_400_400/0/1631320099545?e=1797465600&v=beta&t=YahRRfCp60zh6Q1I8CMFmvNOfAUzuO7HakFDLpIQigw" /> **Creating an OpenText eDirectory Docker Container** for **LDAP authentication to Fortify SSC**.
 - 🌐 **Creating an OpenText eDirectory API Docker Containers** providing **API REST and LDAP endpoints to the eDirectory Docker Container**.
-- 🖥️ **Creating an OpenText IdentityConsole Docker Container** to manage **directory data of the eDirectory Docker Container**.
-- ☁️ **Pulling the binary installation files from an OneDrive backup Sharepoint** from Fortfy SSC, eDirectory and IdentityConsole.
-- 📦 **Deploying a Private Docker Registry** to storage Fortify Lab server related Docker Images.
+- <img width="25" height="25" alt="image" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/swagger.svg" /> **Creating an OpenText IdentityConsole Docker Container** to manage **directory data of the eDirectory Docker Container**.
+- <img width="45" height="25" alt="image" src="https://1000logos.net/wp-content/uploads/2023/01/OneDrive-logo.png" /> **Pulling the binary installation files from an OneDrive backup Sharepoint** from Fortfy SSC, eDirectory and IdentityConsole.
+- <img width="25" height="25" alt="image" src="https://www.svgrepo.com/show/353659/docker-icon.svg" /> **Deploying a Private Docker Registry** to storage Fortify Lab server related Docker Images.
   - [FrontEnd (Joxit UI)](https://github.com/Joxit/docker-registry-ui)  
   - [BackEnd (Docker Hub Registry)](https://hub.docker.com/_/registry)
-- 🐳 **Pulling all Fortify Docker Images** from **Fortify Docker Hub** into the **Private Docker Registry**.
-- ⌨️ **Installing Fortify Command Line Interface (FCLI)** latest version in a Linux system.
-- 🛠️ **Installing/updating Debricked CLI** (latest version) on a Linux system.
-- 🧰 **Installing Dev Tools** (compilers, programming languages, databases, Android SDK, Terraform, Docker, build tools, and frameworks) on a Linux system.
-- 🟣 **Installing .NET (6 Runtime, 8 SDK, or 10 SDK)** and creating the **Fortify SCA / OpenText Static Application Security Testing & OpenText Application Security Tools** backup and installation directories.
-- 🔗 **Configuring global symlinks** in `/usr/local/bin` for **Fortify SCA / OpenText Static Application Security Testing & OpenText Application Security Tools**.
-- ☁️ **Pulling Fortify SCA / OpenText Static Application Security Testing & Tools** On-Premise standalone installation files from **OneDrive**.
-- 🔐 **Applying the Fortify SSC SSL Certificate** to the **Fortify SCA / OpenText Static Application Security Testing & OpenText Application Security Tools Java Keystores (`cacerts`)** and the Linux system CA trust store.
-- 🧪 **Setting up insecure sample projects** (Fortify `basic`/`advanced` samples and vulnerable GitHub repositories) for **Fortify SCA & Debricked** testing.
-- 🐳 **Deploying Fortify ScanCentral SAST Controller (SCC SAST)** in a **Docker Container**.
+- <img width="25" height="25" alt="image" src="https://www.svgrepo.com/show/353659/docker-icon.svg" /> **Pulling all Fortify Docker Images** from **Fortify Docker Hub** into the **Private Docker Registry**.
+- <img width="25" height="25" alt="image" src="https://github.com/user-attachments/assets/d10482ad-8bff-452f-a65f-9882c5bceed3" /> **Installing Fortify Command Line Interface (FCLI)** latest version in a Linux system.
+- <img width="25" height="25" alt="image" src="https://github.com/debricked/cli/blob/main/assets/CLI_logo_1024.png" /> **Installing/updating Debricked CLI** (latest version) on a Linux system.
+- <img width="25" height="25" alt="image" src="https://www.svgrepo.com/show/295412/development-web-development.svg" /> **Installing Dev Tools** (compilers, programming languages, databases, Android SDK, Terraform, Docker, build tools, and frameworks) on a Linux system.
+- <img width="25" height="25" alt="image" src="https://upload.wikimedia.org/wikipedia/commons/7/7d/Microsoft_.NET_logo.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" /> **Installing .NET (6 Runtime, 8 SDK, or 10 SDK)** and creating the **Fortify SCA / OpenText Static Application Security Testing & OpenText Application Security Tools** backup and installation directories.
+- <img width="25" height="25" alt="image" src="https://www.iconsdb.com/icons/preview/green/link-xxl.png" /> **Configuring global symlinks** in `/usr/local/bin` for **Fortify SCA / OpenText Static Application Security Testing & OpenText Application Security Tools**.
+- <img width="45" height="25" alt="image" src="https://1000logos.net/wp-content/uploads/2023/01/OneDrive-logo.png" /> **Pulling Fortify SCA / OpenText Static Application Security Testing & Tools** On-Premise standalone installation files from **OneDrive**.
+- <img width="25" height="25" alt="image" src="https://uxwing.com/wp-content/themes/uxwing/download/editing-user-action/padlock-icon.png" /> **Applying the Fortify SSC SSL Certificate** to the **Fortify SCA / OpenText Static Application Security Testing & OpenText Application Security Tools Java Keystores (`cacerts`)** and the Linux system CA trust store.
+- <img width="25" height="25" alt="image" src="https://www.nicepng.com/png/full/13-131840_test-tubes-laboratory-tube-computer-icons-beaker-test.png" /> **Setting up insecure sample projects** (Fortify `basic`/`advanced` samples and vulnerable GitHub repositories) for **Fortify SCA & Debricked** testing.
+- <img width="25" height="25" alt="image" src="https://www.svgrepo.com/show/353659/docker-icon.svg" /> **Deploying Fortify ScanCentral SAST Controller (SCC SAST)** in a **Docker Container**.
 
 ---
 
