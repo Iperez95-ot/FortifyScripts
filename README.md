@@ -13,10 +13,6 @@ A collection of automation scripts designed to simplify and optimize the **insta
 
 These scripts automate key DevSecOps and infrastructure activities such as:
 
-## ⚡ Overview
-
-These scripts automate key DevSecOps and infrastructure activities such as:
-
 - ☕ **Installing Java** (any version required for the Fortify release version you are going to install/upgrade).
 - ☸️ **Installing Helm** (latest version).
 - 🔒 **Installing, configuring (Service, SSL & memory) for Apache Tomcat (9 or 10)** for Fortify SSC deploy on it.
