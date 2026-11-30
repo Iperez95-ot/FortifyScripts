@@ -66,7 +66,7 @@ Before using the scripts, ensure you have:
 
 ## 🤝 Support
 
-💬 For general assistance, please contact me at <img width="25" height="25" alt="image" src="https://zonalogo.com/assets/outlook-logo-png-svg.webp?asset=2784&w=240" /> [my email](mailto:iperez@ot-latam.com) to get tips and tricks from Fortify and usage of the scripts.
+💬 For general assistance, please contact me at <img width="15" height="15" alt="image" src="https://zonalogo.com/assets/outlook-logo-png-svg.webp?asset=2784&w=240" /> [my email](mailto:iperez@ot-latam.com) to get tips and tricks from Fortify and usage of the scripts.
  
 - 🆘 OpenText/OT-Latam customers can contact our [support team](https://portal.microfocus.com) for questions, enhancement requests and bug reports.
 - 🙋 You can also raise questions and issues through your OpenText/OT-Latam Fortify representative like Customer Success Manager or Technical Account Manager if applicable.
