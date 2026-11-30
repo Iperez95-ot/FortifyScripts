@@ -1,4 +1,4 @@
-# <img width="25" height="25" alt="image" src="https://miro.medium.com/v2/resize:fit:606/format:webp/1*nViWw5hFgS7l3vu1RkO3YA.png" /> HelmInstaller (Helm Installation Script)
+# <img width="35" height="35" alt="image" src="https://miro.medium.com/v2/resize:fit:606/format:webp/1*nViWw5hFgS7l3vu1RkO3YA.png" /> HelmInstaller (Helm Installation Script)
 
 This repository contains a **Bash script** to automatically install or update the **Helm Package Manager** (for Kubernetes) to its **latest available version** on a **Linux system**.
 The script dynamically fetches the latest Helm release from GitHub and ensures your system is up to date with minimal manual effort.
