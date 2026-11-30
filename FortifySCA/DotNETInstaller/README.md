@@ -1,4 +1,4 @@
-# 🟣 DotNETInstaller (.NET & Fortify SCA / OpenText SAST Setup Scripts)
+# <img width="25" height="25" alt="image" src="https://upload.wikimedia.org/wikipedia/commons/7/7d/Microsoft_.NET_logo.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" /> DotNETInstaller (.NET & Fortify SCA / OpenText SAST Setup Scripts)
 
 A suite of Bash scripts that automate installing the required **.NET Runtime or SDK** and 
 creating the **installer backup & working directory structures** for **Fortify Static Code Analyzer (SCA)** 
