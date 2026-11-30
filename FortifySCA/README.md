@@ -13,9 +13,9 @@ and all required DevSecOps dependencies and runtimes.
 | 🧰 [**DevToolsInstaller**](./DevToolsInstaller) | Installs compilers (`gcc`/`g++`), programming languages, databases (PostgreSQL, MySQL, MongoDB, SQLite), Android SDK/CLI, Terraform, Docker, and build tools/frameworks. |
 | 🟣 [**DotNETInstaller**](./DotNETInstaller) | Installs **.NET 6 Runtime**, **.NET 8 SDK**, or **.NET 10 SDK** and provisions the Fortify SCA / OpenText AST backup and installation directories. |
 | 🖥️ [**FCLIInstaller**](./FCLIInstaller) | Installs or updates **Fortify Command Line Interface (FCLI)** to the latest version on Linux. |
-| 🔗 [**FortifySCA&ToolsConfig**](./FortifySCA%26ToolsConfig) | Configures global symbolic links in `/usr/local/bin` for **Fortify SCA / OpenText SAST Application and Tools**. |
-| ☁️ [**FortifySCA&ToolsInstallationFilesPull**](./FortifySCA%26ToolsInstallationFilesPull) | Pulls On-Premise standalone installation files for **Fortify SCA / OpenText SAST and Tools** from **OT-Latam OneDrive** using `rclone`. |
-| 🔐 [**FortifySCASSLConfig**](./FortifySCASSLConfig) | Pulls the **Fortify SSC SSL certificate**, imports it into the Fortify SCA / Tools Java Keystores (`cacerts`), and registers it in the system CA trust store. |
+| 🔗 [**FortifySCA&ToolsConfig**](./FortifySCA%26ToolsConfig) | Configures global symbolic links in `/usr/local/bin` for **Fortify SCA/OpenText Application and OpenText Application Security Tools**. |
+| ☁️ [**FortifySCA&ToolsInstallationFilesPull**](./FortifySCA%26ToolsInstallationFilesPull) | Pulls On-Premise standalone installation files for **Fortify SCA/OpenText Application Security Testing and OpenText Application Security Tools** from **OT-Latam OneDrive** using `rclone`. |
+| 🔐 [**FortifySCASSLConfig**](./FortifySCASSLConfig) | Pulls the **Fortify SSC SSL certificate**, imports it into the Fortify SCA Application/Fortify SCA Tools Java Keystores (`cacerts`), and registers it in the system CA trust store. |
 | 🧪 [**FortifySCASamples**](./FortifySCASamples) | Sets up the insecure sample projects workspace (`basic`, `advanced`, and 60+ GitHub vulnerable repos) for **Fortify SCA** and **Debricked** testing. |
 | 🐳 [**FortifySCCDockerContainer/**](./FortifySCCDockerContainer) | Docker management scripts for **Fortify SSC** container deployment and operations. |
 | ☸️ [**HelmInstaller**](./HelmInstaller) | Installs or updates **Helm** (Kubernetes Package Manager) to the latest version on Linux `amd64`. |
@@ -27,14 +27,14 @@ and all required DevSecOps dependencies and runtimes.
 
 ## 🧭 Recommended Workflow Order
 
-If provisioning a fresh **Fortify SCA / OpenText sAST** environment, scripts are typically used in this order:
+If provisioning a fresh **Fortify SCA/OpenText Application Security Testing** environment, scripts are typically used in this order:
 
 1. **System Runtimes & Tools:**
    - ☕ `JavaInstaller` *(OpenJDK 17 or 21 depending on your Fortify release)*
    - 🟣 `DotNETInstaller` *(.NET 6, 8, or 10 + Fortify directories)*
    - 🧰 `DevToolsInstaller` *(installation of the most common compilers, build tools, languages, and databases for security scanning with Fortify)*
 2. **Fortify SCA & Tools Setup:**
-   - ☁️ `FortifySCA&ToolsInstallationFilesPull` *(download Fortifyt SCA installation files/`.run` installers from OneDrive)*
+   - ☁️ `FortifySCA&ToolsInstallationFilesPull` *(download Fortify SCA installation files/`.run` installers from OneDrive)*
    - 🔗 `FortifySCA&ToolsConfig` *(create global `/usr/local/bin` symlinks after installation of Fortify SCA)*
    - 🔐 `FortifySCASSLConfig` *(configuration of ssl certificates into the Fortify SCA keystores to trust the Fortify SSC SSL certificate)*
 3. **Application Server, Containers & Kubernetes:**
