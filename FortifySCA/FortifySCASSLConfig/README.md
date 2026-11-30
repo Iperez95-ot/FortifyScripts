@@ -1,4 +1,4 @@
-# 🔐 FortifySCASSLConfig (Fortify SCA SSL Certificate & Keystore Configurator)
+# <img width="25" height="25" alt="image" src="https://uxwing.com/wp-content/themes/uxwing/download/editing-user-action/padlock-icon.png" /> FortifySCASSLConfig (Fortify SCA SSL Certificate & Keystore Configurator)
 
 A Bash script that retrieves the **Fortify Software Security Center (SSC)** SSL/TLS certificate via `scp`, 
 imports it into both the **Fortify SCA / OpenText SAST Application** and **Tools** Java Keystores (`cacerts`), 
