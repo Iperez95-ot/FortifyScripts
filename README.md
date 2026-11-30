@@ -54,7 +54,7 @@ Before using the scripts, ensure you have:
 ## 🔗 Useful Resources
 
 - [<img width="25" height="25" alt="image" src="https://miro.medium.com/v2/resize:fit:560/format:webp/1*NRgojJ9tSeFuPPTkEWRDPA.png" /> OpenText Application Security (Fortify Software Security Center (SSC) documentation](https://www.microfocus.com/es-es/documentation/fortify-software-security-center/)
-- [⌨️ Fortify Command Line Interface (FCLI) – GitHub Repository](https://github.com/fortify/fcli)
+- [<img width="25" height="25" alt="image" src="https://fortify.github.io/fcli/img/mf_fortify_bluesquare_logo.svg" /> Fortify Command Line Interface (FCLI) – GitHub Repository](https://github.com/fortify/fcli)
 - [<img width="25" height="25" alt="image" src="https://www.svgrepo.com/show/353659/docker-icon.svg" /> Docker Hub – Fortify Images](https://hub.docker.com/orgs/fortifydocker/repositories)
 - [<img width="25" height="25" alt="image" src="https://companieslogo.com/img/orig/MFGP-1d9cbb74.png?t=1720244492" /> NetIQ eDirectory documentation](https://www.netiq.com/documentation/edirectory/)
 - [<img width="25" height="25" alt="image" src="https://fortifyvsts.gallerycdn.vsassets.io/extensions/fortifyvsts/fortify-code-security/26.4.0/1789578007495/Microsoft.VisualStudio.Services.Icons.Default" /> OpenText eDirectory documentation](https://docs.microfocus.com/doc/40/25.4/home)
