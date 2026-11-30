@@ -5,7 +5,7 @@ A collection of automation scripts designed to simplify and optimize the **insta
 
 - <img width="25" height="25" alt="image" src="https://miro.medium.com/v2/resize:fit:560/format:webp/1*NRgojJ9tSeFuPPTkEWRDPA.png" /> **OpenText Application Security (Fortify Software Security Center (SSC))**.
 - <img width="25" height="25" alt="image" src="https://cdn-1.webcatalog.io/catalog/opentext/opentext-icon-filled-256.png?v=1714775350456" /> **OpenText Static Application Security Testing (Fortify Static Code Analyzer (SCA)**.
-- <img width="25" height="25" alt="image" src="https://fortify.github.io/fcli/img/mf_fortify_bluesquare_logo.svg" /> **OpenText Dynamic Application Security Testing (Fortify WebInspect)**.
+- <img width="25" height="25" alt="image" src="https://i.imgur.com/Vx1rD6V.jpeg" /> **OpenText Dynamic Application Security Testing (Fortify WebInspect)**.
 - <img width="25" height="25" alt="image" src="https://images.seeklogo.com/logo-png/50/1/fortify-logo-png_seeklogo-506898.png" /> **OpenText Fortify ScanCentral Controller (SAST & DAST)**.
 - <img width="25" height="25" alt="image" src="https://cdn-1.webcatalog.io/catalog/opentext/opentext-icon-filled-256.png?v=1714775350456" /> **OpenText Application Security Tools (Fortify Tools)**.
 
