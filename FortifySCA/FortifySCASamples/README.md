@@ -1,5 +1,4 @@
-# <img width="25" height="25" alt="image" src="https://www.nicepng.com/png/full/13-131840_test-tubes-laboratory-tube-computer-icons-beaker-test.png
- " /> FortifySCASamples (Fortify & Debricked Sample Projects Setup)
+# <img width="25" height="25" alt="image" src="https://www.nicepng.com/png/full/13-131840_test-tubes-laboratory-tube-computer-icons-beaker-test.png" /> FortifySCASamples (Fortify & Debricked Sample Projects Setup)
 
 A Bash script that provisions a centralized workspace of **intentionally vulnerable sample applications** 
 for testing **Fortify Static Code Analyzer (SCA)**, **OpenText Application Security Testing (SAST)**, and **Debricked** across multiple languages and frameworks.
