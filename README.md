@@ -18,7 +18,7 @@ These scripts automate key DevSecOps and infrastructure activities such as:
 These scripts automate key DevSecOps and infrastructure activities such as:
 
 - ☕ **Installing Java** (any version required for the Fortify release version you are going to install/upgrade).
-- 🪄 **Installing Helm** (latest version).
+- ☸️ **Installing Helm** (latest version).
 - 🔒 **Installing, configuring (Service, SSL & memory) for Apache Tomcat (9 or 10)** for Fortify SSC deploy on it.
 - 🐬 **Installing MySQL 8.0 Client** on a Linux system.
 - 🛢️ **Creating a MySQL Server Docker Container** to host the **Fortify SSC database**.
