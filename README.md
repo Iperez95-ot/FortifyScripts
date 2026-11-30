@@ -3,11 +3,11 @@
 
 A collection of automation scripts designed to simplify and optimize the **installation and upgrade** tasks across all **Fortify On-Premise Components** of **OpenText Application Security**, including:
 
-- 🏢 **OpenText Application Security (Fortify Software Security Center (SSC))**.
-- 💻 **OpenText Static Application Security Testing (Fortify Static Code Analyzer (SCA)**.
-- 🌐 **OpenText Dynamic Application Security Testing (Fortify WebInspect)**.
-- ⚙️ **OpenText Fortify ScanCentral Controller (SAST & DAST)**.
-- 🧰 **OpenText Application Security Tools (Fortify Tools)**.
+- <img width="25" height="25" alt="image" src="https://vulncat.fortify.com/favicon.ico" /> **OpenText Application Security (Fortify Software Security Center (SSC))**.
+- <img width="25" height="25" alt="image" src="https://cdn-1.webcatalog.io/catalog/opentext/opentext-icon-filled-256.png?v=1714775350456" /> **OpenText Static Application Security Testing (Fortify Static Code Analyzer (SCA)**.
+- <img width="25" height="25" alt="image" src="https://fortify.github.io/fcli/img/mf_fortify_bluesquare_logo.svg" /> **OpenText Dynamic Application Security Testing (Fortify WebInspect)**.
+- <img width="25" height="25" alt="image" src="https://images.seeklogo.com/logo-png/50/1/fortify-logo-png_seeklogo-506898.png" /> **OpenText Fortify ScanCentral Controller (SAST & DAST)**.
+- <img width="25" height="25" alt="image" src="https://cdn-1.webcatalog.io/catalog/opentext/opentext-icon-filled-256.png?v=1714775350456" /> **OpenText Application Security Tools (Fortify Tools)**.
 
 ## ⚡ Overview
 
