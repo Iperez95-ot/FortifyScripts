@@ -1,4 +1,4 @@
-# 🐱 Tomcat9Installer (Apache Tomcat 9.x Installation Script)
+# <img width="25" height="25" alt="image" src="https://tomcat.apache.org/res/images/tomcat.png" /> Tomcat9Installer (Apache Tomcat 9.x Installation Script)
 
 This script automates the installation of **Apache Tomcat 9.x** on a Linux system and prepares directories for **Fortify Software Security Center (SSC)** integration.
 It handles directory creation, environment variable loading, Tomcat download, and extraction automatically.
