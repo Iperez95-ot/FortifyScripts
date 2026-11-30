@@ -17,7 +17,7 @@ and all required DevSecOps dependencies and runtimes.
 | ☁️ [**FortifySCA&ToolsInstallationFilesPull**](./FortifySCA%26ToolsInstallationFilesPull) | Pulls On-Premise standalone installation files for **Fortify SCA / OpenText SAST and Tools** from **OT-Latam OneDrive** using `rclone`. |
 | 🔐 [**FortifySCASSLConfig**](./FortifySCASSLConfig) | Pulls the **Fortify SSC SSL certificate**, imports it into the Fortify SCA / Tools Java Keystores (`cacerts`), and registers it in the system CA trust store. |
 | 🧪 [**FortifySCASamples**](./FortifySCASamples) | Sets up the insecure sample projects workspace (`basic`, `advanced`, and 60+ GitHub vulnerable repos) for **Fortify SCA** and **Debricked** testing. |
-| 🐳 [**FortifySCCDockerContainer/docker_management_scripts**](./FortifySCCDockerContainer) | Docker management scripts for **Fortify SSC** container deployment and operations. |
+| 🐳 [**FortifySCCDockerContainer/**](./FortifySCCDockerContainer) | Docker management scripts for **Fortify SSC** container deployment and operations. |
 | ☸️ [**HelmInstaller**](./HelmInstaller) | Installs or updates **Helm** (Kubernetes Package Manager) to the latest version on Linux `amd64`. |
 | ☕ [**JavaInstaller**](./JavaInstaller) | Installs **Java OpenJDK 17** or **OpenJDK 21** on RHEL-based systems and configures `JAVA_HOME` (and `alternatives` for Java 21). |
 | 🐱 [**Tomcat10Installer**](./Tomcat10Installer) | Installs and configures **Apache Tomcat 10** (systemd service, SSL, and memory settings) for Fortify SSC deployment. |
