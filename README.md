@@ -80,4 +80,4 @@ Ensure compliance with your organization’s licensing and security policies.
 
 ---
 
-🛠️ Maintained by Ignacio Perez Civeira – OT-Latam Support Consultant Engineer
+🛠️ Maintained by Ignacio Perez Civeira – OT-Latam Support/Consultant Engineer
