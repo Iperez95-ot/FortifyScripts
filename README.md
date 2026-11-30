@@ -54,7 +54,7 @@ Before using the scripts, ensure you have:
 ## 🔗 Useful Resources
 
 - [<img width="25" height="25" alt="image" src="https://miro.medium.com/v2/resize:fit:560/format:webp/1*NRgojJ9tSeFuPPTkEWRDPA.png" /> OpenText Application Security (Fortify Software Security Center (SSC) documentation](https://www.microfocus.com/es-es/documentation/fortify-software-security-center/)
-- [<img width="25" height="25" alt="image" src="https://cdn-1.webcatalog.io/catalog/opentext/opentext-icon-filled-256.png?v=1714775350456" /> OpenText Static Application Security Testing (Fortify Static Code Analyzer (SCA) & Tools) documentation] (https://www.microfocus.com/es-es/documentation/fortify-static-code-analyzer-and-tools/)
+- <img width="25" height="25" alt="OpenText" src="https://cdn-1.webcatalog.io/catalog/opentext/opentext-icon-filled-256.png?v=1714775350456" /> [OpenText Static Application Security Testing (Fortify Static Code Analyzer (SCA) & Tools) documentation](https://www.microfocus.com/es-es/documentation/fortify-static-code-analyzer-and-tools/)
 - [<img width="25" height="25" alt="image" src="https://fortify.github.io/fcli/img/mf_fortify_bluesquare_logo.svg" /> Fortify Command Line Interface (FCLI) – GitHub Repository](https://github.com/fortify/fcli)
 - [<img width="25" height="25" alt="image" src="https://www.svgrepo.com/show/353659/docker-icon.svg" /> Docker Hub – Fortify Images](https://hub.docker.com/orgs/fortifydocker/repositories)
 - [<img width="25" height="25" alt="image" src="https://companieslogo.com/img/orig/MFGP-1d9cbb74.png?t=1720244492" /> NetIQ eDirectory documentation](https://www.netiq.com/documentation/edirectory/)
