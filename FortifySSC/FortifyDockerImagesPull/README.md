@@ -1,4 +1,4 @@
-# 🐳 FortifyDockerImagesPull (Fortify Docker Images Puller)
+# <img width="25" height="25" alt="image" src="https://www.svgrepo.com/show/353659/docker-icon.svg" /> FortifyDockerImagesPull (Fortify Docker Images Puller)
 
 This Bash script automates the process of **pulling Fortify Docker images from Docker Hub**, **tagging them**, and **pushing them into a private Docker Registry** for secure internal use.
 
