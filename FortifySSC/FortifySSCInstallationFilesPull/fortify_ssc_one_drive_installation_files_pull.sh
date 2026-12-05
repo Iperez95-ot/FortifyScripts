@@ -26,7 +26,7 @@ echo -e "${CYAN}Proceeding to get Fortify SSC installation files from OT-Latam O
 echo ""
 
 # Prompts the user for the Fortify SSC version
-echo -ne "${CYAN}Enter the Fortify SSC version to pull from One Drive (e.g: 23.2, 24.2, 24.4, 25.2, 25.4 26.2, etc): ${RESET}"
+echo -ne "${CYAN}Enter the Fortify SSC version to pull from One Drive (e.g: 23.2, 24.2, 24.4, 25.2, 25.4 26.2, 26.4, etc): ${RESET}"
     
 read -r FORTIFY_SSC_VERSION    # Fortify SSC version to be installed and backed up												                                                                
 
@@ -79,7 +79,7 @@ if [[ "$FORTIFY_SSC_VERSION" =~ ^(23\.2|24\.2|24\.4)$ ]]; then
 
 # Checks if the Fortify SSC version is 25.2 or 25.4 or 26.2,
 # if it is, builds the Back Up and Installation directories for Application Security version xx.x
-elif [[ "$FORTIFY_SSC_VERSION" =~ ^(25\.2|25\.4|26\.2)$ ]]; then
+elif [[ "$FORTIFY_SSC_VERSION" =~ ^(25\.2|25\.4|26\.2|26\.4)$ ]]; then
     # Builds the Back Up and Installation directories for Fortify SSC based on the version provided by the user (for versions 25.2, 25.4, 26.2 and beyond)
     FORTIFY_SSC_BACKUP_DIR="${OT_APPLICATION_SECURITY_BACKUP_BASE_DIR}/${FORTIFY_SSC_VERSION}"               # Back Up directory where Application Security files will be stored
     FORTIFY_SSC_INSTALLATION_DIR="${OT_APPLICATION_SECURITY_INSTALLATION_BASE_DIR}/${FORTIFY_SSC_VERSION}"   # Installation directory where Application Security files will be installed
@@ -131,7 +131,7 @@ else
         echo ""
     fi
 
-    # 2.2 Pulls the contents inside "Original Patch" and rulepacks (first patch fresh installation) into the Installation directory
+    # 2.2 Pulls the contents inside "Original Patch" (first patch fresh installation) and rulepacks into the Installation directory
     echo -e "${CYAN}Pulling ONLY the 'Original Patch' files (fresh installation) to the Installation directory...${RESET}"
     rclone copy "ot-latam_onedrive:Back Up/Fortify/Product Versions/${FORTIFY_SSC_VERSION}/SSC/Original Patch/" "$FORTIFY_SSC_INSTALLATION_DIR" -P
     rclone copy "ot-latam_onedrive:Back Up/Fortify/Product Versions/${FORTIFY_SSC_VERSION}/SSC/Rulepacks/" "$FORTIFY_SSC_INSTALLATION_DIR/rulepacks" -P || true
