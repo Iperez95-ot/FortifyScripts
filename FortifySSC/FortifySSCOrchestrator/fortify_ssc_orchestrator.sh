@@ -40,6 +40,8 @@ if [[ -z "$FORTIFY_SSC_VERSION" ]]; then
     exit 1
 fi
 
+export FORTIFY_SSC_VERSION
+
 echo ""
 
 # Prompts the user for the eDirectory version
@@ -70,8 +72,8 @@ fi
 
 echo ""
 
-# Step 0: Checks if the script is run as root
-echo -e "${YELLOW}Checking if the script is run as root...${RESET}"
+# Step 0: Checks if the script is running as root
+echo -e "${YELLOW}Checking if the script is running as root...${RESET}"
 
 echo ""
 
@@ -199,7 +201,7 @@ echo ""
 # Step 1: Java JDK Installation
 # Checks if the Fortify SSC version is 26.2 or beyond, if it is, it logs a message indicating that Java JDK 21 will be installed 
 # and calls the execute_step function to perform the installation
-if [[ "$FORTIFY_SSC_VERSION" == "26.2" ]]; then
+if [[ "$FORTIFY_SSC_VERSION" == "26.2" || "$FORTIFY_SSC_VERSION" == "26.4" ]]; then
     log "${YELLOW}Fortifty SSC version is '$FORTIFY_SSC_VERSION', installing Java JDK 21...${RESET}"
 
     echo ""
@@ -219,9 +221,19 @@ else
 fi
 
 # Step 2: Tomcat Installation
-# Checks if Fortify SSC version is 25.2 or 25.4 or 26.2 or beyond, if it is, it logs a message indicating that Apache Tomcat 10 will be installed
+# Checks if Fortify SSC version is 26.4, if it is, it logs a message indicating that Apache Tomcat 11 will be installed
 # and calls the execute_step function to perform the installation
-if [[ "$FORTIFY_SSC_VERSION" == "25.2" || "$FORTIFY_SSC_VERSION" == "25.4" || "$FORTIFY_SSC_VERSION" == "26.2" ]]; then
+if [[ "$FORTIFY_SSC_VERSION" == "26.4" ]]; then
+    log "${YELLOW}Fortifty SSC version is '$FORTIFY_SSC_VERSION', installing Apache Tomcat 11...${RESET}"
+
+    echo ""
+
+    # Calls the execute_step function to perform the Apache Tomcat 11 installation step, passing the step number, step name, folder name and script as arguments
+    execute_step 2 "Tomcat 11 Installation" "Tomcat11Installer" "tomcat11_installer.sh"
+
+# Checks if Fortify SSC version is 25.2 or 25.4 or 26.2, if it is, it logs a message indicating that Apache Tomcat 10 will be installed
+# and calls the execute_step function to perform the installation
+elif [[ "$FORTIFY_SSC_VERSION" == "25.2" || "$FORTIFY_SSC_VERSION" == "25.4" || "$FORTIFY_SSC_VERSION" == "26.2" ]]; then
     log "${YELLOW}Fortifty SSC version is '$FORTIFY_SSC_VERSION', installing Apache Tomcat 10...${RESET}"
 
     echo ""
@@ -244,14 +256,27 @@ fi
 execute_step 3 "OneDrive Files Pull (Download the installation files from Fortify SSC via rclone)" "FortifySSCInstallationFilesPull" "fortify_ssc_one_drive_installation_files_pull.sh"
 
 # Step 4: Tomcat Configuration (ssc.war deploy and tomcat service creation)
-# Checks if Fortify SSC version is 25.2 or 25.4 or 26.2 or beyond, if it is, it logs a message indicating that Apache Tomcat 10 will be configured
+# Checks if Fortify SSC version is 26.4, if it is, it logs a message indicating that Apache Tomcat 11 will be configured
 # and calls the execute_step function to perform the configuration
-if [[ "$FORTIFY_SSC_VERSION" == "25.2" || "$FORTIFY_SSC_VERSION" == "25.4" || "$FORTIFY_SSC_VERSION" == "26.2" ]]; then
+if [[ "$FORTIFY_SSC_VERSION" == "26.4" ]]; then
+    log "${YELLOW}Fortifty SSC version is '$FORTIFY_SSC_VERSION', configuring Apache Tomcat 11...${RESET}"
+
+    echo ""
+
+    execute_step 4 "Tomcat 11 Configuration and Fortify SSC Deployment" "Tomcat11Config" "tomcat11_config.sh"
+
+    export OT_APPLICATION_SECURITY_VERSION="$FORTIFY_SSC_VERSION"
+
+# Checks if Fortify SSC version is 25.2 or 25.4 or 26.2, if it is, it logs a message indicating that Apache Tomcat 10 will be configured
+# and calls the execute_step function to perform the configuration
+elif [[ "$FORTIFY_SSC_VERSION" == "25.2" || "$FORTIFY_SSC_VERSION" == "25.4" || "$FORTIFY_SSC_VERSION" == "26.2" ]]; then
     log "${YELLOW}Fortifty SSC version is '$FORTIFY_SSC_VERSION', configuring Apache Tomcat 10...${RESET}"
 
     echo ""
 
     execute_step 4 "Tomcat 10 Configuration and Fortify SSC Deployment" "Tomcat10Config" "tomcat10_config.sh"
+
+    export OT_APPLICATION_SECURITY_VERSION="$FORTIFY_SSC_VERSION"
 
 # If the Fortify SSC version is not 25.2 or 25.4 or 26.2 or beyond, it logs a message indicating that Apache Tomcat 9 will be configured 
 # and calls the execute_step function to perform the configuration
@@ -261,6 +286,8 @@ else
     echo ""
 
     execute_step 4 "Tomcat 9 Configuration and Fortify SSC Deployment" "Tomcat9Config" "tomcat9_config.sh"
+
+    export FORTIFY_SSC_VERSION="$FORTIFY_SSC_VERSION"
 fi
 
 # Step 5: MySQL 8 Installation
@@ -276,8 +303,8 @@ read -n 1 -s
 
 echo ""
 
-# Checks if Fortify SSC version is 25.2 or 25.4 or 26.2 or beyond, the service ot_application_security_tomcat will be restarted
-if [[ "$FORTIFY_SSC_VERSION" == "25.2" || "$FORTIFY_SSC_VERSION" == "25.4" || "$FORTIFY_SSC_VERSION" == "26.2" ]]; then
+# Checks if Fortify SSC version is 25.2 or 25.4 or 26.2 or 26.4, the service ot_application_security_tomcat will be restarted
+if [[ "$FORTIFY_SSC_VERSION" == "25.2" || "$FORTIFY_SSC_VERSION" == "25.4" || "$FORTIFY_SSC_VERSION" == "26.2" || "$FORTIFY_SSC_VERSION" == "26.4" ]]; then
     systemctl restart ot_application_security_tomcat
 
     log "${CYAN}Restarting OpenText Application Security Tomcat Service. Press any key to continue...${RESET}"
@@ -298,9 +325,18 @@ else
 fi
 
 # Step 7: Applies SSL to Fortify SSC
-# Checks if Fortify SSC version is 25.2 or 25.4 or 26.2 or beyond, if it is, it logs a message indicating that Fortify SSC will be configured for SSL
+# Checks if Fortify SSC version is 26.4, if it is, it logs a message indicating that Fortify SSC will be configured for SSL
+# for Apache Tomcat 11 and calls the execute_step function to perform the configuration
+if [[ "$FORTIFY_SSC_VERSION" == "26.4" ]]; then
+    log "${YELLOW}Applying SSL to Fortifty SSC version '$FORTIFY_SSC_VERSION' on Apache Tomcat 11...${RESET}"
+
+    echo ""
+
+    execute_step 7 "Applies SSL / HTTPS to Fortify SSC" "Tomcat11SSLConfig" "tomcat11_ssl_config.sh"
+
+# Checks if Fortify SSC version is 25.2 or 25.4 or 26.2, if it is, it logs a message indicating that Fortify SSC will be configured for SSL
 # for Apache Tomcat 10 and calls the execute_step function to perform the configuration
-if [[ "$FORTIFY_SSC_VERSION" == "25.2" || "$FORTIFY_SSC_VERSION" == "25.4" || "$FORTIFY_SSC_VERSION" == "26.2" ]]; then
+elif [[ "$FORTIFY_SSC_VERSION" == "25.2" || "$FORTIFY_SSC_VERSION" == "25.4" || "$FORTIFY_SSC_VERSION" == "26.2" ]]; then
     log "${YELLOW}Applying SSL to Fortifty SSC version '$FORTIFY_SSC_VERSION' on Apache Tomcat 10...${RESET}"
 
     echo ""
@@ -334,7 +370,7 @@ if [[ -n "$EDIRECTORY_VERSION" ]]; then
 
     echo ""
 
-    execute_step 11 "eDirectory Application Deployment" "LDAPDockerContainer/eDirectory/${EDIRECTORY_VERSION}/docker_management_scripts/builder" "edirectory_docker_container_builder.sh"
+    execute_step 11 "eDirectory Application Deployment" "LDAPDockerContainer/EDirectory/${EDIRECTORY_VERSION}/docker_management_scripts/builder" "edirectory_docker_container_builder.sh"
 fi
 
 # Step 12: IdentityConsole Application deployment
