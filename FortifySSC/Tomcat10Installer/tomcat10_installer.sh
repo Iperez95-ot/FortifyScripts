@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Script that installs Tomcat 10.x on a Linux System for OpenText Application Security (Fortify Software Security Center) versions 25.2, 25.5, 26.2 and beyond
+# Script that installs Tomcat 10.x on a Linux System for OpenText Application Security (Fortify Software Security Center) versions 25.2, 25.5 and 26.2
 
 # Exits immediately if a command exits with a non-zero status
 set -e

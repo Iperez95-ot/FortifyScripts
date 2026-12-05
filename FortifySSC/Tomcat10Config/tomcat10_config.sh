@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Script that Configures Tomcat 10.x on a Linux System for OpenText Application Security (Fortify Software Security Center)
+# Script that Configures Tomcat 10.x on a Linux System for OpenText Application Security (Fortify Software Security Center) versions 25.2, 25.5 and 26.2
 
 # Exits immediately if a command exits with a non-zero status
 set -e
