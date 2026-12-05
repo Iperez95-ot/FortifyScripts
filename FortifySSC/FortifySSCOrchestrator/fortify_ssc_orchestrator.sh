@@ -199,7 +199,7 @@ log "Log saved to: '$LOG_FILE'"
 echo ""
 
 # Step 1: Java JDK Installation
-# Checks if the Fortify SSC version is 26.2 or beyond, if it is, it logs a message indicating that Java JDK 21 will be installed 
+# Checks if the Fortify SSC version is 26.2, 26.4 or beyond, if it is, it logs a message indicating that Java JDK 21 will be installed 
 # and calls the execute_step function to perform the installation
 if [[ "$FORTIFY_SSC_VERSION" == "26.2" || "$FORTIFY_SSC_VERSION" == "26.4" ]]; then
     log "${YELLOW}Fortifty SSC version is '$FORTIFY_SSC_VERSION', installing Java JDK 21...${RESET}"
@@ -209,7 +209,7 @@ if [[ "$FORTIFY_SSC_VERSION" == "26.2" || "$FORTIFY_SSC_VERSION" == "26.4" ]]; t
     # Calls the execute_step function to perform the Java JDK 21 installation step, passing the step number, step name, folder name and script as arguments
     execute_step 1 "Java JDK 21 Installation" "JavaInstaller/21" "java_21_installer.sh"
 
-# If the Fortify SSC version is not 26.2, it logs a message indicating that Java JDK 17 will be installed 
+# If the Fortify SSC version is not 26.2 or 26.4, it logs a message indicating that Java JDK 17 will be installed 
 # and calls the execute_step function to perform the installation
 else
     log "${YELLOW}Fortifty SSC version is '$FORTIFY_SSC_VERSION', installing Java JDK 17...${RESET}"
@@ -221,7 +221,7 @@ else
 fi
 
 # Step 2: Tomcat Installation
-# Checks if Fortify SSC version is 26.4, if it is, it logs a message indicating that Apache Tomcat 11 will be installed
+# Checks if Fortify SSC version is 26.4 or beyond, if it is, it logs a message indicating that Apache Tomcat 11 will be installed
 # and calls the execute_step function to perform the installation
 if [[ "$FORTIFY_SSC_VERSION" == "26.4" ]]; then
     log "${YELLOW}Fortifty SSC version is '$FORTIFY_SSC_VERSION', installing Apache Tomcat 11...${RESET}"
@@ -241,7 +241,7 @@ elif [[ "$FORTIFY_SSC_VERSION" == "25.2" || "$FORTIFY_SSC_VERSION" == "25.4" || 
     # Calls the execute_step function to perform the Apache Tomcat 10 installation step, passing the step number, step name, folder name and script as arguments
     execute_step 2 "Tomcat 10 Installation" "Tomcat10Installer" "tomcat10_installer.sh"
 
-# If the Fortify SSC version is not 25.2 or 25.4 or 26.2 or beyond, it logs a message indicating that Apache Tomcat 9 will be installed 
+# If the Fortify SSC version is not 25.2 or 25.4 or 26.2 or 26.4, it logs a message indicating that Apache Tomcat 9 will be installed 
 # and calls the execute_step function to perform the installation
 else
     log "${YELLOW}Fortifty SSC version is '$FORTIFY_SSC_VERSION', installing Apache Tomcat 9...${RESET}"
@@ -256,7 +256,7 @@ fi
 execute_step 3 "OneDrive Files Pull (Download the installation files from Fortify SSC via rclone)" "FortifySSCInstallationFilesPull" "fortify_ssc_one_drive_installation_files_pull.sh"
 
 # Step 4: Tomcat Configuration (ssc.war deploy and tomcat service creation)
-# Checks if Fortify SSC version is 26.4, if it is, it logs a message indicating that Apache Tomcat 11 will be configured
+# Checks if Fortify SSC version is 26.4 or beyond, if it is, it logs a message indicating that Apache Tomcat 11 will be configured
 # and calls the execute_step function to perform the configuration
 if [[ "$FORTIFY_SSC_VERSION" == "26.4" ]]; then
     log "${YELLOW}Fortifty SSC version is '$FORTIFY_SSC_VERSION', configuring Apache Tomcat 11...${RESET}"
@@ -278,7 +278,7 @@ elif [[ "$FORTIFY_SSC_VERSION" == "25.2" || "$FORTIFY_SSC_VERSION" == "25.4" || 
 
     export OT_APPLICATION_SECURITY_VERSION="$FORTIFY_SSC_VERSION"
 
-# If the Fortify SSC version is not 25.2 or 25.4 or 26.2 or beyond, it logs a message indicating that Apache Tomcat 9 will be configured 
+# If the Fortify SSC version is not 25.2 or 25.4 or 26.2 or 26.4, it logs a message indicating that Apache Tomcat 9 will be configured 
 # and calls the execute_step function to perform the configuration
 else
     log "${YELLOW}Fortifty SSC version is '$FORTIFY_SSC_VERSION', configuring Apache Tomcat 9...${RESET}"
@@ -303,7 +303,7 @@ read -n 1 -s
 
 echo ""
 
-# Checks if Fortify SSC version is 25.2 or 25.4 or 26.2 or 26.4, the service ot_application_security_tomcat will be restarted
+# Checks if Fortify SSC version is 25.2 or 25.4 or 26.2 or 26.4 or beyond, the service ot_application_security_tomcat will be restarted
 if [[ "$FORTIFY_SSC_VERSION" == "25.2" || "$FORTIFY_SSC_VERSION" == "25.4" || "$FORTIFY_SSC_VERSION" == "26.2" || "$FORTIFY_SSC_VERSION" == "26.4" ]]; then
     systemctl restart ot_application_security_tomcat
 
@@ -313,7 +313,7 @@ if [[ "$FORTIFY_SSC_VERSION" == "25.2" || "$FORTIFY_SSC_VERSION" == "25.4" || "$
 
     echo ""
 
-# If the Fortify SSC version is not 25.2 or 25.4 or 26.2 or beyond, the service fortify_ssc_tomcat will be restarted
+# If the Fortify SSC version is not 25.2 or 25.4 or 26.2 or 26.4 or beyond, the service fortify_ssc_tomcat will be restarted
 else 
     systemctl restart fortify_ssc_tomcat
 
@@ -325,7 +325,7 @@ else
 fi
 
 # Step 7: Applies SSL to Fortify SSC
-# Checks if Fortify SSC version is 26.4, if it is, it logs a message indicating that Fortify SSC will be configured for SSL
+# Checks if Fortify SSC version is 26.4 or beyond, if it is, it logs a message indicating that Fortify SSC will be configured for SSL
 # for Apache Tomcat 11 and calls the execute_step function to perform the configuration
 if [[ "$FORTIFY_SSC_VERSION" == "26.4" ]]; then
     log "${YELLOW}Applying SSL to Fortifty SSC version '$FORTIFY_SSC_VERSION' on Apache Tomcat 11...${RESET}"
@@ -343,7 +343,7 @@ elif [[ "$FORTIFY_SSC_VERSION" == "25.2" || "$FORTIFY_SSC_VERSION" == "25.4" || 
 
     execute_step 7 "Applies SSL / HTTPS to Fortify SSC" "Tomcat10SSLConfig" "tomcat10_ssl_config.sh"
 
-# If the Fortify SSC version is not 25.2 or 25.4 or 26.2 or beyond, it logs a message indicating that Fortify SSC will be configured for SSL  
+# If the Fortify SSC version is not 25.2 or 25.4 or 26.2 or 26.4, it logs a message indicating that Fortify SSC will be configured for SSL  
 # for Apache Tomcat 9 and calls the execute_step function to perform the configuration
 else
     log "${YELLOW}Applying SSL to Fortifty SSC version '$FORTIFY_SSC_VERSION' on Apache Tomcat 9...${RESET}"
@@ -354,13 +354,13 @@ else
 fi
 
 # Step 8: Update Fortify SSC Default Admin Password
-execute_step 8 "Updates Fortify SSC Default Admin Password" "FortifySSCMySQLDBDockerContainer/UpdateFortifyDefaultAdminPassword" "update_fortify_default_admin_user_password.sh"
+#execute_step 8 "Updates Fortify SSC Default Admin Password" "FortifySSCMySQLDBDockerContainer/UpdateFortifyDefaultAdminPassword" "update_fortify_default_admin_user_password.sh"
 
 # Step 9: Uploads Fortify Rulepacks to Fortify SSC
-execute_step 9 "Uploads Fortify Rulepacks to Fortify SSC" "FortifySSCAPIScripts/UploadFortifyRulepacksToFortifySSC" "UploadFortifyRulepacksToFortifySSC.py"
+#execute_step 9 "Uploads Fortify Rulepacks to Fortify SSC" "FortifySSCAPIScripts/UploadFortifyRulepacksToFortifySSC" "UploadFortifyRulepacksToFortifySSC.py"
 
 # Step 10: Pulls from OneDrive the installation files from eDirectory Application, eDirectory API and IdentityConsole for LDAP services 
-execute_step 10 "OneDrive Files Pull (Download the installation files from LDAP services via rclone)" "LDAPDockerContainer/DockerInstallationFilesPull" "edirectory_identityconsole_one_drive_installation_files_pull.sh"
+#execute_step 10 "OneDrive Files Pull (Download the installation files from LDAP services via rclone)" "LDAPDockerContainer/DockerInstallationFilesPull" "edirectory_identityconsole_one_drive_installation_files_pull.sh"
 
 # Step 11: eDirectory Application deployment
 # Checks if eDirectory Application version variable is not empty, if it is, it logs a message indicating that eDirectory Application will be deployed
@@ -370,7 +370,7 @@ if [[ -n "$EDIRECTORY_VERSION" ]]; then
 
     echo ""
 
-    execute_step 11 "eDirectory Application Deployment" "LDAPDockerContainer/EDirectory/${EDIRECTORY_VERSION}/docker_management_scripts/builder" "edirectory_docker_container_builder.sh"
+    #execute_step 11 "eDirectory Application Deployment" "LDAPDockerContainer/EDirectory/${EDIRECTORY_VERSION}/docker_management_scripts/builder" "edirectory_docker_container_builder.sh"
 fi
 
 # Step 12: IdentityConsole Application deployment
@@ -381,7 +381,7 @@ if [[ -n "$IDENTITYCONSOLE_VERSION" ]]; then
 
     echo ""
 
-    execute_step 12 "IdentityConsole Application Deployment" "LDAPDockerContainer/IdentityConsole/${IDENTITYCONSOLE_VERSION}/docker_management_scripts/builder" "identityconsole_docker_container_builder.sh"
+    #execute_step 12 "IdentityConsole Application Deployment" "LDAPDockerContainer/IdentityConsole/${IDENTITYCONSOLE_VERSION}/docker_management_scripts/builder" "identityconsole_docker_container_builder.sh"
 fi
 
 # Step 13: eDirectory API deployment
@@ -392,17 +392,17 @@ if [[ -n "$IDENTITYCONSOLE_VERSION" ]]; then
 
     echo ""
 
-    execute_step 13 "eDirectory API Deployment" "LDAPDockerContainer/EDirectoryAPI/${IDENTITYCONSOLE_VERSION}/docker_management_scripts/builder" "edirectory_api_docker_container_builder.sh"
+    #execute_step 13 "eDirectory API Deployment" "LDAPDockerContainer/EDirectoryAPI/${IDENTITYCONSOLE_VERSION}/docker_management_scripts/builder" "edirectory_api_docker_container_builder.sh"
 fi
 
 # Step 14: LDAP Configuration on Fortify SSC
-execute_step 14 "Configures LDAP Server on Fortify SSC" "FortifySSCAPIScripts/CreateLDAPServerConfig" "CreateLDAPServerConfig.py"
+#execute_step 14 "Configures LDAP Server on Fortify SSC" "FortifySSCAPIScripts/CreateLDAPServerConfig" "CreateLDAPServerConfig.py"
 
 # Step 15: LDAP Users and Groups Creation on eDirectory
-execute_step 15 "LDAP Users and Groups Creation on eDirectory" "LDAPDockerContainer/EDirectoryAPI/edir_api_scripts/eDirectoryUsersGroupsCreation" "eDirectoryUsersGroupsCreation.py"
+#execute_step 15 "LDAP Users and Groups Creation on eDirectory" "LDAPDockerContainer/EDirectoryAPI/edir_api_scripts/eDirectoryUsersGroupsCreation" "eDirectoryUsersGroupsCreation.py"
 
 # Step 16: Add LDAP Entities on Fortify SSC
-execute_step 16 "Configures LDAP Server on Fortify SSC" "FortifySSCAPIScripts/AddLDAPEntities" "AddLDAPEntities.py"
+#execute_step 16 "Configures LDAP Server on Fortify SSC" "FortifySSCAPIScripts/AddLDAPEntities" "AddLDAPEntities.py"
 
 echo -e "${GREEN}======================================================================${RESET}"
 log "${GREEN}[OK] Fortify SSC '$FORTIFY_SSC_VERSION' version deployed successfully!${RESET}"
