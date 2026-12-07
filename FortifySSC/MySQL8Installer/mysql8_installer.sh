@@ -19,7 +19,7 @@ if [ -f .env ]; then
 fi 
 
 # Prompts the user for the Fortify SSC version
-echo -ne "${CYAN}Enter the Fortify SSC version to install MySQL for (e.g: 23.2, 24.2, 24.4, 25.2, 25.4, 26.2 etc): ${RESET}"
+echo -ne "${CYAN}Enter the my.cnf file version to configure on MySQL for (e.g: 23.2, 24.2, 24.4, 25.2, 25.4, 26.2, 26.4, etc): ${RESET}"
 
 read -r FORTIFY_SSC_VERSION     # Fortify SSC version in use
 

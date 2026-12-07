@@ -300,25 +300,8 @@ else
     export FORTIFY_SSC_VERSION="$FORTIFY_SSC_VERSION"
 fi
 
-# Step 5: MySQL Installation
-# Checks if Fortify SSC version is 26.4, if it is, it logs a message indicating that MySQL 8.4 will be installed
-# and calls the execute_step function to perform the installation
-if [[ "$FORTIFY_SSC_VERSION" == "26.4" ]]; then
-    log "${YELLOW}Fortifty SSC version is '$FORTIFY_SSC_VERSION', installing MySQL 8.4...${RESET}"
-
-    echo ""
-
-    execute_step 5 "MySQL 8.4 Installation" "MySQL84Installer" "mysql84_installer.sh"
-
-# If the Fortify SSC version is not 26.4, it logs a message indicating that MySQL 8.0 will be installed
-# and calls the execute_step function to perform the installation
-else
-    log "${YELLOW}Fortifty SSC version is '$FORTIFY_SSC_VERSION', installing MySQL 8.0...${RESET}"
-
-    echo ""
-
-    execute_step 5 "MySQL 8 Database Deploy" "MySQL8Installer" "mysql8_installer.sh"
-fi
+# Step 5: MySQL 8 Installation
+execute_step 5 "MySQL 8 Database Deploy" "MySQL8Installer" "mysql8_installer.sh"
 
 # Step 6: MySQL 8 Database Deploy
 execute_step 6 "MySQL 8 Fortify SSC Database Deploy" "FortifySSCMySQLDBDockerContainer/HostlessDockerContainer/docker_management_scripts/builder" "fortifyssc_db_builder.sh"
