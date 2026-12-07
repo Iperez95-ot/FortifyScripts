@@ -41,7 +41,7 @@ echo -e "${CYAN}Proceeding to create the MySQL Docker Container for Fortify Soft
 echo ""
 
 # Prompts the user for the Fortify SSC version
-echo -ne "${CYAN}Enter the Fortify SSC version to pull from One Drive (e.g: 23.2, 24.2, 24.4, 25.2, 25.4 26.2, etc): ${RESET}"
+echo -ne "${CYAN}Enter the Fortify SSC version to pull from One Drive (e.g: 23.2, 24.2, 24.4, 25.2, 25.4 26.2, 26.4, etc): ${RESET}"
     
 read -r FORTIFY_SSC_VERSION     # Current Fortify SSC version in use												                                                                
 
@@ -60,9 +60,9 @@ if [[ "$FORTIFY_SSC_VERSION" =~ ^(23\.2|24\.2|24\.4)$ ]]; then
     # Builds the MySQL Create Tables script path for Fortify SSC based on the version provided by the user (for versions 23.2, 24.2 and 24.4)
     FORTIFY_SSC_MYSQL_CREATE_TABLES_SCRIPT="${FORTIFY_SSC_APPLICATION_FILES_BASE_DIR}/${FORTIFY_SSC_VERSION}/sql/mysql/create-tables.sql"  # Back Up directory where Fortify SSC files will be stored
 
-# Checks if the Fortify SSC version is 25.2 or 25.4 or 26.2,
+# Checks if the Fortify SSC version is 25.2 or 25.4 or 26.2 or 26.4,
 # if it is, builds the MySQL Create Tables script path for Application Security version xx.x
-elif [[ "$FORTIFY_SSC_VERSION" =~ ^(25\.2|25\.4|26\.2)$ ]]; then
+elif [[ "$FORTIFY_SSC_VERSION" =~ ^(25\.2|25\.4|26\.2|26\.4)$ ]]; then
     # Builds the MySQL Create Tables script path for Application Security based on the version provided by the user (for versions 25.2, 25.4, 26.2 and beyond)  
     FORTIFY_SSC_MYSQL_CREATE_TABLES_SCRIPT="${OT_APPLICATION_SECURITY_APPLICATION_FILES_BASE_DIR}/${FORTIFY_SSC_VERSION}/sql/mysql/create-tables.sql"  # Back Up directory where Application Security files will be stored
 fi

@@ -18,6 +18,22 @@ if [ -f .env ]; then
   export $(grep -v '^#' .env | sed 's/#.*//g' | xargs)
 fi 
 
+# Prompts the user for the Fortify SSC version
+echo -ne "${CYAN}Enter the Fortify SSC version to install MySQL for (e.g: 23.2, 24.2, 24.4, 25.2, 25.4, 26.2 etc): ${RESET}"
+
+read -r FORTIFY_SSC_VERSION     # Fortify SSC version in use
+
+# Checks if the Fortify SSC version is empty, if it is, prints an error message and exits the script with a non-zero status
+if [[ -z "$FORTIFY_SSC_VERSION" ]]; then
+    echo -e "${RED}Error: Fortify SSC version cannot be empty.${RESET}"
+
+    exit 1
+fi
+
+export FORTIFY_SSC_VERSION
+
+echo ""
+
 # Prints the first message
 echo -e "${CYAN}Proceeding to install MySQL 8.0 on the system at $(date)...${RESET}"
 

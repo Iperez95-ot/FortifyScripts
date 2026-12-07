@@ -29,7 +29,7 @@ echo -e "${CYAN}Proceeding to deploy Fortify SSC on the system at $(date)...${RE
 echo ""
 
 # Prompts the user for the Fortify SSC version
-echo -ne "${CYAN}Enter the Fortify SSC to Deploy on the Linux System (e.g: 23.2, 24.2, 24.4, 25.2, 25.4 26.2, etc): ${RESET}"
+echo -ne "${CYAN}Enter the Fortify SSC to Deploy on the Linux System (e.g: 23.2, 24.2, 24.4, 25.2, 25.4 26.2, 26.4, etc): ${RESET}"
     
 read -r FORTIFY_SSC_VERSION    # Fortify SSC version to be deployed
 
@@ -199,9 +199,19 @@ log "Log saved to: '$LOG_FILE'"
 echo ""
 
 # Step 1: Java JDK Installation
-# Checks if the Fortify SSC version is 26.2, 26.4 or beyond, if it is, it logs a message indicating that Java JDK 21 will be installed 
+# Checks if the Fortify SSC version is 26.4 or beyond, if it is, it logs a message indicating that Java JDK 25 will be installed
 # and calls the execute_step function to perform the installation
-if [[ "$FORTIFY_SSC_VERSION" == "26.2" || "$FORTIFY_SSC_VERSION" == "26.4" ]]; then
+if [[ "$FORTIFY_SSC_VERSION" == "26.4" ]]; then
+    log "${YELLOW}Fortifty SSC version is '$FORTIFY_SSC_VERSION', installing Java JDK 25...${RESET}"
+
+    echo ""
+
+    # Calls the execute_step function to perform the Java JDK 25 installation step, passing the step number, step name, folder name and script as arguments
+    execute_step 1 "Java JDK 25 Installation" "JavaInstaller/25" "java_25_installer.sh"
+
+# If the Fortify SSC version is 26.2, it logs a message indicating that Java JDK 21 will be installed
+# and calls the execute_step function to perform the installation
+elif [[ "$FORTIFY_SSC_VERSION" == "26.2" ]]; then
     log "${YELLOW}Fortifty SSC version is '$FORTIFY_SSC_VERSION', installing Java JDK 21...${RESET}"
 
     echo ""
@@ -290,8 +300,25 @@ else
     export FORTIFY_SSC_VERSION="$FORTIFY_SSC_VERSION"
 fi
 
-# Step 5: MySQL 8 Installation
-execute_step 5 "MySQL 8 Database Deploy" "MySQL8Installer" "mysql8_installer.sh"
+# Step 5: MySQL Installation
+# Checks if Fortify SSC version is 26.4, if it is, it logs a message indicating that MySQL 8.4 will be installed
+# and calls the execute_step function to perform the installation
+if [[ "$FORTIFY_SSC_VERSION" == "26.4" ]]; then
+    log "${YELLOW}Fortifty SSC version is '$FORTIFY_SSC_VERSION', installing MySQL 8.4...${RESET}"
+
+    echo ""
+
+    execute_step 5 "MySQL 8.4 Installation" "MySQL84Installer" "mysql84_installer.sh"
+
+# If the Fortify SSC version is not 26.4, it logs a message indicating that MySQL 8.0 will be installed
+# and calls the execute_step function to perform the installation
+else
+    log "${YELLOW}Fortifty SSC version is '$FORTIFY_SSC_VERSION', installing MySQL 8.0...${RESET}"
+
+    echo ""
+
+    execute_step 5 "MySQL 8 Database Deploy" "MySQL8Installer" "mysql8_installer.sh"
+fi
 
 # Step 6: MySQL 8 Database Deploy
 execute_step 6 "MySQL 8 Fortify SSC Database Deploy" "FortifySSCMySQLDBDockerContainer/HostlessDockerContainer/docker_management_scripts/builder" "fortifyssc_db_builder.sh"
