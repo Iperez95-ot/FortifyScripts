@@ -1,6 +1,6 @@
 # <img width="25" height="25" alt="image" src="https://tomcat.apache.org/res/images/tomcat.png" /> Tomcat11Config (Fortify SSC Tomcat 11.x Configurator)
 
-This Bash script automates the **installation and configuration of Apache Tomcat 11.x** for **OpenText Application Security (Fortify SSC)** version **26.4** and **beyond** on Linux system.
+This Bash script automates the **installation and configuration of Apache Tomcat 11.x** for **OpenText Application Security (Fortify SSC)** version **26.4** and **beyond** on a Linux system.
 It sets up environment variables, systemd services, Tomcat options, and required firewall rules to ensure Fortify SSC runs smoothly.
 
 ---
