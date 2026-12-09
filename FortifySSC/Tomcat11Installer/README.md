@@ -1,4 +1,4 @@
-# <img width="25" height="25" alt="image" src="https://tomcat.apache.org/res/images/tomcat.png" /> Tomcat10Installer (Apache Tomcat 11.x Installation Script)
+# <img width="25" height="25" alt="image" src="https://tomcat.apache.org/res/images/tomcat.png" /> Tomcat11Installer (Apache Tomcat 11.x Installation Script)
 
 This script automates the installation of **Apache Tomcat 11.x** on a Linux system and prepares directories for **OpenText Application Security (Fortify SSC)** 
 versions **26.4** and **beyond** integration.
@@ -8,7 +8,7 @@ It handles directory creation, environment variable loading, Tomcat download, an
 
 ## ⚙️ Features
 
-* 📦 Installs the latest available **Tomcat 10.x** version dynamically.
+* 📦 Installs the latest available **Tomcat 11.x** version dynamically.
 * 🧩 Integrates with **Fortify Software Security Center** directory structure.
 * 📁 Automatically creates installation and application directories.
 * 🌱 Reads environment variables from `.env` file.
@@ -20,9 +20,9 @@ It handles directory creation, environment variable loading, Tomcat download, an
 ## 🗂️ Directory Structure
 
 ```
-Tomcat10Installer/
-|   ├── .env                      # Defines environment variables for Apache Tomcat 10 installation paths and configuration settings
-|   └── tomcat10_installer.sh     # Main script for downloading, installing, and configuring Apache Tomcat 10 on Linux
+Tomcat101Installer/
+|   ├── .env                      # Defines environment variables for Apache Tomcat 11 installation paths and configuration settings
+|   └── tomcat11_installer.sh     # Main script for downloading, installing, and configuring Apache Tomcat 10 on Linux
 └────────────────────────────
 ```
 
@@ -52,12 +52,12 @@ The values are at the discretion of each user.
 3. Make the script executable:
 
    ```bash
-   chmod +x tomcat10_installer.sh
+   chmod +x tomcat11_installer.sh
    ```
 4. Run the script:
 
    ```bash
-   ./tomcat10_installer.sh
+   ./tomcat11_installer.sh
    ```
 
 ---
@@ -65,7 +65,7 @@ The values are at the discretion of each user.
 ## 🧱 Components Used
 
 * 🐚 **Bash** – Script execution environment
-* 🐱 **Apache Tomcat 10.x** – Java application server
+* 🐱 **Apache Tomcat 11.x** – Java application server
 * 🛡️ **OpenText Application Security (Fortify SSC)** – Integration target for secure code analysis
 
 ---
