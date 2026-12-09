@@ -1,6 +1,6 @@
 # <img width="25" height="25" alt="image" src="https://uxwing.com/wp-content/themes/uxwing/download/editing-user-action/padlock-icon.png" /> Tomcat9SSLConfig (Fortify SSC Tomcat 9.x SSL Configuration Script)
 
-This script automates the process of **configuring Secure Sockets Layer (SSL)** for an **Apache Tomcat 9.x** instance running the **Fortify Software Security Center (SSC)** web application on a Linux system.
+This script automates the process of **configuring Secure Sockets Layer (SSL)** for an **Apache Tomcat 9.x** instance running the **Fortify Software Security Center (SSC)** versions **23.2**, **24.2** and **24.4** web application on a Linux system.
 It creates and applies self-signed SSL certificates, updates Tomcat configuration files, modifies Fortify SSC settings, and ensures the service runs securely over HTTPS.
 
 ---
