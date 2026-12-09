@@ -1,6 +1,6 @@
 # 🐱 Tomcat9Config (Fortify SSC Tomcat 9.x Configurator)
 
-This Bash script automates the **installation and configuration of Apache Tomcat 9.x** for **Fortify Software Security Center (SSC)** on Linux system.
+This Bash script automates the **installation and configuration of Apache Tomcat 9.x** for **Fortify Software Security Center (SSC)** versions **23.2**, **24.2** and **24.4** on a Linux system.
 It sets up environment variables, systemd services, Tomcat options, and required firewall rules to ensure Fortify SSC runs smoothly.
 
 ---
