@@ -45,32 +45,32 @@ export FORTIFY_SSC_VERSION
 echo ""
 
 # Prompts the user for the eDirectory version
-echo -ne "${CYAN}Enter the eDirectory to Deploy on the Linux System (e.g: 9.3.1, 9.3.3, etc): ${RESET}"
+#echo -ne "${CYAN}Enter the eDirectory to Deploy on the Linux System (e.g: 9.3.1, 9.3.3, etc): ${RESET}"
     
-read -r EDIRECTORY_VERSION    # eDirectory version to be deployed
+#read -r EDIRECTORY_VERSION    # eDirectory version to be deployed
 
 # Checks if the eDirectory version is empty, if it is, prints an error message and exits the script with a non-zero status
-if [[ -z "$EDIRECTORY_VERSION" ]]; then
-    echo -e "${RED}Error: eDirectory version cannot be empty.${RESET}"
+#if [[ -z "$EDIRECTORY_VERSION" ]]; then
+    #echo -e "${RED}Error: eDirectory version cannot be empty.${RESET}"
 
-    exit 1
-fi
+    #exit 1
+#fi
 
-echo ""
+#echo ""
 
 # Prompts the user for the IdentityConsole version
-echo -ne "${CYAN}Enter the IdentityConsole to Deploy on the Linux System (e.g: 25.2, 26.1, etc): ${RESET}"
+#echo -ne "${CYAN}Enter the IdentityConsole to Deploy on the Linux System (e.g: 25.2, 26.1, etc): ${RESET}"
     
-read -r IDENTITYCONSOLE_VERSION    # IdentityConsole version to be deployed
+#read -r IDENTITYCONSOLE_VERSION    # IdentityConsole version to be deployed
 
 # Checks if the IdentityConsole version is empty, if it is, prints an error message and exits the script with a non-zero status
-if [[ -z "$IDENTITYCONSOLE_VERSION" ]]; then
-    echo -e "${RED}Error: IdentityConsole version cannot be empty.${RESET}"
+#if [[ -z "$IDENTITYCONSOLE_VERSION" ]]; then
+    #echo -e "${RED}Error: IdentityConsole version cannot be empty.${RESET}"
 
-    exit 1
-fi
+    #exit 1
+#fi
 
-echo ""
+#echo ""
 
 # Step 0: Checks if the script is running as root
 echo -e "${YELLOW}Checking if the script is running as root...${RESET}"
@@ -364,10 +364,10 @@ else
 fi
 
 # Step 8: Update Fortify SSC Default Admin Password
-#execute_step 8 "Updates Fortify SSC Default Admin Password" "FortifySSCMySQLDBDockerContainer/UpdateFortifyDefaultAdminPassword" "update_fortify_default_admin_user_password.sh"
+execute_step 8 "Updates Fortify SSC Default Admin Password" "FortifySSCMySQLDBDockerContainer/UpdateFortifyDefaultAdminPassword" "update_fortify_default_admin_user_password.sh"
 
 # Step 9: Uploads Fortify Rulepacks to Fortify SSC
-#execute_step 9 "Uploads Fortify Rulepacks to Fortify SSC" "FortifySSCAPIScripts/UploadFortifyRulepacksToFortifySSC" "UploadFortifyRulepacksToFortifySSC.py"
+execute_step 9 "Uploads Fortify Rulepacks to Fortify SSC" "FortifySSCAPIScripts/UploadFortifyRulepacksToFortifySSC" "UploadFortifyRulepacksToFortifySSC.py"
 
 # Step 10: Pulls from OneDrive the installation files from eDirectory Application, eDirectory API and IdentityConsole for LDAP services 
 #execute_step 10 "OneDrive Files Pull (Download the installation files from LDAP services via rclone)" "LDAPDockerContainer/DockerInstallationFilesPull" "edirectory_identityconsole_one_drive_installation_files_pull.sh"
@@ -375,35 +375,35 @@ fi
 # Step 11: eDirectory Application deployment
 # Checks if eDirectory Application version variable is not empty, if it is, it logs a message indicating that eDirectory Application will be deployed
 # and calls the execute_step function to perform the deployment
-if [[ -n "$EDIRECTORY_VERSION" ]]; then
-    log "${YELLOW}Deploying eDirectory Application version '$EDIRECTORY_VERSION'...${RESET}"
+#if [[ -n "$EDIRECTORY_VERSION" ]]; then
+    #log "${YELLOW}Deploying eDirectory Application version '$EDIRECTORY_VERSION'...${RESET}"
 
-    echo ""
+    #echo ""
 
     #execute_step 11 "eDirectory Application Deployment" "LDAPDockerContainer/EDirectory/${EDIRECTORY_VERSION}/docker_management_scripts/builder" "edirectory_docker_container_builder.sh"
-fi
+#fi
 
 # Step 12: IdentityConsole Application deployment
 # Checks if IdentityConsole Application version variable is not empty, if it is, it logs a message indicating that IdentityConsole Application will be deployed
 # and calls the execute_step function to perform the deployment
-if [[ -n "$IDENTITYCONSOLE_VERSION" ]]; then
-    log "${YELLOW}Deploying IdentityConsole Application version '$IDENTITYCONSOLE_VERSION'...${RESET}"
+#if [[ -n "$IDENTITYCONSOLE_VERSION" ]]; then
+    #log "${YELLOW}Deploying IdentityConsole Application version '$IDENTITYCONSOLE_VERSION'...${RESET}"
 
-    echo ""
+    #echo ""
 
     #execute_step 12 "IdentityConsole Application Deployment" "LDAPDockerContainer/IdentityConsole/${IDENTITYCONSOLE_VERSION}/docker_management_scripts/builder" "identityconsole_docker_container_builder.sh"
-fi
+#fi
 
 # Step 13: eDirectory API deployment
 # Checks if eDirectory API version variable is not empty, if it is, it logs a message indicating that eDirectory API will be deployed
 # and calls the execute_step function to perform the deployment
-if [[ -n "$IDENTITYCONSOLE_VERSION" ]]; then
-    log "${YELLOW}Deploying eDirectory API version '$IDENTITYCONSOLE_VERSION'...${RESET}"
+#if [[ -n "$IDENTITYCONSOLE_VERSION" ]]; then
+    #log "${YELLOW}Deploying eDirectory API version '$IDENTITYCONSOLE_VERSION'...${RESET}"
 
-    echo ""
+    #echo ""
 
     #execute_step 13 "eDirectory API Deployment" "LDAPDockerContainer/EDirectoryAPI/${IDENTITYCONSOLE_VERSION}/docker_management_scripts/builder" "edirectory_api_docker_container_builder.sh"
-fi
+#fi
 
 # Step 14: LDAP Configuration on Fortify SSC
 #execute_step 14 "Configures LDAP Server on Fortify SSC" "FortifySSCAPIScripts/CreateLDAPServerConfig" "CreateLDAPServerConfig.py"

@@ -40,8 +40,8 @@ echo -e "${CYAN}Proceeding to create the MySQL Docker Container for Fortify Soft
 
 echo ""
 
-# Prompts the user for the Fortify SSC version
-echo -ne "${CYAN}Enter the Fortify SSC version to pull from One Drive (e.g: 23.2, 24.2, 24.4, 25.2, 25.4 26.2, 26.4, etc): ${RESET}"
+# Prompts the user for the Fortify SSC version my.cnf file to pull
+echo -ne "${CYAN}Enter the MySQL Server configuration file (my.cnf) to pull from One Drive (e.g: 23.2, 24.2, 24.4, 25.2, 25.4 26.2, 26.4, etc): ${RESET}"
     
 read -r FORTIFY_SSC_VERSION     # Current Fortify SSC version in use												                                                                
 
