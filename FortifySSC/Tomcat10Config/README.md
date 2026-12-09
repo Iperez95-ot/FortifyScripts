@@ -1,6 +1,6 @@
 # <img width="25" height="25" alt="image" src="https://tomcat.apache.org/res/images/tomcat.png" /> Tomcat10Config (Fortify SSC Tomcat 10.x Configurator)
 
-This Bash script automates the **installation and configuration of Apache Tomcat 10.x** for **OpenText Application Security (Fortify SSC)** on Linux system.
+This Bash script automates the **installation and configuration of Apache Tomcat 10.x** for **OpenText Application Security (Fortify SSC)** versions **25.2**, **25.4** and **26.2** on a Linux system.
 It sets up environment variables, systemd services, Tomcat options, and required firewall rules to ensure Fortify SSC runs smoothly.
 
 ---
