@@ -1,6 +1,6 @@
 # <img width="25" height="25" alt="image" src="https://tomcat.apache.org/res/images/tomcat.png" /> Tomcat10Installer (Apache Tomcat 10.x Installation Script)
 
-This script automates the installation of **Apache Tomcat 10.x** on a Linux system and prepares directories for **OpenText Application Security (Fortify SSC)** versions **25.2**, **25.4*** and **26.2*** integration.
+This script automates the installation of **Apache Tomcat 10.x** on a Linux system and prepares directories for **OpenText Application Security (Fortify SSC)** versions **25.2**, **25.4** and **26.2** integration.
 It handles directory creation, environment variable loading, Tomcat download, and extraction automatically.
 
 ---
