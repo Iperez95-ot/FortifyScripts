@@ -26,7 +26,7 @@ echo -e "${CYAN}Proceeding to get Fortify SCA and Tools installation files from 
 echo ""
 
 # Prompts the user for the Fortify SCA and Tools version
-echo -ne "${CYAN}Enter the Fortify SCA and Tools version to pull the installation files from OT-Latam OneDrive (e.g: 23.2, 24.2, 24.4, 25.2, 25.4 26.2, etc): ${RESET}"
+echo -ne "${CYAN}Enter the Fortify SCA and Tools version to pull the installation files from OT-Latam OneDrive (e.g: 23.2, 24.2, 24.4, 25.2, 25.4, 26.2, 26.4, etc): ${RESET}"
     
 read -r FORTIFY_SCA_APP_AND_TOOLS_VERSION    # Fortify SCA and Tools version to be installed and backed up												                                                                
 
@@ -39,7 +39,7 @@ fi
 
 echo ""
 
-# Prompts for patch folder selection
+# Prompts the user for patch folder selection
 echo -e "${CYAN}Select which folder to pull from 'SCA':${RESET}"
 echo "  1) Original Patch only (Base installer)"
 echo "  2) All folders (Original Patch + any maintenance patches like ${FORTIFY_SCA_APP_AND_TOOLS_VERSION}.1)"
