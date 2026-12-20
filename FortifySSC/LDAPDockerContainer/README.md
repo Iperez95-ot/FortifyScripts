@@ -1,4 +1,4 @@
-# <img width="25" height="25" alt="image" src="https://media.licdn.com/dms/image/v2/C4E0BAQGybGsDdJukLw/company-logo_400_400/company-logo_400_400/0/1631320099545?e=1797465600&v=beta&t=YahRRfCp60zh6Q1I8CMFmvNOfAUzuO7HakFDLpIQigw" /> LDAPDockerContainer (eDirectory, eDirectory API and IdentityConsole Docker Containers)
+# <img width="25" height="25" alt="image" src="https://yt3.googleusercontent.com/ytc/AIdro_nXujKqUIcKJQKDqYDtXTrxZScdk8WajwZk1aMNtkxPcAg=s160-c-k-c0x00ffffff-no-rj" /> LDAPDockerContainer (eDirectory, eDirectory API and IdentityConsole Docker Containers)
 
 This project contains all the resources and automation scripts required to set up, manage, and configure **LDAP services** (including **eDirectory Application**, **eDirectory API** and **Identity Console**) within Docker containers for integration with **Fortify SSC** and related systems.
 
