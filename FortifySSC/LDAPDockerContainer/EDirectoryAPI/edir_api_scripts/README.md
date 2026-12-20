@@ -1,4 +1,4 @@
-# 🌐 eDirectory API Scripts
+# <img width="25" height="25" alt="image" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/swagger.svg" /> eDirectory API Scripts
 
 A collection of scripts that interacts with the **NetIQ eDirectory API** for automation, administration, and reporting.
 
