@@ -26,7 +26,7 @@ echo -e "${CYAN}Proceeding to configure OpenText Application Security Tomcat 11.
 echo ""
 
 # Prompts the user for the Application Security version
-echo -ne "${CYAN}Enter the OpenText Application Security version to configure Tomcat 11.x (e.g: 25.2, 25.4, 26.2, etc): ${RESET}"
+echo -ne "${CYAN}Enter the OpenText Application Security version to configure Tomcat 11.x (e.g: 26.4, etc): ${RESET}"
     
 read -r OT_APPLICATION_SECURITY_VERSION     # Current Application Security version to be in use												                                                                
 
