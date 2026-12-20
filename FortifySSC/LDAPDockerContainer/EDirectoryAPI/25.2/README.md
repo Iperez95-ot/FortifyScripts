@@ -1,4 +1,4 @@
-# 🔌⚙️ EDirectory API Docker Containers Environment Variables (build and destroy scripts)
+# <img width="25" height="25" alt="image" src="https://yt3.googleusercontent.com/ytc/AIdro_nXujKqUIcKJQKDqYDtXTrxZScdk8WajwZk1aMNtkxPcAg=s160-c-k-c0x00ffffff-no-rj" /> EDirectory API Docker Containers Environment Variables (build and destroy scripts)
 
 This directory contains automation scripts to **build** and **destroy** Docker containers for **LDAP eDirectory API** and **Swagger eDirectory API Documentation** version **25.2** in a Linux environment.
 The scripts manage SSL certificate extraction, network setup, Swagger authentication creation, and complete container lifecycle automation.
