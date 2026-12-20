@@ -1,4 +1,4 @@
-# 🗂️ EDirectory Application Docker Container Environment Variables (build and destroy scripts)
+# <img width="25" height="25" alt="image" src="https://yt3.googleusercontent.com/ytc/AIdro_nXujKqUIcKJQKDqYDtXTrxZScdk8WajwZk1aMNtkxPcAg=s160-c-k-c0x00ffffff-no-rj" /> EDirectory Application Docker Container Environment Variables (build and destroy scripts)
 
 This directory contains automation scripts to **build** and **destroy** Docker containers for **LDAP eDirectory** version **9.3.1** in a Linux environment.
 The scripts manage SSL certificate creation, Docker volume and network setup, and complete container lifecycle automation.
