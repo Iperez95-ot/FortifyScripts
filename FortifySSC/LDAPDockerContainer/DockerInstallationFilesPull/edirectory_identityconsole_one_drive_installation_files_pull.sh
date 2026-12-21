@@ -53,6 +53,122 @@ fi
 
 echo ""	              				                                        
 
+# Functions #
+
+# Function that prompts the user to select which OneDrive folder (patch) is pulled for a product
+# Parameters: product name, product version, remote OneDrive folder, name of the variable that receives the choice, name of the variable that receives the custom folder name
+prompt_patch_folder() {
+    local product="$1"
+    local version="$2"
+    local remote_root="$3"
+    local choice_var="$4"
+    local name_var="$5"
+    local choice=""
+    local custom=""
+
+    echo -e "${CYAN}Folders available on OneDrive for ${product} ${version}:${RESET}"
+    rclone lsf --dirs-only "$remote_root" | sed 's#/$##; s/^/    - /'
+
+    echo ""
+
+    echo -e "${CYAN}Select which folder to pull for ${product} ${version}:${RESET}"
+    echo "  1) Original Patch only (Base installer)"
+    echo "  2) All folders (Original Patch + all the patches; the Original Patch image is the one loaded)"
+    echo "  3) Custom patch folder name (e.g. '${version}.1 Patch')"
+    echo -ne "${CYAN}Enter your choice [1-3] (Default: 1): ${RESET}"
+
+    read -r choice
+
+    case "$choice" in
+        1)
+            echo -e "${GREEN}Selected Option 1: Original Patch only${RESET}"
+            ;;
+        2)
+            echo -e "${GREEN}Selected Option 2: All folders${RESET}"
+            ;;
+        3)
+            echo -ne "${CYAN}Enter the exact folder name inside ${product} ${version} (e.g., '${version}.1 Patch'): ${RESET}"
+
+            read -r custom
+
+            if [[ -z "$custom" ]]; then
+                echo -e "${RED}Error: The patch folder name cannot be empty.${RESET}"
+
+                exit 1
+            fi
+
+            echo -e "${GREEN}Selected Option 3: '${custom}'${RESET}"
+            ;;
+        *)
+            echo -e "${YELLOW}Defaulting to Option 1: Original Patch${RESET}"
+
+            choice="1"
+            ;;
+    esac
+
+    printf -v "$choice_var" '%s' "$choice"
+    printf -v "$name_var" '%s' "$custom"
+
+    echo ""
+}
+
+# Function that pulls a product folder from OneDrive based on the patch selection
+# The Original Patch (or the root folder when the version has no Original Patch folder) is always pulled first,
+# then the selected patch is pulled over it (option 3) or all the patches are pulled into the 'patches' subdirectory (option 2)
+# Parameters: remote OneDrive folder, local destination directory, patch choice, custom patch folder name
+pull_product_folder() {
+    local remote_root="$1"
+    local dest="$2"
+    local choice="$3"
+    local custom="$4"
+    local base_remote="$remote_root"
+    local has_original=false
+    local folder=""
+
+    if rclone lsf --dirs-only "$remote_root" | grep -qx "Original Patch/"; then
+        has_original=true
+        base_remote="$remote_root/Original Patch"
+    fi
+
+    rclone copy "$base_remote" "$dest" -P
+
+    if [[ "$choice" == "2" && "$has_original" == true ]]; then
+        while IFS= read -r folder; do
+            folder="${folder%/}"
+
+            [[ "$folder" == "Original Patch" ]] && continue
+
+            rclone copy "$remote_root/$folder" "$dest/patches/$folder" -P
+        done < <(rclone lsf --dirs-only "$remote_root")
+
+    elif [[ "$choice" == "3" ]]; then
+        rclone copy "$remote_root/$custom" "$dest" -P
+    fi
+}
+
+# Function that tags a loaded Docker Image with the name and tag expected by the next scripts, if they are different
+# Parameters: docker load output, expected image (name:tag)
+tag_loaded_image() {
+    local load_output="$1"
+    local expected_image="$2"
+    local loaded_image=""
+
+    loaded_image=$(echo "$load_output" | sed -n 's/^Loaded image[^:]*: //p' | tail -n 1)
+
+    if [[ -n "$loaded_image" && "$loaded_image" != "$expected_image" ]]; then
+        echo -e "${YELLOW}Tagging '$loaded_image' as '$expected_image'...${RESET}"
+
+        docker tag "$loaded_image" "$expected_image"
+    fi
+}
+
+EDIRECTORY_REMOTE_DIR="ot-latam_onedrive:Back Up/EDirectory/Product Versions/$EDIRECTORY_VERSION/EDirectory_Docker"                  # OneDrive folder of EDirectory version x.x.x
+IDENTITYCONSOLE_REMOTE_DIR="ot-latam_onedrive:Back Up/IdentityConsole/Product Versions/$IDENTITYCONSOLE_VERSION/IdentityConsole_Docker"  # OneDrive folder of IdentityConsole version xx.x
+
+# Prompts the user for the EDirectory and IdentityConsole patch folders to pull from OneDrive
+prompt_patch_folder "EDirectory" "$EDIRECTORY_VERSION" "$EDIRECTORY_REMOTE_DIR" EDIRECTORY_PATCH_CHOICE EDIRECTORY_PATCH_NAME
+prompt_patch_folder "IdentityConsole" "$IDENTITYCONSOLE_VERSION" "$IDENTITYCONSOLE_REMOTE_DIR" IDENTITYCONSOLE_PATCH_CHOICE IDENTITYCONSOLE_PATCH_NAME
+
 # Removes the dots from the versions (9.3.1 -> 931, 25.2 -> 252)
 EDIRECTORY_VERSION_FULL="${EDIRECTORY_VERSION//./}"               # EDirectory version number without dots
 IDENTITYCONSOLE_VERSION_FULL="${IDENTITYCONSOLE_VERSION//./}"     # IdentityConsole version number without dots	 
@@ -97,8 +213,8 @@ else
    
     echo ""
 
-    rclone copy "ot-latam_onedrive:Back Up/EDirectory/Product Versions/$EDIRECTORY_VERSION/EDirectory_Docker" $EDIRECTORY_LDAP_BACKUP_DIR/EDirectory/$EDIRECTORY_VERSION -P
-    rclone copy "ot-latam_onedrive:Back Up/IdentityConsole/Product Versions/$IDENTITYCONSOLE_VERSION/IdentityConsole_Docker" $EDIRECTORY_LDAP_BACKUP_DIR/IdentityConsole/$IDENTITYCONSOLE_VERSION -P
+    pull_product_folder "$EDIRECTORY_REMOTE_DIR" "$EDIRECTORY_LDAP_BACKUP_DIR/EDirectory/$EDIRECTORY_VERSION" "$EDIRECTORY_PATCH_CHOICE" "$EDIRECTORY_PATCH_NAME"
+    pull_product_folder "$IDENTITYCONSOLE_REMOTE_DIR" "$EDIRECTORY_LDAP_BACKUP_DIR/IdentityConsole/$IDENTITYCONSOLE_VERSION" "$IDENTITYCONSOLE_PATCH_CHOICE" "$IDENTITYCONSOLE_PATCH_NAME"
     cd $EDIRECTORY_LDAP_BACKUP_DIR/IdentityConsole/$IDENTITYCONSOLE_VERSION
     cp -f Silent_Properties_Modified/silent.properties silent.properties
     cd $EDIRECTORY_LDAP_BACKUP_DIR/EDirectory/$EDIRECTORY_VERSION
@@ -124,7 +240,26 @@ else
     # Loads the Docker Image for EDirectory version x.x.x
     echo -e "${CYAN}Loading the Docker Image for EDirectory version $EDIRECTORY_VERSION:${RESET}"
     cd $EDIRECTORY_LDAP_BACKUP_DIR/EDirectory/$EDIRECTORY_VERSION
-    docker load --input eDirectory_$EDIRECTORY_VERSION_FULL.tar.gz
+
+    # Uses the EDirectory image of the selected patch (option 3), otherwise the one from the Original Patch
+    EDIRECTORY_IMAGE_TAR="eDirectory_$EDIRECTORY_VERSION_FULL.tar.gz"
+
+    if [[ "$EDIRECTORY_PATCH_CHOICE" == "3" ]]; then
+        EDIRECTORY_IMAGE_TAR=$(rclone lsf "$EDIRECTORY_REMOTE_DIR/$EDIRECTORY_PATCH_NAME" --include "eDirectory_*.tar.gz" | head -n 1)
+
+        if [[ -z "$EDIRECTORY_IMAGE_TAR" ]]; then
+            echo -e "${RED}Error: No EDirectory image (eDirectory_*.tar.gz) found in the '$EDIRECTORY_PATCH_NAME' folder.${RESET}"
+
+            exit 1
+        fi
+    fi
+
+    echo -e "${CYAN}Loading the image file '$EDIRECTORY_IMAGE_TAR'...${RESET}"
+
+    LOAD_OUTPUT=$(docker load --input "$EDIRECTORY_IMAGE_TAR")
+    echo "$LOAD_OUTPUT"
+
+    tag_loaded_image "$LOAD_OUTPUT" "$EDIRECTORY_IMAGE_NAME:$EDIRECTORY_VERSION"
 
     echo ""
     
@@ -137,7 +272,10 @@ else
     # Loads the Docker Image for IdentityConsole version xx.x
     echo -e "${CYAN}Loading the Docker Image for IdentityConsole version $IDENTITYCONSOLE_VERSION:${RESET}" 
     cd $EDIRECTORY_LDAP_BACKUP_DIR/IdentityConsole/$IDENTITYCONSOLE_VERSION
-    docker load --input identityconsole.tar.gz
+    LOAD_OUTPUT=$(docker load --input identityconsole.tar.gz)
+    echo "$LOAD_OUTPUT"
+
+    tag_loaded_image "$LOAD_OUTPUT" "$IDENTITYCONSOLE_IMAGE_NAME:$IDENTITYCONSOLE_VERSION"
 
     echo ""
     
