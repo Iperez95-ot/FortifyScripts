@@ -42,9 +42,9 @@ if fortify_ssc_version:
     # if so it will set the fortify_ssc_apps_file_directory variable to the Fortify SSC binary files directory
     if fortify_ssc_version in {"23.2", "24.2", "24.4"}:
         fortify_ssc_apps_file_directory = "/opt/Fortify_Software_Security_Center/Fortify_Software_Security_Center_Application_Files"  # Fortify SSC binary files directory
-    # Checks if the fortify_ssc_version variable is 25.2 or 25.4 or 26.2, 
+    # Checks if the fortify_ssc_version variable is 25.2 or 25.4 or 26.2 or 26.4, 
     # if so it will set the fortify_ssc_apps_file_directory variable to the OpenText Application binary files directory  
-    elif fortify_ssc_version in {"25.2", "25.4", "26.2"}:
+    elif fortify_ssc_version in {"25.2", "25.4", "26.2", "26.4"}:
         fortify_ssc_apps_file_directory = "/opt/OpenText_Application_Security/OpenText_Application_Security_Application_Files"  # OpenText Application binary files directory
 else:
     print(colored("Neither 'FORTIFY_SSC_VERSION' nor 'OT_APPLICATION_SECURITY_VERSION' environment variables are set.", 'red'))
