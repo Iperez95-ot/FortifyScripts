@@ -63,7 +63,48 @@ if [ $IDC_CONTAINER_EXISTS -ne 0 ]; then
     
     echo ""
 
-    # Step 2: Builds the IdentityConsole Docker Container
+    # Step 2: Waits until the EDirectory LDAPS port answers with its certificate
+    # IdentityConsole auto-fetches the EDirectory CA certificate on its first start. If EDirectory is not ready yet,
+    # the first configuration fails and the container keeps restarting with "keys.pfx password not stored"
+    EDIRECTORY_LDAPS_ENDPOINT=$(grep -E '^EDIR_HOST=' "$HOST_IDENTITYCONSOLE_SILENT_PROPERTIES_FILE" | head -n 1 | cut -d '=' -f2- | tr -d '"' | awk '{print $1}')
+
+    # Checks if the EDirectory LDAPS endpoint was found in the silent.properties file
+    if [[ -z "$EDIRECTORY_LDAPS_ENDPOINT" ]]; then
+        echo -e "${RED}Error: EDIR_HOST not found in '$HOST_IDENTITYCONSOLE_SILENT_PROPERTIES_FILE'.${RESET}"
+
+        exit 1
+    fi
+
+    echo -e "${YELLOW}Waiting for EDirectory LDAPS '$EDIRECTORY_LDAPS_ENDPOINT' to be ready (timeout: ${EDIRECTORY_LDAPS_WAIT_TIMEOUT:-600}s)${RESET}"
+
+    echo ""
+
+    EDIRECTORY_LDAPS_WAITED=0
+
+    until timeout 10 openssl s_client -connect "$EDIRECTORY_LDAPS_ENDPOINT" </dev/null 2>/dev/null | grep -q "BEGIN CERTIFICATE"; do
+        if (( EDIRECTORY_LDAPS_WAITED >= ${EDIRECTORY_LDAPS_WAIT_TIMEOUT:-600} )); then
+            echo ""
+
+            echo -e "${RED}Error: EDirectory LDAPS '$EDIRECTORY_LDAPS_ENDPOINT' was not ready after ${EDIRECTORY_LDAPS_WAIT_TIMEOUT:-600} seconds.${RESET}"
+
+            exit 1
+        fi
+
+        printf '.'
+        sleep 5
+        EDIRECTORY_LDAPS_WAITED=$(( EDIRECTORY_LDAPS_WAITED + 5 ))
+    done
+
+    echo ""
+
+    # Gives EDirectory some extra seconds to finish its start after LDAPS answers
+    sleep 15
+
+    echo -e "${GREEN}EDirectory LDAPS '$EDIRECTORY_LDAPS_ENDPOINT' is ready.${RESET}"
+
+    echo ""
+
+    # Step 3: Builds the IdentityConsole Docker Container
     echo -e "${YELLOW}Building the Docker Container '$IDENTITYCONSOLE_CONTAINER_NAME'...${RESET}"
 
     echo ""
