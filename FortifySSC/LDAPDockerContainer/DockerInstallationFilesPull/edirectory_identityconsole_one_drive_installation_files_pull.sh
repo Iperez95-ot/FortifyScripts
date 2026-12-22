@@ -73,8 +73,8 @@ prompt_patch_folder() {
 
     echo -e "${CYAN}Select which folder to pull for ${product} ${version}:${RESET}"
     echo "  1) Original Patch only (Base installer)"
-    echo "  2) All folders (Original Patch + all the patches; the Original Patch image is the one loaded)"
-    echo "  3) Custom patch folder name (e.g. '${version}.1 Patch')"
+    echo "  2) All folders (Original Patch + all the patches, every image is loaded)"
+    echo "  3) Original Patch + one patch folder (e.g. '${version}.1 Patch')"
     echo -ne "${CYAN}Enter your choice [1-3] (Default: 1): ${RESET}"
 
     read -r choice
@@ -97,6 +97,13 @@ prompt_patch_folder() {
                 exit 1
             fi
 
+            # Checks that the patch folder exists on OneDrive
+            if ! rclone lsf --dirs-only "$remote_root" | grep -qxF "${custom}/"; then
+                echo -e "${RED}Error: The folder '${custom}' doesn't exist in '${remote_root}'.${RESET}"
+
+                exit 1
+            fi
+
             echo -e "${GREEN}Selected Option 3: '${custom}'${RESET}"
             ;;
         *)
@@ -113,8 +120,8 @@ prompt_patch_folder() {
 }
 
 # Function that pulls a product folder from OneDrive based on the patch selection
-# The Original Patch (or the root folder when the version has no Original Patch folder) is always pulled first,
-# then the selected patch is pulled over it (option 3) or all the patches are pulled into the 'patches' subdirectory (option 2)
+# The Original Patch (or the root folder when the version has no Original Patch folder) is always pulled into the destination directory,
+# then the selected patch (option 3) or all the patches (option 2) are pulled into the 'patches/<patch folder>' subdirectories
 # Parameters: remote OneDrive folder, local destination directory, patch choice, custom patch folder name
 pull_product_folder() {
     local remote_root="$1"
@@ -142,7 +149,7 @@ pull_product_folder() {
         done < <(rclone lsf --dirs-only "$remote_root")
 
     elif [[ "$choice" == "3" ]]; then
-        rclone copy "$remote_root/$custom" "$dest" -P
+        rclone copy "$remote_root/$custom" "$dest/patches/$custom" -P
     fi
 }
 
@@ -161,6 +168,58 @@ tag_loaded_image() {
         docker tag "$loaded_image" "$expected_image"
     fi
 }
+
+# Function that converts a patch folder name into a Docker tag (e.g. '9.3.3.0200 Patch' -> '9.3.3.0200', '26.1.2 Patch' -> '26.1.2')
+# Parameters: patch folder name
+patch_folder_to_tag() {
+    local folder="$1"
+
+    folder="${folder% Patch}"
+    folder="${folder// /_}"
+
+    echo "$folder" | tr -cd 'A-Za-z0-9_.-'
+}
+
+# Function that loads the Docker Images of all the pulled patches of a product and tags them with the patch name
+# The loaded images are added to the PATCH_IMAGES array so they can be pushed to the Private Docker Registry
+# Parameters: product directory, image file pattern, image name
+load_patch_images() {
+    local product_dir="$1"
+    local pattern="$2"
+    local image_name="$3"
+    local patch_dir=""
+    local image_file=""
+    local patch_tag=""
+    local load_output=""
+
+    [[ -d "$product_dir/patches" ]] || return 0
+
+    for patch_dir in "$product_dir"/patches/*/; do
+        patch_dir="${patch_dir%/}"
+        image_file=$(find "$patch_dir" -maxdepth 1 -type f -name "$pattern" | head -n 1)
+
+        if [[ -z "$image_file" ]]; then
+            echo -e "${YELLOW}No image file '$pattern' found in '$patch_dir', skipping it.${RESET}"
+
+            continue
+        fi
+
+        patch_tag=$(patch_folder_to_tag "$(basename "$patch_dir")")
+
+        echo -e "${CYAN}Loading the patch image file '$image_file' as '$image_name:$patch_tag'...${RESET}"
+
+        load_output=$(docker load --input "$image_file")
+        echo "$load_output"
+
+        tag_loaded_image "$load_output" "$image_name:$patch_tag"
+
+        PATCH_IMAGES+=("$image_name:$patch_tag")
+
+        echo ""
+    done
+}
+
+PATCH_IMAGES=()     # Docker Images loaded from the patch folders
 
 EDIRECTORY_REMOTE_DIR="ot-latam_onedrive:Back Up/EDirectory/Product Versions/$EDIRECTORY_VERSION/EDirectory_Docker"                  # OneDrive folder of EDirectory version x.x.x
 IDENTITYCONSOLE_REMOTE_DIR="ot-latam_onedrive:Back Up/IdentityConsole/Product Versions/$IDENTITYCONSOLE_VERSION/IdentityConsole_Docker"  # OneDrive folder of IdentityConsole version xx.x
@@ -217,6 +276,14 @@ else
     pull_product_folder "$IDENTITYCONSOLE_REMOTE_DIR" "$EDIRECTORY_LDAP_BACKUP_DIR/IdentityConsole/$IDENTITYCONSOLE_VERSION" "$IDENTITYCONSOLE_PATCH_CHOICE" "$IDENTITYCONSOLE_PATCH_NAME"
     cd $EDIRECTORY_LDAP_BACKUP_DIR/IdentityConsole/$IDENTITYCONSOLE_VERSION
     cp -f Silent_Properties_Modified/silent.properties silent.properties
+
+    # Prepares the modified silent.properties file of each pulled IdentityConsole patch
+    for PATCH_DIR in patches/*/; do
+        if [[ -f "${PATCH_DIR}Silent_Properties_Modified/silent.properties" ]]; then
+            cp -f "${PATCH_DIR}Silent_Properties_Modified/silent.properties" "${PATCH_DIR}silent.properties"
+        fi
+    done
+
     cd $EDIRECTORY_LDAP_BACKUP_DIR/EDirectory/$EDIRECTORY_VERSION
     cp -f eDirAPI_Conf/edirapi.conf $EDIRECTORY_API_REQUIRED_FILES_DIRECTORY
 
@@ -241,22 +308,13 @@ else
     echo -e "${CYAN}Loading the Docker Image for EDirectory version $EDIRECTORY_VERSION:${RESET}"
     cd $EDIRECTORY_LDAP_BACKUP_DIR/EDirectory/$EDIRECTORY_VERSION
 
-    # Uses the EDirectory image of the selected patch (option 3), otherwise the one from the Original Patch
-    EDIRECTORY_IMAGE_TAR="eDirectory_$EDIRECTORY_VERSION_FULL.tar.gz"
+    # Loads the patch images first (tagged with the patch name) and the Original Patch image last,
+    # so the version tag always points to the Original Patch image even if a patch image comes with the same tag
+    load_patch_images "$EDIRECTORY_LDAP_BACKUP_DIR/EDirectory/$EDIRECTORY_VERSION" "eDirectory_*.tar.gz" "$EDIRECTORY_IMAGE_NAME"
 
-    if [[ "$EDIRECTORY_PATCH_CHOICE" == "3" ]]; then
-        EDIRECTORY_IMAGE_TAR=$(rclone lsf "$EDIRECTORY_REMOTE_DIR/$EDIRECTORY_PATCH_NAME" --include "eDirectory_*.tar.gz" | head -n 1)
+    echo -e "${CYAN}Loading the Original Patch image file 'eDirectory_$EDIRECTORY_VERSION_FULL.tar.gz' as '$EDIRECTORY_IMAGE_NAME:$EDIRECTORY_VERSION'...${RESET}"
 
-        if [[ -z "$EDIRECTORY_IMAGE_TAR" ]]; then
-            echo -e "${RED}Error: No EDirectory image (eDirectory_*.tar.gz) found in the '$EDIRECTORY_PATCH_NAME' folder.${RESET}"
-
-            exit 1
-        fi
-    fi
-
-    echo -e "${CYAN}Loading the image file '$EDIRECTORY_IMAGE_TAR'...${RESET}"
-
-    LOAD_OUTPUT=$(docker load --input "$EDIRECTORY_IMAGE_TAR")
+    LOAD_OUTPUT=$(docker load --input "eDirectory_$EDIRECTORY_VERSION_FULL.tar.gz")
     echo "$LOAD_OUTPUT"
 
     tag_loaded_image "$LOAD_OUTPUT" "$EDIRECTORY_IMAGE_NAME:$EDIRECTORY_VERSION"
@@ -272,6 +330,12 @@ else
     # Loads the Docker Image for IdentityConsole version xx.x
     echo -e "${CYAN}Loading the Docker Image for IdentityConsole version $IDENTITYCONSOLE_VERSION:${RESET}" 
     cd $EDIRECTORY_LDAP_BACKUP_DIR/IdentityConsole/$IDENTITYCONSOLE_VERSION
+
+    # Loads the patch images first (tagged with the patch name) and the Original Patch image last
+    load_patch_images "$EDIRECTORY_LDAP_BACKUP_DIR/IdentityConsole/$IDENTITYCONSOLE_VERSION" "identityconsole.tar.gz" "$IDENTITYCONSOLE_IMAGE_NAME"
+
+    echo -e "${CYAN}Loading the Original Patch image file 'identityconsole.tar.gz' as '$IDENTITYCONSOLE_IMAGE_NAME:$IDENTITYCONSOLE_VERSION'...${RESET}"
+
     LOAD_OUTPUT=$(docker load --input identityconsole.tar.gz)
     echo "$LOAD_OUTPUT"
 
@@ -344,7 +408,25 @@ else
         curl -s -k -u "$REGISTRY_USER:$REGISTRY_PASSWORD" "https://${CUSTOM_REGISTRY_URL}/v2/_catalog" | jq .
 
         echo ""
-    fi  
+    fi
+
+    # Step 8: Tags and pushes the patch Docker Images to the Private Docker Registry
+    if (( ${#PATCH_IMAGES[@]} > 0 )); then
+        echo -e "${YELLOW}Tagging and pushing the patch Docker Images to the Private Registry...${RESET}"
+
+        echo ""
+
+        for PATCH_IMAGE in "${PATCH_IMAGES[@]}"; do
+            docker tag "$PATCH_IMAGE" "$CUSTOM_REGISTRY_URL/$PATCH_IMAGE"
+            docker push "$CUSTOM_REGISTRY_URL/$PATCH_IMAGE"
+
+            echo ""
+        done
+
+        echo -e "${GREEN}Patch Docker Images successfully pushed into the Private Registry: ${PATCH_IMAGES[*]}${RESET}"
+
+        echo ""
+    fi
 fi
 
 # Prints the final message

@@ -31,6 +31,60 @@ check_success() {
     fi
 }
 
+# Function that lists the local Docker Images of a repository (Original Patch and patches) and lets the user select which one to use
+# Parameters: image name, default tag (Original Patch), name of the variable that receives the selected tag
+select_image_tag() {
+    local image_name="$1"
+    local default_tag="$2"
+    local result_var="$3"
+    local tags=()
+    local choice=""
+    local i=0
+    local label=""
+    local default_index=1
+
+    mapfile -t tags < <(docker images "$image_name" --format '{{.Tag}}' | grep -v '<none>' | sort -V -u)
+
+    if (( ${#tags[@]} == 0 )); then
+        echo -e "${RED}Error: No local Docker Images found for '$image_name'. Run the OneDrive files pull script first.${RESET}"
+
+        exit 1
+    fi
+
+    echo -e "${CYAN}Local Docker Images available for '$image_name':${RESET}"
+
+    for i in "${!tags[@]}"; do
+        label=""
+
+        if [[ "${tags[$i]}" == "$default_tag" ]]; then
+            label=" (Original Patch)"
+            default_index=$(( i + 1 ))
+        fi
+
+        echo "  $(( i + 1 ))) $image_name:${tags[$i]}${label}"
+    done
+
+    echo -ne "${CYAN}Select the image to use [1-${#tags[@]}] (Default: ${default_index}): ${RESET}"
+
+    read -r choice
+
+    if [[ -z "$choice" ]]; then
+        choice=$default_index
+    fi
+
+    if ! [[ "$choice" =~ ^[0-9]+$ ]] || (( choice < 1 || choice > ${#tags[@]} )); then
+        echo -e "${RED}Error: Invalid selection '$choice'.${RESET}"
+
+        exit 1
+    fi
+
+    printf -v "$result_var" '%s' "${tags[$(( choice - 1 ))]}"
+
+    echo -e "${GREEN}Selected image: '$image_name:${tags[$(( choice - 1 ))]}'${RESET}"
+
+    echo ""
+}
+
 # Prints the first message
 echo -e "${CYAN}Proceeding to create the Docker Container for EDirectory version $EDIRECTORY_VERSION at $(date)...${RESET}"
 
@@ -54,6 +108,9 @@ if [ $EDIR_DATA_VOLUME_EXISTS -ne 0 ] || [ $EDIR_CONTAINER_EXISTS -ne 0 ]; then
     echo -e "${RED}The Docker Volume '$EDIRECTORY_LDAP_DATA_DOCKER_VOLUME_NAME' and the Docker Container '$EDIRECTORY_CONTAINER_NAME' don't exist.${RESET}"
     
     echo ""
+
+    # Step 0: Selects the EDirectory Docker Image (Original Patch or one of the patches) used to build the container
+    select_image_tag "$EDIRECTORY_IMAGE_NAME" "$EDIRECTORY_VERSION" EDIRECTORY_IMAGE_TAG
 
     # Step 1: Creates a Key file, a Certificate file based on the Key file, a PEM file based on the Key and Certificate files 
     # from the EDirectory Docker Container and adds the Certificate file from the EDirectory Docker Container to the system's trusted CA store
@@ -213,7 +270,7 @@ if [ $EDIR_DATA_VOLUME_EXISTS -ne 0 ] || [ $EDIR_CONTAINER_EXISTS -ne 0 ]; then
 
     echo ""
        
-    echo -e "${GREEN}The Docker Container '$EDIRECTORY_CONTAINER_NAME' was created successfully.${RESET}"
+    echo -e "${GREEN}The Docker Container '$EDIRECTORY_CONTAINER_NAME' was created successfully from the image '$EDIRECTORY_IMAGE_NAME:$EDIRECTORY_IMAGE_TAG'.${RESET}"
 
     echo ""
 else
