@@ -1,0 +1,218 @@
+openapi: 3.0.0
+info:
+  version: 26.1
+  title: eDirectory REST API v2
+  description: "\nThis document provides the list of all V2 endpoints and their JSON request/response details of eDirectory REST API. eDirectory REST API (eDirAPI) is JSON format based ldap access application programming Interface(API) that uses HTTP(s) requests to perform ldap operations. REST is architectural style for distributed hypermedia systems. Using these APIs, web application can provide customized secure access to ldap directory. Users can view and manipulate users, groups, objects.\n\nFor IDC 26.1 and later, use this V2 API for enhanced functionality and validation.\n"
+  license:
+    name: Commercial
+servers:
+  - url: 'https://{server_address}:{port}/{identifier}/{version}/{tenant}'
+    description: Base URL where the REST API v2 will be hosted
+    variables:
+      version:
+        default: v2
+        enum:
+          - v2
+      tenant:
+        default: treename
+      identifier:
+        default: eDirAPI
+paths:
+  "/pki/serverCertificates/backupCertificate":
+    post:
+      summary: Backup the server certificate (v2) - IDC 26.1 and later
+      tags:
+        - Certificate Management
+      operationId: backupServerCertificateV2
+      requestBody:
+        description: Parameters for backing up server certificate using PBES encryption scheme (v2 with enhanced validation)
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BackupServerRequest"
+            examples:
+              default:
+                summary: "V2 Backup Request"
+                value:
+                  serverDN: "company.org"
+                  certificateName: "certificate"
+                  password: "novell"
+                  certProtectionAlgorithm: 0
+      parameters:
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
+      responses:
+        "200":
+          description: Server certificate backup successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BackupResponse"
+        "404":
+          description: Entry not found
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  "/pki/serverCertificates/replaceCertificate":
+    post:
+      summary: Replace the server certificate (v2) - IDC 26.1 and later
+      tags:
+        - Certificate Management
+      operationId: replaceCertificateV2
+      requestBody:
+        description: Parameters for replacing server certificate (v2 with enhanced validation)
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReplaceRequestV2"
+            examples:
+              default:
+                summary: "V2 Replace Request"
+                value:
+                  serverDN: "IDVAULTSERVER.servers.system"
+                  certificateName: "ngf"
+                  certType: "DER"
+                  certificateFile: "MIIDMzCCAhugAwIBAgIEFspxszANBgkqhkiG9w0BAQsFADBKMQ0wCwYDVQQGEwROb25lMQ0wCwYDVQQHEwROb25lMQ4wDAYDVQQKEwVOZXRJUTEMMAoGA1UECxMDRW5nMQwwCgYDVQQDEwNJRE0wHhcNMjQxMTI3MDYxMTAwWhcNMjYxMTI3MDYxMTAwWjBKMQ0wCwYDVQQGEwROb25lMQ0wCwYDVQQHEwROb25lMQ4wDAYDVQQKEwVOZXRJUTEMMAoGA1UECxMDRW5nMQwwCgYDVQQDEwNJRE0wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDYwc6rpS8E/Uk0e0nIcy45kJBeF+jci+GepOa3wJU14/wLTYSWaVU/LBo+TgyENuahVnzoFF1S02J/Ef2FdF39NNgrnmt/eDrKHRUOH4nRG9fIbYX7KxCJ6gr63nMR/3hN3tBnmYrKWrl+DHwhKTihRce6gsYU1jBJto4bNyVnEbQQH2mxq/X+NrakmjLWGuU6vejWBqfftX2aveehEpnzx1c0NAS8/D5G7W3J89XOK8YKm0wb1pZ0gw3Uh7bIj8XRbpBG+OgRMTCPPyHs5T0R++27rC/M2lK7TcoFdoj5+ApPk3ZljUbnSyvSE3JphKhJ1MhdcJFefrVB5XRF+WEXAgMBAAGjITAfMB0GA1UdDgQWBBQptvZ2zfK+cY5bUq2575qR1eTJtTANBgkqhkiG9w0BAQsFAAOCAQEAn61ypt2RcAxl+eWUb2c43T0Dm+pEBAeAyEx/N6Wa+qdpYl2roWnaCLJSzm9tNjwTYG2U5DTJftheeF+++yVuouzbX+BPpNqzzN0A3v0RNWKlcsb2Bhy1tTDCngDd0XbbuqL3BqugAl2bvIQEl2alruy7Y7ZTxIsjE3cHPMj9PRbnxsjFfCxa+GwEfgzFoDynFJlAKglLBulbipEa5nWI/bcuMw1XqrYiZVJDHEcEHYKR8th6JjpOhVNHV7YDHuG7oG2dSDkjCAr9KCh0PDeIejGzkQ5ZU1dg4zW8A1NsCKVM5/3nfc4OGer8DK46+4VgkEaAzHO6eHVkvR40DRR34Q=="
+                  caCertificateFile: "MIIGXjCCBUagAwIBAgIUaR30JbyjhpEXQux4OvehOCbWUIswDQYJKoZIhvcNAQEMBQAwZjEZMBcGA1UEChMQTklDSSBMaWNlbnNlZCBDQTFJMEcGA1UEAxNATklDSSBNYWNoaW5lLVVuaXF1ZSBDQSAxMUZGQUY4OS1DNTgzMTg5N0IyOTZBMjAzMjgzOTY2Q0U4QzMwNUQ0ODAeFw0yNDA5MDkwOTI4MDVaFw0zNDA5MDkwOTI4MDVaMDkxGjAYBgNVBAsTEU9yZ2FuaXphdGlvbmFsIENBMRswGQYDVQQKFBJTTEVTMTJTUDVBMTM3X1RSRUUwggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQC5RfZ2Cpz6+Kf7PXe2FbjsbxvVvqtLh1YIXQNIkdhV7SDtd0I6b55aAdgjBybZFD5H30mo7beVnhUf8i58r5CGwd9byAuZ++7psqBRczd6npNp+twA4Tg7lkclqhjPqm+3i6fyXPa0TzfGzN6TyTm8DvuKUinjriotZrBH9kPe/0gLTy2uuF2vpmvquOknykKmEZtSTRR5qoPwY7Ow4i3ZMPKepDhu+7nWsGibKmvc02RiqTZf73zialQJ0CRgnrMja7yQMLHeVQEAMqEfEbIw2V59eobI2WKtUP+NdyM3j+5s6Bk4Y6Fn2OYsIW7wTkEtTAEz2SdNIX64DxnuAytIgCzHe2PZy3hGLjUeu8UMIGE2Z5/PkZe4ChG7AxMXFw9hRbQdEuAeb6AQc8jZF0hIyQexu7R9FBgeKH8hgc8Yb0iQkvTVet3DXtTtH/5+ya1KIKL0E8Iqk6lQbHBIPktOkOHPy96iCE81i/afqojPBJFsOjNpcgD8k7Kcvp/KFmQW96nUaR7aQjGFhAqWIHqS+70WViNi32gATUYbXjHM5CzwtwMs1yUadzaXszEFRonFYStrF7bAia09avjoaxAbEzbDGDy6SB2TkaM/OaIAKT4tTml1U8Q0Lg1GE87NbCRXZTLQJ8QtGC9NrBHGw1TOUe8iBcSJgaTqannrXB6+2QIDAQABo4ICLzCCAiswHQYDVR0OBBYEFJ8ua9kGnNbVBhPDWD8NbusM5PgpMB8GA1UdIwQYMBaAFOEc+SqOveAn+Uhbcz2uCRakLqGsMAwGA1UdEwQFMAMBAf8wCwYDVR0PBAQDAgEGMIIBzAYLYIZIAYb4NwEJBAEEggG7MIIBtwQCAQABAf8THU5vdmVsbCBTZWN1cml0eSBBdHRyaWJ1dGUodG0pFkNodHRwOi8vZGV2ZWxvcGVyLm5vdmVsbC5jb20vcmVwb3NpdG9yeS9hdHRyaWJ1dGVzL2NlcnRhdHRyc192MTAuaHRtMIIBSKAaAQEAMAgwBgIBAQIBRjAIMAYCAQECAQoCAWmhGgEBADAIMAYCAQECAQAwCDAGAgEBAgEAAgEAogYCARgBAf+jggEEoFgCAQICAgD/AgEAAw0AgAAAAAAAAAAAAAAAAwkAgAAAAAAAAAAwGDAQAgEAAgh//////////wEBAAIEBvDfSDAYMBACAQACCH//////////AQEAAgQG8N9IoVgCAQICAgD/AgEAAw0AQAAAAAAAAAAAAAAAAwkAQAAAAAAAAAAwGDAQAgEAAgh//////////AQEAAgQR/6+JoVgCAQICAgD/AgEAAw0AQAAAAAAAAAAAAAAAAwkAQAAAAAAAAAAwGDAQAgEAAgh//////////AQEAAgQR/6+Jok4wTAIBAgICAP8CAQADDQCA//////////////8DCQCA/////////zASMBACAQACCH//////////AQH/MBIwEAIBAAIIf/////////8BAf8wDQYJKoZIhvcNAQEMBQADggEBAJV7tLIzsgWx8u+nc06QB5UV7F/VW8+N0DtqPi2fxpA19DV1RgITqIPZ56kvPHdpapsbn6Gsy/LVx8lUG3sHnHvlhy8Zm4yAEtnZ+RLjG4HH4JIV7BA0sKa/nLozzAkszQZ6M08aTJvC7iMQ935r9qQ5Eltivgb64dVng/e5zg7j/3ipAF1H2yrRGyz47gB5A76hvh1umJXrE84Gik8/w/tDiDiCVJHdWl3CfOMzPkd09C1+YBwDf1AodcapwkB/MOYgMB0VbVhvtmX0hGLaIXQmCaiX9NrLwlLNd0258KG1mXvqhueSjiawvoQz8TvE+y+t0Uf5Mrd55Qk+7UsKZ+M="
+                  waiveFlag: 1
+      parameters:
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
+      responses:
+        "200":
+          description: Certificate replaced successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+        "404":
+          description: Entry not found
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+components:
+  schemas:
+    Error:
+      type: object
+      properties:
+        code:
+          type: integer
+        message:
+          type: string
+    BackupServerRequest:
+      type: object
+      description: Request for backup server certificate
+      properties:
+        serverDN:
+          type: string
+          description: Distinguished Name of the server
+          example: "company.org"
+        certificateName:
+          type: string
+          description: Name of the certificate to backup
+          example: "certificate"
+        password:
+          type: string
+          description: Password for backup encryption
+          example: "novell"
+        certProtectionAlgorithm:
+          type: integer
+          description: Certificate protection algorithm
+          example: 0
+    BackupResponse:
+      type: object
+      description: Response from backup server certificate operation
+      properties:
+        status:
+          type: string
+          description: Status of the backup operation
+          example: "success"
+        backupData:
+          type: string
+          description: Encrypted backup data
+    ReplaceRequestV2:
+      type: object
+      description: Request for replace server certificate (V2 with enhanced validation)
+      properties:
+        serverDN:
+          type: string
+          description: Distinguished Name of the server
+          example: "IDVAULTSERVER.servers.system"
+        certificateName:
+          type: string
+          description: Name of the certificate
+          example: "ngf"
+        certType:
+          type: string
+          description: Certificate type (DER, PEM, etc.)
+          example: "DER"
+        certificateFile:
+          type: string
+          description: Base64 encoded certificate file
+          example: "MIIDMzCCAhugAwIBAgIEFspxszAN..."
+        caCertificateFile:
+          type: string
+          description: Base64 encoded CA certificate file
+          example: "MIIGXjCCBUagAwIBAgIUaR30Jbyj..."
+        waiveFlag:
+          type: integer
+          description: Waive validation flag (1 = waive, 0 = strict)
+          example: 1
+    SuccessResponse:
+      type: object
+      description: Generic success response
+      properties:
+        status:
+          type: string
+          description: Status of the operation
+          example: "success"
+        message:
+          type: string
+          description: Success message
+          example: "Certificate replaced successfully"
