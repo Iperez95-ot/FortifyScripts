@@ -2749,7 +2749,7 @@ paths:
     post:
       summary: Export the user certificate
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: exportUserCertificate
       requestBody:
         description: parameters for Export user Certificate
@@ -2759,27 +2759,27 @@ paths:
             schema:
               $ref: '#/components/schemas/ExportUserRequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '200':
           description: Certificate export successfull
@@ -2795,7 +2795,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/userCertificates/getCertificates:
+  "/ot-tree/pki/userCertificates/getCertificates":
     post:
       summary: Get the user certificate
       tags:
