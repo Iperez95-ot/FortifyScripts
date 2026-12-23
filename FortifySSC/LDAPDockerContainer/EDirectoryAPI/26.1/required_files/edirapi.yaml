@@ -1565,56 +1565,51 @@ paths:
     post:
       summary: Remove the present Replica
       tags:
-      - v1 - Partition And Replica
+        - v1 - Partition And Replica
       operationId: RemoveReplica
       requestBody:
-        description: 'Remove the Replica
-
+        description: |-
+          Remove the Replica
           - Replica type are
-
           a) MASTER
-
           b) READ_WRITE
-
           c) READ_ONLY
-
           d) SPARSE_WRITE
-
-          e) SPARSE_READ'
+          e) SPARSE_READ
         required: true
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/removeReplicaRequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
-      - name: partition DN
-        in: path
-        required: true
-        description: The resource DN of the entry of the search base - note that * denotes more items
-        schema:
-          type: string
-          example: o=novell
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
+        - name: partition DN
+          in: path
+          required: true
+          description: The resource DN of the entry of the search base - note that * denotes more items
+          schema:
+            type: string
+            example: o=novell
       responses:
         '200':
           description: Replica removed  Successfully
@@ -1630,60 +1625,55 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/{partition DN}/getReplicaInfo:
+  '/ot-tree/{partition DN}/getReplicaInfo':
     post:
       summary: Get the  Replica Information
       tags:
-      - v1 - Partition And Replica
+        - v1 - Partition And Replica
       operationId: getReplicaInfo
       requestBody:
-        description: 'Get Replica Information
-
+        description: |-
+          Get Replica Information
           - Replica type are
-
           a) MASTER
-
           b) READ_WRITE
-
           c) READ_ONLY
-
           d) SPARSE_WRITE
-
-          e) SPARSE_READ'
+          e) SPARSE_READ
         required: true
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/getReplicaInfoRequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
-      - name: partition DN
-        in: path
-        required: true
-        description: The resource DN of the entry of the search base - note that * denotes more items
-        schema:
-          type: string
-          example: o=novell
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
+        - name: partition DN
+          in: path
+          required: true
+          description: The resource DN of the entry of the search base - note that * denotes more items
+          schema:
+            type: string
+            example: o=novell
       responses:
         '200':
           description: Give the Replica info in that server
@@ -1703,41 +1693,41 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/{server DN}/listReplicas:
+  '/ot-tree/{server DN}/listReplicas':
     get:
       summary: List Of Replica that reside on specific server
       tags:
-      - v1 - Partition And Replica
+        - v1 - Partition And Replica
       operationId: listReplica
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
-      - name: server DN
-        in: path
-        required: true
-        description: The resource DN of the entry of the search base - note that * denotes more items
-        schema:
-          type: string
-          example: o=novell/cn=server2
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
+        - name: server DN
+          in: path
+          required: true
+          description: The resource DN of the entry of the search base - note that * denotes more items
+          schema:
+            type: string
+            example: o=novell/cn=server2
       responses:
         '200':
           description: list the Replica present in that server
@@ -1757,11 +1747,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/{server DN}/setReplicaFilter:
+  '/ot-tree/{server DN}/setReplicaFilter':
     post:
       summary: Set the Filter on the server
       tags:
-      - v1 - Partition And Replica
+        - v1 - Partition And Replica
       operationId: setReplicaFilter
       requestBody:
         description: set the filters to server Replica
@@ -1771,34 +1761,34 @@ paths:
             schema:
               $ref: '#/components/schemas/setReplicaFilterRequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
-      - name: server DN
-        in: path
-        required: true
-        description: The resource DN of the entry of the search base - note that * denotes more items
-        schema:
-          type: string
-          example: cn=server2,o=novell
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
+        - name: server DN
+          in: path
+          required: true
+          description: The resource DN of the entry of the search base - note that * denotes more items
+          schema:
+            type: string
+            example: cn=server2,o=novell
       responses:
         '200':
           description: Set Replica filter   created  successfully
@@ -1814,41 +1804,41 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/{server DN}/getReplicaFilter:
+  '/ot-tree/{server DN}/getReplicaFilter':
     get:
       summary: get the filter Replica details on that server
       tags:
-      - v1 - Partition And Replica
+        - v1 - Partition And Replica
       operationId: getReplicaFilter
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
-      - name: server DN
-        in: path
-        required: true
-        description: The resource DN of the entry of the search base - note that * denotes more items
-        schema:
-          type: string
-          example: o=novell/cn=server2
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
+        - name: server DN
+          in: path
+          required: true
+          description: The resource DN of the entry of the search base - note that * denotes more items
+          schema:
+            type: string
+            example: o=novell/cn=server2
       responses:
         '200':
           description: list the Replica present in that server
@@ -1868,7 +1858,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/{server DN}/updatePrSync:
+  '/ot-tree/{server DN}/updatePrSync':
     post:
       summary: Update prSync on given objects
       tags:
@@ -1919,11 +1909,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/{resource DN}/passwordModify:
+  '/ot-tree/{resource DN}/passwordModify':
     post:
       summary: LDAP Password Modify Extended Operation
       tags:
-      - v1 - Resource Management
+        - v1 - Resource Management
       operationId: PasswordModifyExtended
       requestBody:
         description: oldpassword and newPassword will be present in the request body and UserIdentity will be passed in the URL as resource DN. oldpassword and newPassword will be in base64 encoded format
@@ -1933,36 +1923,36 @@ paths:
             schema:
               $ref: '#/components/schemas/PasswordModifyRequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
-      - name: resource DN
-        in: path
-        required: true
-        description: The resource DN of the entry
-        schema:
-          type: string
-          example: o=alice%2Fcn=bob
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
+        - name: resource DN
+          in: path
+          required: true
+          description: The resource DN of the entry
+          schema:
+            type: string
+            example: o=alice%2Fcn=bob
       security:
-      - cookieAuth: []
+        - cookieAuth: []
       responses:
         '200':
           description: password modify success
@@ -1988,11 +1978,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/{server DN}/triggerLimber:
+  '/ot-tree/{server DN}/triggerLimber':
     post:
       summary: Trigger Limber background process on the server DN
       tags:
-      - v1 - Resource Management
+        - v1 - Resource Management
       operationId: triggerLimber
       requestBody:
         description: Request body will be empty
@@ -2002,36 +1992,36 @@ paths:
             schema:
               $ref: '#/components/schemas/triggerLimberPost'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
-      - name: server DN
-        in: path
-        required: true
-        description: The server DN on which the Limber process is to be triggred
-        schema:
-          type: string
-          example: o=alice%2Fcn=SLES11SP3server
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
+        - name: server DN
+          in: path
+          required: true
+          description: The server DN on which the Limber process is to be triggred
+          schema:
+            type: string
+            example: o=alice%2Fcn=SLES11SP3server
       security:
-      - cookieAuth: []
+        - cookieAuth: []
       responses:
         '200':
           description: Limber process trigerred successfully
@@ -2047,11 +2037,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/serverCertificates/createCertificate:
+  "/ot-tree/pki/serverCertificates/createCertificate":
     post:
       summary: Create the Server Certificate
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: createServerCertificate
       requestBody:
         description: parameters for Create  server certificate
@@ -2061,27 +2051,27 @@ paths:
             schema:
               $ref: '#/components/schemas/CreateServerRequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '201':
           description: Certificate Created Successfully
@@ -2097,11 +2087,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/serverCertificates/importCertificate:
+  "/ot-tree/pki/serverCertificates/importCertificate":
     post:
       summary: Create the Server Certificate with import method
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: importServerCertificate
       requestBody:
         description: parameters for Create server certificate with import method
@@ -2111,27 +2101,27 @@ paths:
             schema:
               $ref: '#/components/schemas/ImportServerRequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '201':
           description: Certificate Created Successfully
@@ -2147,12 +2137,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/serverCertificates/backupCertificate:
+  "/ot-tree/pki/serverCertificates/backupCertificate":
     post:
       summary: Backup the server certificate (v1) - IDC 25.4
       description: V1 API for backing up a server certificate. Compatible with IDC 25.4. For IDC 26.1 and later, use the v2 API.
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: backupServerCertificate
       requestBody:
         description: Parameters for backing up server certificate using PBES encryption scheme
@@ -2169,27 +2159,27 @@ paths:
                   certificateName: certificate
                   password: novell
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '200':
           description: Server certificate backup successful
@@ -2205,11 +2195,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/serverCertificates/exportCertificate:
+  "/ot-tree/pki/serverCertificates/exportCertificate":
     post:
       summary: Export the server certificate
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: exportServerCertificate
       requestBody:
         description: parameters for Export server Certificate
@@ -2219,27 +2209,27 @@ paths:
             schema:
               $ref: '#/components/schemas/CertificateRequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '200':
           description: Certificate export successfull
@@ -2255,11 +2245,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/serverCertificates/decodeCSR:
+  "/ot-tree/pki/serverCertificates/decodeCSR":
     post:
       summary: Decode the Certificate
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: decodeCSR
       requestBody:
         description: parameters for decode certificate
@@ -2269,27 +2259,27 @@ paths:
             schema:
               $ref: '#/components/schemas/Decode'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '200':
           description: Decoding the certificate successfull
@@ -2305,11 +2295,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/serverCertificates/getCertificates:
+  "/ot-tree/pki/serverCertificates/getCertificates":
     post:
       summary: Get the server certificate
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: getServerCertificate
       requestBody:
         description: parameters for Get server certificate
@@ -2319,27 +2309,27 @@ paths:
             schema:
               $ref: '#/components/schemas/GetRequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '200':
           description: Server Certificate Retrieved successfull
@@ -2355,11 +2345,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/serverCertificates/getChain:
+  "/ot-tree/pki/serverCertificates/getChain":
     post:
       summary: Get the chain certificate
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: getChainCertificate
       requestBody:
         description: parameters for Certificate Hierarchy
@@ -2369,27 +2359,27 @@ paths:
             schema:
               $ref: '#/components/schemas/GetRequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '200':
           description: chain Certificate Retrieved successfull
@@ -2405,11 +2395,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/serverCertificates/getCSR:
+  "/ot-tree/pki/serverCertificates/getCSR":
     post:
       summary: Get the CSR(Certificate Signing Request)
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: getCSR
       requestBody:
         description: parameters for Get CSR
@@ -2419,27 +2409,27 @@ paths:
             schema:
               $ref: '#/components/schemas/GetCSRRequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '200':
           description: CSR retrieved successful
