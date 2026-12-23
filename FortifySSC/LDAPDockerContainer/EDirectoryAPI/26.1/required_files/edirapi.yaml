@@ -78,25 +78,25 @@ paths:
     get:
       summary: List all Syntaxes
       tags:
-      - v1 - Syntaxes
+        - v1 - Syntaxes
       operationId: listSyntaxes
       security:
-      - cookieAuth: []
+        - cookieAuth: []
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
       responses:
         '200':
           description: List of all syntaxes
@@ -110,36 +110,36 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/schema/syntaxes/{id}:
+  '/ot-tree/schema/syntaxes/{id}':
     get:
       summary: List syntax referred by {id}
       tags:
-      - v1 - Syntaxes
+        - v1 - Syntaxes
       operationId: getSyntax
       security:
-      - cookieAuth: []
+        - cookieAuth: []
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - name: id
-        in: path
-        required: true
-        description: The id of the syntax
-        schema:
-          type: string
-        example: 1361411466115121200
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - name: id
+          in: path
+          required: true
+          description: The id of the syntax
+          schema:
+            type: string
+          example: 1361411466115121200
       responses:
         '200':
           description: Syntax definition
@@ -159,25 +159,25 @@ paths:
     get:
       summary: List all attributes
       tags:
-      - v1 - Attributes
+        - v1 - Attributes
       operationId: listAttributes
       security:
-      - cookieAuth: []
+        - cookieAuth: []
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
       responses:
         '200':
           description: List of all attributes
@@ -194,7 +194,7 @@ paths:
     post:
       summary: Create an attribute definition
       tags:
-      - v1 - Attributes
+        - v1 - Attributes
       operationId: postAttribute
       requestBody:
         description: The attribute definition
@@ -204,29 +204,29 @@ paths:
             schema:
               $ref: '#/components/schemas/AttributePost'
       security:
-      - cookieAuth: []
+        - cookieAuth: []
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '201':
           description: Attribute created
@@ -242,35 +242,35 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/schema/attributes/{name}:
+  '/ot-tree/schema/attributes/{name}':
     get:
       summary: Get attribute definition defined by {name}
       tags:
-      - v1 - Attributes
+        - v1 - Attributes
       operationId: getAttribute
       security:
-      - cookieAuth: []
+        - cookieAuth: []
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - name: name
-        in: path
-        required: true
-        description: The name of the attribute
-        schema:
-          type: string
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - name: name
+          in: path
+          required: true
+          description: The name of the attribute
+          schema:
+            type: string
       responses:
         '200':
           description: Attribute definition
@@ -289,38 +289,38 @@ paths:
     delete:
       summary: Delete an attribute definition
       tags:
-      - v1 - Attributes
+        - v1 - Attributes
       operationId: delAttribute
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
-      - name: name
-        in: path
-        required: true
-        description: The name of the attribute
-        schema:
-          type: string
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
+        - name: name
+          in: path
+          required: true
+          description: The name of the attribute
+          schema:
+            type: string
       security:
-      - cookieAuth: []
+        - cookieAuth: []
       responses:
         '204':
           description: Deletion success
@@ -336,25 +336,25 @@ paths:
     get:
       summary: List all objectClasses
       tags:
-      - v1 - ObjectClasses
+        - v1 - ObjectClasses
       operationId: listObjectClass
       security:
-      - cookieAuth: []
+        - cookieAuth: []
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
       responses:
         '200':
           description: List of all ObjectClasses
@@ -371,30 +371,30 @@ paths:
     post:
       summary: Create an objectClass definition
       tags:
-      - v1 - ObjectClasses
+        - v1 - ObjectClasses
       operationId: postObjectClass
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       requestBody:
         description: The attribute definition
         required: true
@@ -403,7 +403,7 @@ paths:
             schema:
               $ref: '#/components/schemas/ObjectClassPost'
       security:
-      - cookieAuth: []
+        - cookieAuth: []
       responses:
         '201':
           description: ObjectClass created
@@ -422,30 +422,30 @@ paths:
     put:
       summary: Update the objectClass definition
       tags:
-      - v1 - ObjectClasses
+        - v1 - ObjectClasses
       operationId: putObjectClass
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       requestBody:
         description: The attribute definition
         required: true
@@ -454,7 +454,7 @@ paths:
             schema:
               $ref: '#/components/schemas/ObjectClassPost'
       security:
-      - cookieAuth: []
+        - cookieAuth: []
       responses:
         '201':
           description: ObjectClass updated
@@ -470,35 +470,35 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/schema/objectClasses/{name}:
+  '/ot-tree/schema/objectClasses/{name}':
     get:
       summary: Get an ObjectClass definition specified by {name}
       tags:
-      - v1 - ObjectClasses
+        - v1 - ObjectClasses
       operationId: getObjectClass
       security:
-      - cookieAuth: []
+        - cookieAuth: []
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - name: name
-        in: path
-        required: true
-        description: The name of the objectClass
-        schema:
-          type: string
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - name: name
+          in: path
+          required: true
+          description: The name of the objectClass
+          schema:
+            type: string
       responses:
         '200':
           description: ObjectClass definition
@@ -517,36 +517,36 @@ paths:
     delete:
       summary: Delete an ObjectClass definition
       tags:
-      - v1 - ObjectClasses
+        - v1 - ObjectClasses
       operationId: delObjectClass
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token.
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
-      - name: name
-        in: path
-        required: true
-        description: The name of the ObjectClass
-        schema:
-          type: string
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token.
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
+        - name: name
+          in: path
+          required: true
+          description: The name of the ObjectClass
+          schema:
+            type: string
       security:
       - cookieAuth: []
       responses:
@@ -564,25 +564,25 @@ paths:
     get:
       summary: Find if session is valid. Please note that url should not include treename, e.g., https://10.10.10.10:9000/eDirAPI/v1/session
       tags:
-      - v1 - Session
+        - v1 - Session
       operationId: validateSession
       security:
-      - cookieAuth: []
+        - cookieAuth: []
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
       responses:
         '200':
           description: Session definition
@@ -597,23 +597,23 @@ paths:
     post:
       summary: Create a session - Login. Please note that url should not include treename, e.g., https://10.10.10.10:9000/eDirAPI/v1/session
       tags:
-      - v1 - Session
+        - v1 - Session
       operationId: createSession
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       requestBody:
         description: Data required for a session
         required: true
@@ -646,32 +646,32 @@ paths:
     delete:
       summary: Delete a session - Logout. Please note that url should not include treename, e.g., https://10.10.10.10:9000/eDirAPI/v1/session
       tags:
-      - v1 - Session
+        - v1 - Session
       operationId: deleteSession
       security:
-      - cookieAuth: []
+        - cookieAuth: []
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '204':
           description: Deletion success
@@ -745,22 +745,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/getanticsrftoken:
+  '/ot-tree/getanticsrftoken':
     get:
       summary: Generate the aticsrftoken and provide the Generated token in the header name "X-CSRF-Token" for the next requests. Call this endpoint once just after session creation.
       tags:
-      - v1 - AntiCsrfToken
+        - v1 - AntiCsrfToken
       operationId: getanicsrftoken
       security:
-      - cookieAuth: []
+        - cookieAuth: []
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
       responses:
         '200':
           description: antiCSRF token success
@@ -773,11 +773,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/{base DN}/search:
+  '/ot-tree/{base DN}/search':
     post:
       summary: Create a search request. Note that in case of tree root as the base, just use '/search' without any extra empty '/' characters in the url. Ex:- 'https://10.10.10.10:9000/eDirAPI/v1/{treename}/search' for root search, 'https://10.10.10.10:9000/eDirAPI/v1/{treename}/{dn}/search' for base dn search.
       tags:
-      - v1 - Search
+        - v1 - Search
       operationId: createSearch
       requestBody:
         description: Parameters of the search request
@@ -787,36 +787,36 @@ paths:
             schema:
               $ref: '#/components/schemas/PaginatedSearchRequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
-      - name: base DN
-        in: path
-        required: true
-        description: The resource DN of the base entry
-        schema:
-          type: string
-          example: o=alice%2Fcn=bob
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
+        - name: base DN
+          in: path
+          required: true
+          description: The resource DN of the base entry
+          schema:
+            type: string
+            example: o=alice%2Fcn=bob
       security:
-      - cookieAuth: []
+        - cookieAuth: []
       responses:
         '200':
           description: Search response
@@ -834,11 +834,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/{base DN}/vlvSearch:
+  '/ot-tree/{base DN}/vlvSearch':
     post:
       summary: Create a vlv search request. Note that in case of tree root as the base, /vlvSearch should be used.
       tags:
-      - v1 - Search
+        - v1 - Search
       operationId: createVLVSearch
       requestBody:
         description: Parameters of the search request
@@ -848,36 +848,36 @@ paths:
             schema:
               $ref: '#/components/schemas/SearchRequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
           example: https://hostname:port
-      - name: base DN
-        in: path
-        required: true
-        description: The resource DN of the base entry
-        schema:
-          type: string
-          example: o=alice%2Fcn=bob
+        - name: base DN
+          in: path
+          required: true
+          description: The resource DN of the base entry
+          schema:
+            type: string
+            example: o=alice%2Fcn=bob
       security:
-      - cookieAuth: []
+        - cookieAuth: []
       responses:
         '200':
           description: Search response
@@ -895,36 +895,36 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/{resource DN}/:
+  '/ot-tree/{resource DN}/':
     get:
       summary: List children of objects under resource DN
       tags:
-      - v1 - Resource Management
+        - v1 - Resource Management
       operationId: listEntry
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - name: resource DN
-        in: path
-        required: true
-        description: The resource DN of the entry
-        schema:
-          type: string
-          example: o=alice%2Fcn=bob
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - name: resource DN
+          in: path
+          required: true
+          description: The resource DN of the entry
+          schema:
+            type: string
+            example: o=alice%2Fcn=bob
       security:
-      - cookieAuth: []
+        - cookieAuth: []
       responses:
         '200':
           description: Entry read success
@@ -946,41 +946,41 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/{container DN}:
+  '/ot-tree/{container DN}':
     post:
       summary: Create an entry
       tags:
-      - v1 - Resource Management
+        - v1 - Resource Management
       operationId: postEntry
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
-      - name: container DN
-        in: path
-        required: true
-        description: The container DN of the entry of the search base - note that * denotes more items
-        schema:
-          type: string
-          example: o=alice%2Fcn=bob
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
+        - name: container DN
+          in: path
+          required: true
+          description: The container DN of the entry of the search base - note that * denotes more items
+          schema:
+            type: string
+            example: o=alice%2Fcn=bob
       requestBody:
         description: The Entry data
         required: true
@@ -989,7 +989,7 @@ paths:
             schema:
               $ref: '#/components/schemas/EntryPost'
       security:
-      - cookieAuth: []
+        - cookieAuth: []
       responses:
         '201':
           description: Entry created
@@ -1005,36 +1005,36 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/{resource DN}:
+  '/ot-tree/{resource DN}':
     get:
       summary: Get an object referred to by resource DN
       tags:
-      - v1 - Resource Management
+        - v1 - Resource Management
       operationId: readEntry
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - name: resource DN
-        in: path
-        required: true
-        description: The resource DN of the entry
-        schema:
-          type: string
-          example: o=alice%2Fcn=bob
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - name: resource DN
+          in: path
+          required: true
+          description: The resource DN of the entry
+          schema:
+            type: string
+            example: o=alice%2Fcn=bob
       security:
-      - cookieAuth: []
+        - cookieAuth: []
       responses:
         '200':
           description: Entry definition
@@ -1053,39 +1053,39 @@ paths:
     delete:
       summary: Delete an entry
       tags:
-      - v1 - Resource Management
+        - v1 - Resource Management
       operationId: deleteEntry
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token.
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
-      - name: resource DN
-        in: path
-        required: true
-        description: The resource DN of the entry
-        schema:
-          type: string
-          example: o=alice%2Fcn=bob
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token.
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
+        - name: resource DN
+          in: path
+          required: true
+          description: The resource DN of the entry
+          schema:
+            type: string
+            example: o=alice%2Fcn=bob
       security:
-      - cookieAuth: []
+        - cookieAuth: []
       responses:
         '204':
           description: Deletion success
@@ -1100,37 +1100,37 @@ paths:
     patch:
       summary: Modify an entry
       tags:
-      - v1 - Resource Management
+        - v1 - Resource Management
       operationId: patchEntry
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
-      - name: resource DN
-        in: path
-        required: true
-        description: The resource DN of the entry
-        schema:
-          type: string
-          example: o=alice%2Fcn=bob
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
+        - name: resource DN
+          in: path
+          required: true
+          description: The resource DN of the entry
+          schema:
+            type: string
+            example: o=alice%2Fcn=bob
       requestBody:
         description: The entry modification data in JSON Patch format
         required: true
@@ -1139,7 +1139,7 @@ paths:
             schema:
               $ref: '#/components/schemas/Patch'
       security:
-      - cookieAuth: []
+        - cookieAuth: []
       responses:
         '204':
           description: Modification success
@@ -1153,11 +1153,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/move:
+  '/ot-tree/move':
     post:
       summary: Moves, renames and/or copies an entry
       tags:
-      - v1 - Resource Management
+        - v1 - Resource Management
       operationId: moveEntry
       requestBody:
         description: The entry move, rename and/or copy data in JSON format
@@ -1167,29 +1167,29 @@ paths:
             schema:
               $ref: '#/components/schemas/MoveItem'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       security:
-      - cookieAuth: []
+        - cookieAuth: []
       responses:
         '204':
           description: Operation success
@@ -1203,41 +1203,41 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MoveResponse'
-  /ot-tree/{resource DN}/compare:
+  '/ot-tree/{resource DN}/compare':
     post:
       summary: Compares the value(s) of given attribute of a dn
       tags:
-      - v1 - Resource Management
+        - v1 - Resource Management
       operationId: compareEntry
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
-      - name: resource DN
-        in: path
-        required: true
-        description: The resource DN of the entry
-        schema:
-          type: string
-          example: o=alice%2Fcn=bob
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
+        - name: resource DN
+          in: path
+          required: true
+          description: The resource DN of the entry
+          schema:
+            type: string
+            example: o=alice%2Fcn=bob
       requestBody:
         description: The entry attribute and values to be compared in JSON format
         required: true
@@ -1246,7 +1246,7 @@ paths:
             schema:
               $ref: '#/components/schemas/Compare'
       security:
-      - cookieAuth: []
+        - cookieAuth: []
       responses:
         '200':
           description: Comparison done
@@ -1256,11 +1256,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/{resource DN}/privileges:
+  '/ot-tree/{resource DN}/privileges':
     post:
       summary: Get the privileges list of trustee DN for the resource DN for a given set of attributes
       tags:
-      - v1 - Resource Management
+        - v1 - Resource Management
       operationId: getPrivList
       requestBody:
         description: Trustee DN and a list of attributes of the trustee DN for which the rights are asked
@@ -1270,36 +1270,36 @@ paths:
             schema:
               $ref: '#/components/schemas/GetPrivListRequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
-      - name: resource DN
-        in: path
-        required: true
-        description: The resource DN of the entry
-        schema:
-          type: string
-          example: o=alice%2Fcn=bob
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
+        - name: resource DN
+          in: path
+          required: true
+          description: The resource DN of the entry
+          schema:
+            type: string
+            example: o=alice%2Fcn=bob
       security:
-      - cookieAuth: []
+        - cookieAuth: []
       responses:
         '200':
           description: List of attributes and corresponding privileges
@@ -1319,11 +1319,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/{partition DN}/splitPartition:
+  '/ot-tree/{partition DN}/splitPartition':
     post:
       summary: Split the Partitons rooted at DN from  parent partition
       tags:
-      - v1 - Partition And Replica
+        - v1 - Partition And Replica
       operationId: splitPartions
       requestBody:
         description: Split the  partitions
@@ -1333,34 +1333,34 @@ paths:
             schema:
               $ref: '#/components/schemas/SplitRequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
-      - name: partition DN
-        in: path
-        required: true
-        description: The resource DN of the entry of the search base - note that * denotes more items
-        schema:
-          type: string
-          example: o=novell
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
+        - name: partition DN
+          in: path
+          required: true
+          description: The resource DN of the entry of the search base - note that * denotes more items
+          schema:
+            type: string
+            example: o=novell
       responses:
         '200':
           description: Split Partition  created  successfully
@@ -1376,11 +1376,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/{partition DN}/mergePartitions:
+  '/ot-tree/{partition DN}/mergePartitions':
     post:
       summary: Merge the Partitons rooted at DN with parent partition
       tags:
-      - v1 - Partition And Replica
+        - v1 - Partition And Replica
       operationId: mergePartions
       requestBody:
         description: Merge the splited partitions
@@ -1390,34 +1390,34 @@ paths:
             schema:
               $ref: '#/components/schemas/MergeRequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
-      - name: partition DN
-        in: path
-        required: true
-        description: The resource DN of the entry of the search base - note that * denotes more items
-        schema:
-          type: string
-          example: o=novell
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
+        - name: partition DN
+          in: path
+          required: true
+          description: The resource DN of the entry of the search base - note that * denotes more items
+          schema:
+            type: string
+            example: o=novell
       responses:
         '200':
           description: Merge Partition  created  successfully
@@ -1433,25 +1433,20 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/{partition DN}/addReplica:
+  '/ot-tree/{partition DN}/addReplica':
     post:
       summary: Add Replica
       tags:
-      - v1 - Partition And Replica
+        - v1 - Partition And Replica
       operationId: addReplica
       requestBody:
-        description: 'add a new Replica
-
+        description: |-
+          add a new Replica
           - Replica type are
-
           a) MASTER
-
           b) READ_WRITE
-
           c) READ_ONLY
-
           d) SPARSE_WRITE
-
           e) SPARSE_READ'
         required: true
         content:
@@ -1459,34 +1454,34 @@ paths:
             schema:
               $ref: '#/components/schemas/addReplicaRequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
-      - name: partition DN
-        in: path
-        required: true
-        description: The resource DN of the entry of the search base - note that * denotes more items
-        schema:
-          type: string
-          example: o=novell
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
+        - name: partition DN
+          in: path
+          required: true
+          description: The resource DN of the entry of the search base - note that * denotes more items
+          schema:
+            type: string
+            example: o=novell
       responses:
         '200':
           description: A new Replica added  Successfully
@@ -1502,60 +1497,55 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/{partition DN}/changeReplica:
+  '/ot-tree/{partition DN}/changeReplica':
     post:
       summary: Change the type of Replica to the new type specifies by replica type
       tags:
-      - v1 - Partition And Replica
+        - v1 - Partition And Replica
       operationId: changeReplica
       requestBody:
-        description: 'Change the Replica type
-
+        description: |-
+          Change the Replica type
           - Replica type are
-
           a) MASTER
-
           b) READ_WRITE
-
           c) READ_ONLY
-
           d) SPARSE_WRITE
-
-          e) SPARSE_READ'
+          e) SPARSE_READ
         required: true
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/changeReplicaRequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
-      - name: partition DN
-        in: path
-        required: true
-        description: The resource DN of the entry of the search base - note that * denotes more items
-        schema:
-          type: string
-          example: o=novell
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
+        - name: partition DN
+          in: path
+          required: true
+          description: The resource DN of the entry of the search base - note that * denotes more items
+          schema:
+            type: string
+            example: o=novell
       responses:
         '200':
           description: Replica Type changed  Successfully
@@ -1571,9 +1561,9 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/{partition DN}/removeReplica:
+  '/ot-tree/{partition DN}/removeReplica':
     post:
-      summary: Remove the present  Replica
+      summary: Remove the present Replica
       tags:
       - v1 - Partition And Replica
       operationId: RemoveReplica
