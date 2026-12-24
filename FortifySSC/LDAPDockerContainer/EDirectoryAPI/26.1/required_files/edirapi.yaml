@@ -1,7 +1,7 @@
 ---
 openapi: 3.0.0
 info:
-  version: 26.1
+  version: '26.1'
   title: eDirectory API REST
   description: "\nThis document provides the list of all endpoints and their JSON request/response details of eDirectory REST API. eDirectory REST API (eDirAPI) is JSON format based ldap access application programming Interface(API) that uses HTTP(s) requests to perform ldap operations. REST is architectural style for distributed hypermedia systems. Using these APIs, web application can provide customized secure access to ldap directory. Users can view and manipulate users, groups, objects.\n\n\n\nFor connecting with eDirAPI in headless mode, make sure you have http redirects based on location header enabled.\n\nFor using REST endpoints, the following endpoints must be called beforehand in given order:-\n\n\n\n1. Create session for eDirAPI using the /session endpoint with HTTP POST request (refer to POST /session call in Session section). Please note that tree name is removed in URLs for all the session endpoints (e.g., https://10.10.10.10:9000/eDirAPI/v1/session). It will send session cookie named \"RSESSIONID\" which is required for further communication with eDirAPI.\n\nEx:- \n\nPOST request to https://{HostName}:{PortName}/eDirAPI/v1/session\n\nPOST request to https://10.10.10.10:9000/eDirAPI/v1/session\n\nHeaders:-\n\n          Content-Type: application/json\n          Origin: https://10.10.10.10:9000\n\nBody:- \n\n    {\"dn\":\"cn=admin,o=novell\",\"password\":\"novell\",\"ldapserver\":\"10.10.10.10:636\"}\n\nOn successful creation response code of 200 is returned along with RSESSIONID cookie.\n\nNote:- Make sure you capture the RSESSIONID cookie which is returned as response to this request and set this cookie for further requests.\n\n\n\n2. Get the anti CSRF Token (refer to GET /getanticsrftoken call in AntiCsrfToken section). The token value returned in the response should be included as X-CSRF-Token header value in further calls to eDirAPI.\n\nGET request to https://{HostName}:{PortName}/eDirAPI/v1/{TreeName}/getanticsrftoken\n\n\n\n3. For further requests, make sure to set the X-CSRF-Token header with the value you were given when you made the /getanticsrftoken GET request.\n\nEx:-\n\nGET request to https://{HostName}:{PortName)/eDirAPI/v1/{TreeName)/rbs/GetUserAssociatedTasks\n\nHeaders:- \n\n          X-CSRF-Token: pU8TxA25D2vIet4Be5qyM4cK\n          Cookie: RSESSIONID=MPLcFGmSIQEP5IQbrsKIEkT5lX4Vbuyvv-iEXI1OsXw=\n\nNOTE: The treename parameter is case sensitive.\n\n\nThis document also includes the V2 endpoints (IDC 26.1 and later), grouped under the 'v2 - ' tags. Type 'v1' or 'v2' in the filter box to show only the v1 or v2 endpoints and served from the /eDirAPI/v2 base URL.\n"
   license:
@@ -3423,11 +3423,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/certificateAuthority/importCertificate:
+  "/ot-tree/pki/certificateAuthority/importCertificate":
     post:
       summary: Restore CA Certificate by importing PKCS12 file
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: importCACertificate
       requestBody:
         description: parameters for importCertificate.
@@ -3437,27 +3437,27 @@ paths:
             schema:
               $ref: '#/components/schemas/ImportCARequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '201':
           description: CA Certificate Created
@@ -3473,11 +3473,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/certificateAuthority/issueCRL:
+  "/ot-tree/pki/certificateAuthority/issueCRL":
     post:
       summary: Issue CRL
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: issueCRL
       requestBody:
         description: parameters for issueCRL
@@ -3487,27 +3487,27 @@ paths:
             schema:
               $ref: '#/components/schemas/IssueCRL'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '200':
           description: CRL issued
@@ -3523,11 +3523,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/certificateAuthority/revokeCertificate:
+  "/ot-tree/pki/certificateAuthority/revokeCertificate":
     post:
       summary: Revoke Certificate
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: revokeCACertificate
       requestBody:
         description: parameters for revokeCertificate
@@ -3537,27 +3537,27 @@ paths:
             schema:
               $ref: '#/components/schemas/RevokeCARequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '200':
           description: Certificate Revoked successfully
@@ -3573,11 +3573,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/certificateAuthority/updateCAConfiguration:
+  "/ot-tree/pki/certificateAuthority/updateCAConfiguration":
     post:
       summary: Update CA Configuration settings
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: updateCAConfiguration
       requestBody:
         description: parameters for updateCAConfiguration
@@ -3587,27 +3587,27 @@ paths:
             schema:
               $ref: '#/components/schemas/CAConfiguration'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '200':
           description: CA Configuration  settings updated
@@ -3623,47 +3623,45 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/certificateAuthority/validateCertificate:
+  "/ot-tree/pki/certificateAuthority/validateCertificate":
     post:
       summary: Validate the certificate
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: validateCACertificate
       requestBody:
-        description: 'Types of certificate are
-
+        description: |-
+          Types of certificate are
           a) self-signed RSA
-
           b) self-signed EC
-
-          c) root'
+          c) root
         required: true
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/ValidateCARequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '200':
           description: Certificate validate successfully
@@ -3679,11 +3677,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/certificateAuthority/updateCRL:
+  "/ot-tree/pki/certificateAuthority/updateCRL":
     post:
       summary: Update CRL
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: updateCRL
       requestBody:
         description: parameters for updateCRL
@@ -3693,27 +3691,27 @@ paths:
             schema:
               $ref: '#/components/schemas/UpdateCRLRequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '200':
           description: CRL Updated
@@ -3729,11 +3727,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/createSASServiceObject:
+  "/ot-tree/pki/createSASServiceObject":
     post:
       summary: Create the SAS Service Object
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: createSASServiceObject
       requestBody:
         description: parameters for createSASServiceObject
@@ -3743,27 +3741,27 @@ paths:
             schema:
               $ref: '#/components/schemas/SASObject'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '201':
           description: Object created
@@ -3779,11 +3777,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/eba/getNCPCertificates:
+  "/ot-tree/eba/getNCPCertificates":
     post:
       summary: Get the NCP Certificates
       tags:
-      - v1 - Enhanced Background Authentication
+        - v1 - Enhanced Background Authentication
       operationId: getNCPCertificates
       requestBody:
         description: parameters for getNCPCertificates
@@ -3793,27 +3791,27 @@ paths:
             schema:
               $ref: '#/components/schemas/ServerIP'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '200':
           description: NCP certificate retrieved successfull
@@ -3829,11 +3827,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/eba/revokeNCPCertificate:
+  "/ot-tree/eba/revokeNCPCertificate":
     post:
       summary: Revoke the NCP Certificates
       tags:
-      - v1 - Enhanced Background Authentication
+        - v1 - Enhanced Background Authentication
       operationId: revokeNCPCertificate
       requestBody:
         description: parameters for revokeNCPCertificate
@@ -3843,27 +3841,27 @@ paths:
             schema:
               $ref: '#/components/schemas/RevokeNCPCertificate'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '200':
           description: certificate revocation successfull
@@ -3879,11 +3877,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/eba/getUAPCACertificate:
+  "/ot-tree/eba/getUAPCACertificate":
     post:
       summary: Get the UAP Certificates
       tags:
-      - v1 - Enhanced Background Authentication
+        - v1 - Enhanced Background Authentication
       operationId: getUAPCACertificate
       requestBody:
         description: parameters for getUAPCACertificate
@@ -3893,27 +3891,27 @@ paths:
             schema:
               $ref: '#/components/schemas/ServerIP'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '200':
           description: certificate retrieved successfull
@@ -3929,11 +3927,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/eba/getUAPCSRCertificate:
+  "/ot-tree/eba/getUAPCSRCertificate":
     post:
       summary: Get the UAP CSR Certificates
       tags:
-      - v1 - Enhanced Background Authentication
+        - v1 - Enhanced Background Authentication
       operationId: getUAPCSRCertificate
       requestBody:
         description: parameters for getUAPCSRCertificate
@@ -3943,27 +3941,27 @@ paths:
             schema:
               $ref: '#/components/schemas/ServerIP'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '200':
           description: certificate retrieved successfull
@@ -3979,11 +3977,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/eba/approveUAPCSRCertificate:
+  "/ot-tree/eba/approveUAPCSRCertificate":
     post:
       summary: Approve the UAP CSR Certificates
       tags:
-      - v1 - Enhanced Background Authentication
+        - v1 - Enhanced Background Authentication
       operationId: approveUAPCSRCertificate
       requestBody:
         description: parameters for approveUAPCSRCertificate
@@ -3993,27 +3991,27 @@ paths:
             schema:
               $ref: '#/components/schemas/ApproveUAPCSRCertificate'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string"
+            example: https://hostname:port
       responses:
         '200':
           description: certificate Approved successfull
@@ -4029,11 +4027,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/eba/renewEBACertificate:
+  "/ot-tree/eba/renewEBACertificate":
     post:
       summary: Renew EBA Certificate
       tags:
-      - v1 - Enhanced Background Authentication
+        - v1 - Enhanced Background Authentication
       operationId: renewEBACertificate
       requestBody:
         description: Parameters for renewEBACertificate
@@ -4043,27 +4041,27 @@ paths:
             schema:
               $ref: '#/components/schemas/RenewEBACertificate'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '200':
           description: RenewEBACertificate successful
@@ -4077,134 +4075,134 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /v2/ot-tree/pki/serverCertificates/backupCertificate:
-    post:
-      summary: Backup the server certificate (v2) - IDC 26.1 and later
-      tags:
-      - v2 - Certificate Management
-      operationId: backupServerCertificateV2
-      requestBody:
-        description: Parameters for backing up server certificate using PBES encryption scheme (v2 with enhanced validation)
-        required: true
-        content:
-          application/json:
+  "/ot-tree/pki/serverCertificates/backupCertificate":
+      post:
+        summary: Backup the server certificate (v2) - IDC 26.1 and later
+        tags:
+          - v2 - Certificate Management
+        operationId: backupServerCertificateV2
+        requestBody:
+          description: Parameters for backing up server certificate using PBES encryption scheme (v2 with enhanced validation)
+          required: true
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/V2BackupServerRequest'
+              examples:
+                default:
+                  summary: V2 Backup Request
+                  value:
+                    serverDN: company.org
+                    certificateName: certificate
+                    password: novell
+                    certProtectionAlgorithm: 0
+        parameters:
+          - in: header
+            name: Content-Type
+            required: true
+            description: The media type of the resource
             schema:
-              $ref: '#/components/schemas/V2BackupServerRequest'
-            examples:
-              default:
-                summary: V2 Backup Request
-                value:
-                  serverDN: company.org
-                  certificateName: certificate
-                  password: novell
-                  certProtectionAlgorithm: 0
-      parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
-      responses:
-        '200':
-          description: Server certificate backup successful
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/V2BackupResponse'
-        '404':
-          description: Entry not found
-        default:
-          description: Unexpected error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/V2Error'
-      servers:
-      - url: https://edir.api.ldap.fortifynacho.com.ar:9444/eDirAPI
-        description: Base URL of eDirAPI (the path includes the v2 version)
-      security:
-      - cookieAuth: []
-  /v2/ot-tree/pki/serverCertificates/replaceCertificate:
-    post:
-      summary: Replace the server certificate (v2) - IDC 26.1 and later
-      tags:
-      - v2 - Certificate Management
-      operationId: replaceCertificateV2
-      requestBody:
-        description: Parameters for replacing server certificate (v2 with enhanced validation)
-        required: true
-        content:
-          application/json:
+              type: string
+              example: application/json
+          - in: header
+            name: X-CSRF-Token
+            required: true
+            description: The anti-CSRF token
             schema:
-              $ref: '#/components/schemas/V2ReplaceRequestV2'
-            examples:
-              default:
-                summary: V2 Replace Request
-                value:
-                  serverDN: IDVAULTSERVER.servers.system
-                  certificateName: ngf
-                  certType: DER
-                  certificateFile: MIIDMzCCAhugAwIBAgIEFspxszANBgkqhkiG9w0BAQsFADBKMQ0wCwYDVQQGEwROb25lMQ0wCwYDVQQHEwROb25lMQ4wDAYDVQQKEwVOZXRJUTEMMAoGA1UECxMDRW5nMQwwCgYDVQQDEwNJRE0wHhcNMjQxMTI3MDYxMTAwWhcNMjYxMTI3MDYxMTAwWjBKMQ0wCwYDVQQGEwROb25lMQ0wCwYDVQQHEwROb25lMQ4wDAYDVQQKEwVOZXRJUTEMMAoGA1UECxMDRW5nMQwwCgYDVQQDEwNJRE0wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDYwc6rpS8E/Uk0e0nIcy45kJBeF+jci+GepOa3wJU14/wLTYSWaVU/LBo+TgyENuahVnzoFF1S02J/Ef2FdF39NNgrnmt/eDrKHRUOH4nRG9fIbYX7KxCJ6gr63nMR/3hN3tBnmYrKWrl+DHwhKTihRce6gsYU1jBJto4bNyVnEbQQH2mxq/X+NrakmjLWGuU6vejWBqfftX2aveehEpnzx1c0NAS8/D5G7W3J89XOK8YKm0wb1pZ0gw3Uh7bIj8XRbpBG+OgRMTCPPyHs5T0R++27rC/M2lK7TcoFdoj5+ApPk3ZljUbnSyvSE3JphKhJ1MhdcJFefrVB5XRF+WEXAgMBAAGjITAfMB0GA1UdDgQWBBQptvZ2zfK+cY5bUq2575qR1eTJtTANBgkqhkiG9w0BAQsFAAOCAQEAn61ypt2RcAxl+eWUb2c43T0Dm+pEBAeAyEx/N6Wa+qdpYl2roWnaCLJSzm9tNjwTYG2U5DTJftheeF+++yVuouzbX+BPpNqzzN0A3v0RNWKlcsb2Bhy1tTDCngDd0XbbuqL3BqugAl2bvIQEl2alruy7Y7ZTxIsjE3cHPMj9PRbnxsjFfCxa+GwEfgzFoDynFJlAKglLBulbipEa5nWI/bcuMw1XqrYiZVJDHEcEHYKR8th6JjpOhVNHV7YDHuG7oG2dSDkjCAr9KCh0PDeIejGzkQ5ZU1dg4zW8A1NsCKVM5/3nfc4OGer8DK46+4VgkEaAzHO6eHVkvR40DRR34Q==
-                  caCertificateFile: MIIGXjCCBUagAwIBAgIUaR30JbyjhpEXQux4OvehOCbWUIswDQYJKoZIhvcNAQEMBQAwZjEZMBcGA1UEChMQTklDSSBMaWNlbnNlZCBDQTFJMEcGA1UEAxNATklDSSBNYWNoaW5lLVVuaXF1ZSBDQSAxMUZGQUY4OS1DNTgzMTg5N0IyOTZBMjAzMjgzOTY2Q0U4QzMwNUQ0ODAeFw0yNDA5MDkwOTI4MDVaFw0zNDA5MDkwOTI4MDVaMDkxGjAYBgNVBAsTEU9yZ2FuaXphdGlvbmFsIENBMRswGQYDVQQKFBJTTEVTMTJTUDVBMTM3X1RSRUUwggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQC5RfZ2Cpz6+Kf7PXe2FbjsbxvVvqtLh1YIXQNIkdhV7SDtd0I6b55aAdgjBybZFD5H30mo7beVnhUf8i58r5CGwd9byAuZ++7psqBRczd6npNp+twA4Tg7lkclqhjPqm+3i6fyXPa0TzfGzN6TyTm8DvuKUinjriotZrBH9kPe/0gLTy2uuF2vpmvquOknykKmEZtSTRR5qoPwY7Ow4i3ZMPKepDhu+7nWsGibKmvc02RiqTZf73zialQJ0CRgnrMja7yQMLHeVQEAMqEfEbIw2V59eobI2WKtUP+NdyM3j+5s6Bk4Y6Fn2OYsIW7wTkEtTAEz2SdNIX64DxnuAytIgCzHe2PZy3hGLjUeu8UMIGE2Z5/PkZe4ChG7AxMXFw9hRbQdEuAeb6AQc8jZF0hIyQexu7R9FBgeKH8hgc8Yb0iQkvTVet3DXtTtH/5+ya1KIKL0E8Iqk6lQbHBIPktOkOHPy96iCE81i/afqojPBJFsOjNpcgD8k7Kcvp/KFmQW96nUaR7aQjGFhAqWIHqS+70WViNi32gATUYbXjHM5CzwtwMs1yUadzaXszEFRonFYStrF7bAia09avjoaxAbEzbDGDy6SB2TkaM/OaIAKT4tTml1U8Q0Lg1GE87NbCRXZTLQJ8QtGC9NrBHGw1TOUe8iBcSJgaTqannrXB6+2QIDAQABo4ICLzCCAiswHQYDVR0OBBYEFJ8ua9kGnNbVBhPDWD8NbusM5PgpMB8GA1UdIwQYMBaAFOEc+SqOveAn+Uhbcz2uCRakLqGsMAwGA1UdEwQFMAMBAf8wCwYDVR0PBAQDAgEGMIIBzAYLYIZIAYb4NwEJBAEEggG7MIIBtwQCAQABAf8THU5vdmVsbCBTZWN1cml0eSBBdHRyaWJ1dGUodG0pFkNodHRwOi8vZGV2ZWxvcGVyLm5vdmVsbC5jb20vcmVwb3NpdG9yeS9hdHRyaWJ1dGVzL2NlcnRhdHRyc192MTAuaHRtMIIBSKAaAQEAMAgwBgIBAQIBRjAIMAYCAQECAQoCAWmhGgEBADAIMAYCAQECAQAwCDAGAgEBAgEAAgEAogYCARgBAf+jggEEoFgCAQICAgD/AgEAAw0AgAAAAAAAAAAAAAAAAwkAgAAAAAAAAAAwGDAQAgEAAgh//////////wEBAAIEBvDfSDAYMBACAQACCH//////////AQEAAgQG8N9IoVgCAQICAgD/AgEAAw0AQAAAAAAAAAAAAAAAAwkAQAAAAAAAAAAwGDAQAgEAAgh//////////AQEAAgQR/6+JoVgCAQICAgD/AgEAAw0AQAAAAAAAAAAAAAAAAwkAQAAAAAAAAAAwGDAQAgEAAgh//////////AQEAAgQR/6+Jok4wTAIBAgICAP8CAQADDQCA//////////////8DCQCA/////////zASMBACAQACCH//////////AQH/MBIwEAIBAAIIf/////////8BAf8wDQYJKoZIhvcNAQEMBQADggEBAJV7tLIzsgWx8u+nc06QB5UV7F/VW8+N0DtqPi2fxpA19DV1RgITqIPZ56kvPHdpapsbn6Gsy/LVx8lUG3sHnHvlhy8Zm4yAEtnZ+RLjG4HH4JIV7BA0sKa/nLozzAkszQZ6M08aTJvC7iMQ935r9qQ5Eltivgb64dVng/e5zg7j/3ipAF1H2yrRGyz47gB5A76hvh1umJXrE84Gik8/w/tDiDiCVJHdWl3CfOMzPkd09C1+YBwDf1AodcapwkB/MOYgMB0VbVhvtmX0hGLaIXQmCaiX9NrLwlLNd0258KG1mXvqhueSjiawvoQz8TvE+y+t0Uf5Mrd55Qk+7UsKZ+M=
-                  waiveFlag: 1
-      parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
-      responses:
-        '200':
-          description: Certificate replaced successfully
+              type: string
+              example: HuyS8gAPgtfzE4KhUXzNHJzB
+          - in: header
+            name: Origin
+            required: true
+            description: The Origin header for anti-CSRF
+            schema:
+              type: string
+              example: https://hostname:port
+        responses:
+          '200':
+            description: Server certificate backup successful
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/V2BackupResponse'
+          '404':
+            description: Entry not found
+          default:
+            description: Unexpected error
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/V2Error'
+        servers:
+          - url: https://edir.api.ldap.fortifynacho.com.ar:9444/eDirAPI
+            description: Base URL of eDirAPI (the path includes the v2 version)
+        security:
+          - cookieAuth: []
+  "/ot-tree/pki/serverCertificates/replaceCertificate":
+      post:
+        summary: Replace the server certificate (v2) - IDC 26.1 and later
+        tags:
+          - v2 - Certificate Management
+        operationId: replaceCertificateV2
+        requestBody:
+          description: Parameters for replacing server certificate (v2 with enhanced validation)
+          required: true
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/V2SuccessResponse'
-        '404':
-          description: Entry not found
-        default:
-          description: Unexpected error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/V2Error'
-      servers:
-      - url: https://edir.api.ldap.fortifynacho.com.ar:9444/eDirAPI
-        description: Base URL of eDirAPI (the path includes the v2 version)
-      security:
-      - cookieAuth: []
+                $ref: '#/components/schemas/V2ReplaceRequestV2'
+              examples:
+                default:
+                  summary: V2 Replace Request
+                  value:
+                    serverDN: IDVAULTSERVER.servers.system
+                    certificateName: ngf
+                    certType: DER
+                    certificateFile: MIIDMzCCAhugAwIBAgIEFspxszANBgkqhkiG9w0BAQsFADBKMQ0wCwYDVQQGEwROb25lMQ0wCwYDVQQHEwROb25lMQ4wDAYDVQQKEwVOZXRJUTEMMAoGA1UECxMDRW5nMQwwCgYDVQQDEwNJRE0wHhcNMjQxMTI3MDYxMTAwWhcNMjYxMTI3MDYxMTAwWjBKMQ0wCwYDVQQGEwROb25lMQ0wCwYDVQQHEwROb25lMQ4wDAYDVQQKEwVOZXRJUTEMMAoGA1UECxMDRW5nMQwwCgYDVQQDEwNJRE0wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDYwc6rpS8E/Uk0e0nIcy45kJBeF+jci+GepOa3wJU14/wLTYSWaVU/LBo+TgyENuahVnzoFF1S02J/Ef2FdF39NNgrnmt/eDrKHRUOH4nRG9fIbYX7KxCJ6gr63nMR/3hN3tBnmYrKWrl+DHwhKTihRce6gsYU1jBJto4bNyVnEbQQH2mxq/X+NrakmjLWGuU6vejWBqfftX2aveehEpnzx1c0NAS8/D5G7W3J89XOK8YKm0wb1pZ0gw3Uh7bIj8XRbpBG+OgRMTCPPyHs5T0R++27rC/M2lK7TcoFdoj5+ApPk3ZljUbnSyvSE3JphKhJ1MhdcJFefrVB5XRF+WEXAgMBAAGjITAfMB0GA1UdDgQWBBQptvZ2zfK+cY5bUq2575qR1eTJtTANBgkqhkiG9w0BAQsFAAOCAQEAn61ypt2RcAxl+eWUb2c43T0Dm+pEBAeAyEx/N6Wa+qdpYl2roWnaCLJSzm9tNjwTYG2U5DTJftheeF+++yVuouzbX+BPpNqzzN0A3v0RNWKlcsb2Bhy1tTDCngDd0XbbuqL3BqugAl2bvIQEl2alruy7Y7ZTxIsjE3cHPMj9PRbnxsjFfCxa+GwEfgzFoDynFJlAKglLBulbipEa5nWI/bcuMw1XqrYiZVJDHEcEHYKR8th6JjpOhVNHV7YDHuG7oG2dSDkjCAr9KCh0PDeIejGzkQ5ZU1dg4zW8A1NsCKVM5/3nfc4OGer8DK46+4VgkEaAzHO6eHVkvR40DRR34Q==
+                    caCertificateFile: MIIGXjCCBUagAwIBAgIUaR30JbyjhpEXQux4OvehOCbWUIswDQYJKoZIhvcNAQEMBQAwZjEZMBcGA1UEChMQTklDSSBMaWNlbnNlZCBDQTFJMEcGA1UEAxNATklDSSBNYWNoaW5lLVVuaXF1ZSBDQSAxMUZGQUY4OS1DNTgzMTg5N0IyOTZBMjAzMjgzOTY2Q0U4QzMwNUQ0ODAeFw0yNDA5MDkwOTI4MDVaFw0zNDA5MDkwOTI4MDVaMDkxGjAYBgNVBAsTEU9yZ2FuaXphdGlvbmFsIENBMRswGQYDVQQKFBJTTEVTMTJTUDVBMTM3X1RSRUUwggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQC5RfZ2Cpz6+Kf7PXe2FbjsbxvVvqtLh1YIXQNIkdhV7SDtd0I6b55aAdgjBybZFD5H30mo7beVnhUf8i58r5CGwd9byAuZ++7psqBRczd6npNp+twA4Tg7lkclqhjPqm+3i6fyXPa0TzfGzN6TyTm8DvuKUinjriotZrBH9kPe/0gLTy2uuF2vpmvquOknykKmEZtSTRR5qoPwY7Ow4i3ZMPKepDhu+7nWsGibKmvc02RiqTZf73zialQJ0CRgnrMja7yQMLHeVQEAMqEfEbIw2V59eobI2WKtUP+NdyM3j+5s6Bk4Y6Fn2OYsIW7wTkEtTAEz2SdNIX64DxnuAytIgCzHe2PZy3hGLjUeu8UMIGE2Z5/PkZe4ChG7AxMXFw9hRbQdEuAeb6AQc8jZF0hIyQexu7R9FBgeKH8hgc8Yb0iQkvTVet3DXtTtH/5+ya1KIKL0E8Iqk6lQbHBIPktOkOHPy96iCE81i/afqojPBJFsOjNpcgD8k7Kcvp/KFmQW96nUaR7aQjGFhAqWIHqS+70WViNi32gATUYbXjHM5CzwtwMs1yUadzaXszEFRonFYStrF7bAia09avjoaxAbEzbDGDy6SB2TkaM/OaIAKT4tTml1U8Q0Lg1GE87NbCRXZTLQJ8QtGC9NrBHGw1TOUe8iBcSJgaTqannrXB6+2QIDAQABo4ICLzCCAiswHQYDVR0OBBYEFJ8ua9kGnNbVBhPDWD8NbusM5PgpMB8GA1UdIwQYMBaAFOEc+SqOveAn+Uhbcz2uCRakLqGsMAwGA1UdEwQFMAMBAf8wCwYDVR0PBAQDAgEGMIIBzAYLYIZIAYb4NwEJBAEEggG7MIIBtwQCAQABAf8THU5vdmVsbCBTZWN1cml0eSBBdHRyaWJ1dGUodG0pFkNodHRwOi8vZGV2ZWxvcGVyLm5vdmVsbC5jb20vcmVwb3NpdG9yeS9hdHRyaWJ1dGVzL2NlcnRhdHRyc192MTAuaHRtMIIBSKAaAQEAMAgwBgIBAQIBRjAIMAYCAQECAQoCAWmhGgEBADAIMAYCAQECAQAwCDAGAgEBAgEAAgEAogYCARgBAf+jggEEoFgCAQICAgD/AgEAAw0AgAAAAAAAAAAAAAAAAwkAgAAAAAAAAAAwGDAQAgEAAgh//////////wEBAAIEBvDfSDAYMBACAQACCH//////////AQEAAgQG8N9IoVgCAQICAgD/AgEAAw0AQAAAAAAAAAAAAAAAAwkAQAAAAAAAAAAwGDAQAgEAAgh//////////AQEAAgQR/6+JoVgCAQICAgD/AgEAAw0AQAAAAAAAAAAAAAAAAwkAQAAAAAAAAAAwGDAQAgEAAgh//////////AQEAAgQR/6+Jok4wTAIBAgICAP8CAQADDQCA//////////////8DCQCA/////////zASMBACAQACCH//////////AQH/MBIwEAIBAAIIf/////////8BAf8wDQYJKoZIhvcNAQEMBQADggEBAJV7tLIzsgWx8u+nc06QB5UV7F/VW8+N0DtqPi2fxpA19DV1RgITqIPZ56kvPHdpapsbn6Gsy/LVx8lUG3sHnHvlhy8Zm4yAEtnZ+RLjG4HH4JIV7BA0sKa/nLozzAkszQZ6M08aTJvC7iMQ935r9qQ5Eltivgb64dVng/e5zg7j/3ipAF1H2yrRGyz47gB5A76hvh1umJXrE84Gik8/w/tDiDiCVJHdWl3CfOMzPkd09C1+YBwDf1AodcapwkB/MOYgMB0VbVhvtmX0hGLaIXQmCaiX9NrLwlLNd0258KG1mXvqhueSjiawvoQz8TvE+y+t0Uf5Mrd55Qk+7UsKZ+M=
+                    waiveFlag: 1
+        parameters:
+          - in: header
+            name: Content-Type
+            required: true
+            description: The media type of the resource
+            schema:
+              type: string
+              example: application/json
+          - in: header
+            name: X-CSRF-Token
+            required: true
+            description: The anti-CSRF token
+            schema:
+              type: string
+              example: HuyS8gAPgtfzE4KhUXzNHJzB
+          - in: header
+            name: Origin
+            required: true
+            description: The Origin header for anti-CSRF
+            schema:
+              type: string
+              example: https://hostname:port
+        responses:
+          '200':
+            description: Certificate replaced successfully
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/V2SuccessResponse'
+          '404':
+            description: Entry not found
+          default:
+            description: Unexpected error
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/V2Error'
+        servers:
+          - url: https://edir.api.ldap.fortifynacho.com.ar:9444/eDirAPI
+            description: Base URL of eDirAPI (the path includes the v2 version)
+        security:
+          - cookieAuth: []
 components:
   securitySchemes:
     cookieAuth:
