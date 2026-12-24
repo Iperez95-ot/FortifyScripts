@@ -7,8 +7,15 @@ info:
   license:
     name: Commercial
 servers:
-- url: https://edir.api.ldap.fortifynacho.com.ar:9444/eDirAPI/v1
+- url: https://edir.api.ldap.fortifynacho.com.ar:9444/eDirAPI/{version}
   description: Base URL where the proxied REST API calls will be hosted
+  variables:
+    version:
+      default: v1
+      enum:
+        - v1
+        - v2
+      description: eDirAPI version - v1 (IDC 25.2, 25.4 and 26.1) or v2 (IDC 26.1 and later, only for the endpoints tagged v2)
 tags:
 - name: v1 - Initialize
   description: API Discovery and entry point
@@ -2139,25 +2146,37 @@ paths:
                 $ref: '#/components/schemas/Error'
   "/ot-tree/pki/serverCertificates/backupCertificate":
     post:
-      summary: Backup the server certificate (v1) - IDC 25.4
-      description: V1 API for backing up a server certificate. Compatible with IDC 25.4. For IDC 26.1 and later, use the v2 API.
+      summary: Backup the server certificate (v1 - IDC 25.4 / v2 - IDC 26.1 and later)
+      description: Backs up a server certificate. Select the server version - `v1` for IDC 25.4 or `v2` for IDC 26.1 and later (enhanced validation). Use BackupServerRequest / BackupResponse with v1 and V2BackupServerRequest / V2BackupResponse with v2.
       tags:
         - v1 - Certificate Management
+        - v2 - Certificate Management
       operationId: backupServerCertificate
+      security:
+        - cookieAuth: []
       requestBody:
         description: Parameters for backing up server certificate using PBES encryption scheme
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BackupServerRequest'
+              anyOf:
+                - $ref: '#/components/schemas/BackupServerRequest'
+                - $ref: '#/components/schemas/V2BackupServerRequest'
             examples:
-              default:
+              v1:
                 summary: V1 Backup Request
                 value:
                   serverDN: serverName.novell
                   certificateName: certificate
                   password: novell
+              v2:
+                summary: V2 Backup Request
+                value:
+                  serverDN: company.org
+                  certificateName: certificate
+                  password: novell
+                  certProtectionAlgorithm: 0
       parameters:
         - in: header
           name: Content-Type
@@ -2186,7 +2205,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/BackupResponse'
+                anyOf:
+                  - $ref: '#/components/schemas/BackupResponse'
+                  - $ref: '#/components/schemas/V2BackupResponse'
         '404':
           description: Entry not found
         default:
@@ -2194,7 +2215,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Error'
+                anyOf:
+                  - $ref: '#/components/schemas/Error'
+                  - $ref: '#/components/schemas/V2Error'
   "/ot-tree/pki/serverCertificates/exportCertificate":
     post:
       summary: Export the server certificate
@@ -2447,17 +2470,33 @@ paths:
                 $ref: '#/components/schemas/Error'
   "/ot-tree/pki/serverCertificates/replaceCertificate":
     post:
-      summary: Replace the server certificate
+      summary: Replace the server certificate (v1 - IDC 25.4 / v2 - IDC 26.1 and later)
+      description: Replaces a server certificate. Select the server version - `v1` for IDC 25.4 or `v2` for IDC 26.1 and later (enhanced validation). Use ReplaceRequest / SuccessResponse with v1 and V2ReplaceRequestV2 / V2SuccessResponse with v2.
       tags:
         - v1 - Certificate Management
+        - v2 - Certificate Management
       operationId: replaceCertificate
+      security:
+        - cookieAuth: []
       requestBody:
-        description: parameters for Replace server certificate
+        description: Parameters for replacing the server certificate
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ReplaceRequest'
+              anyOf:
+                - $ref: '#/components/schemas/ReplaceRequest'
+                - $ref: '#/components/schemas/V2ReplaceRequestV2'
+            examples:
+              v2:
+                summary: V2 Replace Request
+                value:
+                  serverDN: IDVAULTSERVER.servers.system
+                  certificateName: ngf
+                  certType: DER
+                  certificateFile: MIIDMzCCAhugAwIBAgIEFspxszANBgkqhkiG9w0BAQsFADBKMQ0wCwYDVQQGEwROb25lMQ0wCwYDVQQHEwROb25lMQ4wDAYDVQQKEwVOZXRJUTEMMAoGA1UECxMDRW5nMQwwCgYDVQQDEwNJRE0wHhcNMjQxMTI3MDYxMTAwWhcNMjYxMTI3MDYxMTAwWjBKMQ0wCwYDVQQGEwROb25lMQ0wCwYDVQQHEwROb25lMQ4wDAYDVQQKEwVOZXRJUTEMMAoGA1UECxMDRW5nMQwwCgYDVQQDEwNJRE0wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDYwc6rpS8E/Uk0e0nIcy45kJBeF+jci+GepOa3wJU14/wLTYSWaVU/LBo+TgyENuahVnzoFF1S02J/Ef2FdF39NNgrnmt/eDrKHRUOH4nRG9fIbYX7KxCJ6gr63nMR/3hN3tBnmYrKWrl+DHwhKTihRce6gsYU1jBJto4bNyVnEbQQH2mxq/X+NrakmjLWGuU6vejWBqfftX2aveehEpnzx1c0NAS8/D5G7W3J89XOK8YKm0wb1pZ0gw3Uh7bIj8XRbpBG+OgRMTCPPyHs5T0R++27rC/M2lK7TcoFdoj5+ApPk3ZljUbnSyvSE3JphKhJ1MhdcJFefrVB5XRF+WEXAgMBAAGjITAfMB0GA1UdDgQWBBQptvZ2zfK+cY5bUq2575qR1eTJtTANBgkqhkiG9w0BAQsFAAOCAQEAn61ypt2RcAxl+eWUb2c43T0Dm+pEBAeAyEx/N6Wa+qdpYl2roWnaCLJSzm9tNjwTYG2U5DTJftheeF+++yVuouzbX+BPpNqzzN0A3v0RNWKlcsb2Bhy1tTDCngDd0XbbuqL3BqugAl2bvIQEl2alruy7Y7ZTxIsjE3cHPMj9PRbnxsjFfCxa+GwEfgzFoDynFJlAKglLBulbipEa5nWI/bcuMw1XqrYiZVJDHEcEHYKR8th6JjpOhVNHV7YDHuG7oG2dSDkjCAr9KCh0PDeIejGzkQ5ZU1dg4zW8A1NsCKVM5/3nfc4OGer8DK46+4VgkEaAzHO6eHVkvR40DRR34Q==
+                  caCertificateFile: MIIGXjCCBUagAwIBAgIUaR30JbyjhpEXQux4OvehOCbWUIswDQYJKoZIhvcNAQEMBQAwZjEZMBcGA1UEChMQTklDSSBMaWNlbnNlZCBDQTFJMEcGA1UEAxNATklDSSBNYWNoaW5lLVVuaXF1ZSBDQSAxMUZGQUY4OS1DNTgzMTg5N0IyOTZBMjAzMjgzOTY2Q0U4QzMwNUQ0ODAeFw0yNDA5MDkwOTI4MDVaFw0zNDA5MDkwOTI4MDVaMDkxGjAYBgNVBAsTEU9yZ2FuaXphdGlvbmFsIENBMRswGQYDVQQKFBJTTEVTMTJTUDVBMTM3X1RSRUUwggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQC5RfZ2Cpz6+Kf7PXe2FbjsbxvVvqtLh1YIXQNIkdhV7SDtd0I6b55aAdgjBybZFD5H30mo7beVnhUf8i58r5CGwd9byAuZ++7psqBRczd6npNp+twA4Tg7lkclqhjPqm+3i6fyXPa0TzfGzN6TyTm8DvuKUinjriotZrBH9kPe/0gLTy2uuF2vpmvquOknykKmEZtSTRR5qoPwY7Ow4i3ZMPKepDhu+7nWsGibKmvc02RiqTZf73zialQJ0CRgnrMja7yQMLHeVQEAMqEfEbIw2V59eobI2WKtUP+NdyM3j+5s6Bk4Y6Fn2OYsIW7wTkEtTAEz2SdNIX64DxnuAytIgCzHe2PZy3hGLjUeu8UMIGE2Z5/PkZe4ChG7AxMXFw9hRbQdEuAeb6AQc8jZF0hIyQexu7R9FBgeKH8hgc8Yb0iQkvTVet3DXtTtH/5+ya1KIKL0E8Iqk6lQbHBIPktOkOHPy96iCE81i/afqojPBJFsOjNpcgD8k7Kcvp/KFmQW96nUaR7aQjGFhAqWIHqS+70WViNi32gATUYbXjHM5CzwtwMs1yUadzaXszEFRonFYStrF7bAia09avjoaxAbEzbDGDy6SB2TkaM/OaIAKT4tTml1U8Q0Lg1GE87NbCRXZTLQJ8QtGC9NrBHGw1TOUe8iBcSJgaTqannrXB6+2QIDAQABo4ICLzCCAiswHQYDVR0OBBYEFJ8ua9kGnNbVBhPDWD8NbusM5PgpMB8GA1UdIwQYMBaAFOEc+SqOveAn+Uhbcz2uCRakLqGsMAwGA1UdEwQFMAMBAf8wCwYDVR0PBAQDAgEGMIIBzAYLYIZIAYb4NwEJBAEEggG7MIIBtwQCAQABAf8THU5vdmVsbCBTZWN1cml0eSBBdHRyaWJ1dGUodG0pFkNodHRwOi8vZGV2ZWxvcGVyLm5vdmVsbC5jb20vcmVwb3NpdG9yeS9hdHRyaWJ1dGVzL2NlcnRhdHRyc192MTAuaHRtMIIBSKAaAQEAMAgwBgIBAQIBRjAIMAYCAQECAQoCAWmhGgEBADAIMAYCAQECAQAwCDAGAgEBAgEAAgEAogYCARgBAf+jggEEoFgCAQICAgD/AgEAAw0AgAAAAAAAAAAAAAAAAwkAgAAAAAAAAAAwGDAQAgEAAgh//////////wEBAAIEBvDfSDAYMBACAQACCH//////////AQEAAgQG8N9IoVgCAQICAgD/AgEAAw0AQAAAAAAAAAAAAAAAAwkAQAAAAAAAAAAwGDAQAgEAAgh//////////AQEAAgQR/6+JoVgCAQICAgD/AgEAAw0AQAAAAAAAAAAAAAAAAwkAQAAAAAAAAAAwGDAQAgEAAgh//////////AQEAAgQR/6+Jok4wTAIBAgICAP8CAQADDQCA//////////////8DCQCA/////////zASMBACAQACCH//////////AQH/MBIwEAIBAAIIf/////////8BAf8wDQYJKoZIhvcNAQEMBQADggEBAJV7tLIzsgWx8u+nc06QB5UV7F/VW8+N0DtqPi2fxpA19DV1RgITqIPZ56kvPHdpapsbn6Gsy/LVx8lUG3sHnHvlhy8Zm4yAEtnZ+RLjG4HH4JIV7BA0sKa/nLozzAkszQZ6M08aTJvC7iMQ935r9qQ5Eltivgb64dVng/e5zg7j/3ipAF1H2yrRGyz47gB5A76hvh1umJXrE84Gik8/w/tDiDiCVJHdWl3CfOMzPkd09C1+YBwDf1AodcapwkB/MOYgMB0VbVhvtmX0hGLaIXQmCaiX9NrLwlLNd0258KG1mXvqhueSjiawvoQz8TvE+y+t0Uf5Mrd55Qk+7UsKZ+M=
+                  waiveFlag: 1
       parameters:
         - in: header
           name: Content-Type
@@ -2486,7 +2525,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SuccessResponse'
+                anyOf:
+                  - $ref: '#/components/schemas/SuccessResponse'
+                  - $ref: '#/components/schemas/V2SuccessResponse'
         '404':
           description: Entry not found
         default:
@@ -2494,7 +2535,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Error'
+                anyOf:
+                  - $ref: '#/components/schemas/Error'
+                  - $ref: '#/components/schemas/V2Error'
   "/ot-tree/pki/serverCertificates/revokeCertificate":
     post:
       summary: Revoke the server certificate
@@ -4010,7 +4053,7 @@ paths:
           required: true
           description: The Origin header for anti-CSRF
           schema:
-            type: string"
+            type: string
             example: https://hostname:port
       responses:
         '200':
@@ -4075,134 +4118,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  "/ot-tree/pki/serverCertificates/backupCertificate":
-      post:
-        summary: Backup the server certificate (v2) - IDC 26.1 and later
-        tags:
-          - v2 - Certificate Management
-        operationId: backupServerCertificateV2
-        requestBody:
-          description: Parameters for backing up server certificate using PBES encryption scheme (v2 with enhanced validation)
-          required: true
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/V2BackupServerRequest'
-              examples:
-                default:
-                  summary: V2 Backup Request
-                  value:
-                    serverDN: company.org
-                    certificateName: certificate
-                    password: novell
-                    certProtectionAlgorithm: 0
-        parameters:
-          - in: header
-            name: Content-Type
-            required: true
-            description: The media type of the resource
-            schema:
-              type: string
-              example: application/json
-          - in: header
-            name: X-CSRF-Token
-            required: true
-            description: The anti-CSRF token
-            schema:
-              type: string
-              example: HuyS8gAPgtfzE4KhUXzNHJzB
-          - in: header
-            name: Origin
-            required: true
-            description: The Origin header for anti-CSRF
-            schema:
-              type: string
-              example: https://hostname:port
-        responses:
-          '200':
-            description: Server certificate backup successful
-            content:
-              application/json:
-                schema:
-                  $ref: '#/components/schemas/V2BackupResponse'
-          '404':
-            description: Entry not found
-          default:
-            description: Unexpected error
-            content:
-              application/json:
-                schema:
-                  $ref: '#/components/schemas/V2Error'
-        servers:
-          - url: https://edir.api.ldap.fortifynacho.com.ar:9444/eDirAPI
-            description: Base URL of eDirAPI (the path includes the v2 version)
-        security:
-          - cookieAuth: []
-  "/ot-tree/pki/serverCertificates/replaceCertificate":
-      post:
-        summary: Replace the server certificate (v2) - IDC 26.1 and later
-        tags:
-          - v2 - Certificate Management
-        operationId: replaceCertificateV2
-        requestBody:
-          description: Parameters for replacing server certificate (v2 with enhanced validation)
-          required: true
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/V2ReplaceRequestV2'
-              examples:
-                default:
-                  summary: V2 Replace Request
-                  value:
-                    serverDN: IDVAULTSERVER.servers.system
-                    certificateName: ngf
-                    certType: DER
-                    certificateFile: MIIDMzCCAhugAwIBAgIEFspxszANBgkqhkiG9w0BAQsFADBKMQ0wCwYDVQQGEwROb25lMQ0wCwYDVQQHEwROb25lMQ4wDAYDVQQKEwVOZXRJUTEMMAoGA1UECxMDRW5nMQwwCgYDVQQDEwNJRE0wHhcNMjQxMTI3MDYxMTAwWhcNMjYxMTI3MDYxMTAwWjBKMQ0wCwYDVQQGEwROb25lMQ0wCwYDVQQHEwROb25lMQ4wDAYDVQQKEwVOZXRJUTEMMAoGA1UECxMDRW5nMQwwCgYDVQQDEwNJRE0wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDYwc6rpS8E/Uk0e0nIcy45kJBeF+jci+GepOa3wJU14/wLTYSWaVU/LBo+TgyENuahVnzoFF1S02J/Ef2FdF39NNgrnmt/eDrKHRUOH4nRG9fIbYX7KxCJ6gr63nMR/3hN3tBnmYrKWrl+DHwhKTihRce6gsYU1jBJto4bNyVnEbQQH2mxq/X+NrakmjLWGuU6vejWBqfftX2aveehEpnzx1c0NAS8/D5G7W3J89XOK8YKm0wb1pZ0gw3Uh7bIj8XRbpBG+OgRMTCPPyHs5T0R++27rC/M2lK7TcoFdoj5+ApPk3ZljUbnSyvSE3JphKhJ1MhdcJFefrVB5XRF+WEXAgMBAAGjITAfMB0GA1UdDgQWBBQptvZ2zfK+cY5bUq2575qR1eTJtTANBgkqhkiG9w0BAQsFAAOCAQEAn61ypt2RcAxl+eWUb2c43T0Dm+pEBAeAyEx/N6Wa+qdpYl2roWnaCLJSzm9tNjwTYG2U5DTJftheeF+++yVuouzbX+BPpNqzzN0A3v0RNWKlcsb2Bhy1tTDCngDd0XbbuqL3BqugAl2bvIQEl2alruy7Y7ZTxIsjE3cHPMj9PRbnxsjFfCxa+GwEfgzFoDynFJlAKglLBulbipEa5nWI/bcuMw1XqrYiZVJDHEcEHYKR8th6JjpOhVNHV7YDHuG7oG2dSDkjCAr9KCh0PDeIejGzkQ5ZU1dg4zW8A1NsCKVM5/3nfc4OGer8DK46+4VgkEaAzHO6eHVkvR40DRR34Q==
-                    caCertificateFile: MIIGXjCCBUagAwIBAgIUaR30JbyjhpEXQux4OvehOCbWUIswDQYJKoZIhvcNAQEMBQAwZjEZMBcGA1UEChMQTklDSSBMaWNlbnNlZCBDQTFJMEcGA1UEAxNATklDSSBNYWNoaW5lLVVuaXF1ZSBDQSAxMUZGQUY4OS1DNTgzMTg5N0IyOTZBMjAzMjgzOTY2Q0U4QzMwNUQ0ODAeFw0yNDA5MDkwOTI4MDVaFw0zNDA5MDkwOTI4MDVaMDkxGjAYBgNVBAsTEU9yZ2FuaXphdGlvbmFsIENBMRswGQYDVQQKFBJTTEVTMTJTUDVBMTM3X1RSRUUwggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQC5RfZ2Cpz6+Kf7PXe2FbjsbxvVvqtLh1YIXQNIkdhV7SDtd0I6b55aAdgjBybZFD5H30mo7beVnhUf8i58r5CGwd9byAuZ++7psqBRczd6npNp+twA4Tg7lkclqhjPqm+3i6fyXPa0TzfGzN6TyTm8DvuKUinjriotZrBH9kPe/0gLTy2uuF2vpmvquOknykKmEZtSTRR5qoPwY7Ow4i3ZMPKepDhu+7nWsGibKmvc02RiqTZf73zialQJ0CRgnrMja7yQMLHeVQEAMqEfEbIw2V59eobI2WKtUP+NdyM3j+5s6Bk4Y6Fn2OYsIW7wTkEtTAEz2SdNIX64DxnuAytIgCzHe2PZy3hGLjUeu8UMIGE2Z5/PkZe4ChG7AxMXFw9hRbQdEuAeb6AQc8jZF0hIyQexu7R9FBgeKH8hgc8Yb0iQkvTVet3DXtTtH/5+ya1KIKL0E8Iqk6lQbHBIPktOkOHPy96iCE81i/afqojPBJFsOjNpcgD8k7Kcvp/KFmQW96nUaR7aQjGFhAqWIHqS+70WViNi32gATUYbXjHM5CzwtwMs1yUadzaXszEFRonFYStrF7bAia09avjoaxAbEzbDGDy6SB2TkaM/OaIAKT4tTml1U8Q0Lg1GE87NbCRXZTLQJ8QtGC9NrBHGw1TOUe8iBcSJgaTqannrXB6+2QIDAQABo4ICLzCCAiswHQYDVR0OBBYEFJ8ua9kGnNbVBhPDWD8NbusM5PgpMB8GA1UdIwQYMBaAFOEc+SqOveAn+Uhbcz2uCRakLqGsMAwGA1UdEwQFMAMBAf8wCwYDVR0PBAQDAgEGMIIBzAYLYIZIAYb4NwEJBAEEggG7MIIBtwQCAQABAf8THU5vdmVsbCBTZWN1cml0eSBBdHRyaWJ1dGUodG0pFkNodHRwOi8vZGV2ZWxvcGVyLm5vdmVsbC5jb20vcmVwb3NpdG9yeS9hdHRyaWJ1dGVzL2NlcnRhdHRyc192MTAuaHRtMIIBSKAaAQEAMAgwBgIBAQIBRjAIMAYCAQECAQoCAWmhGgEBADAIMAYCAQECAQAwCDAGAgEBAgEAAgEAogYCARgBAf+jggEEoFgCAQICAgD/AgEAAw0AgAAAAAAAAAAAAAAAAwkAgAAAAAAAAAAwGDAQAgEAAgh//////////wEBAAIEBvDfSDAYMBACAQACCH//////////AQEAAgQG8N9IoVgCAQICAgD/AgEAAw0AQAAAAAAAAAAAAAAAAwkAQAAAAAAAAAAwGDAQAgEAAgh//////////AQEAAgQR/6+JoVgCAQICAgD/AgEAAw0AQAAAAAAAAAAAAAAAAwkAQAAAAAAAAAAwGDAQAgEAAgh//////////AQEAAgQR/6+Jok4wTAIBAgICAP8CAQADDQCA//////////////8DCQCA/////////zASMBACAQACCH//////////AQH/MBIwEAIBAAIIf/////////8BAf8wDQYJKoZIhvcNAQEMBQADggEBAJV7tLIzsgWx8u+nc06QB5UV7F/VW8+N0DtqPi2fxpA19DV1RgITqIPZ56kvPHdpapsbn6Gsy/LVx8lUG3sHnHvlhy8Zm4yAEtnZ+RLjG4HH4JIV7BA0sKa/nLozzAkszQZ6M08aTJvC7iMQ935r9qQ5Eltivgb64dVng/e5zg7j/3ipAF1H2yrRGyz47gB5A76hvh1umJXrE84Gik8/w/tDiDiCVJHdWl3CfOMzPkd09C1+YBwDf1AodcapwkB/MOYgMB0VbVhvtmX0hGLaIXQmCaiX9NrLwlLNd0258KG1mXvqhueSjiawvoQz8TvE+y+t0Uf5Mrd55Qk+7UsKZ+M=
-                    waiveFlag: 1
-        parameters:
-          - in: header
-            name: Content-Type
-            required: true
-            description: The media type of the resource
-            schema:
-              type: string
-              example: application/json
-          - in: header
-            name: X-CSRF-Token
-            required: true
-            description: The anti-CSRF token
-            schema:
-              type: string
-              example: HuyS8gAPgtfzE4KhUXzNHJzB
-          - in: header
-            name: Origin
-            required: true
-            description: The Origin header for anti-CSRF
-            schema:
-              type: string
-              example: https://hostname:port
-        responses:
-          '200':
-            description: Certificate replaced successfully
-            content:
-              application/json:
-                schema:
-                  $ref: '#/components/schemas/V2SuccessResponse'
-          '404':
-            description: Entry not found
-          default:
-            description: Unexpected error
-            content:
-              application/json:
-                schema:
-                  $ref: '#/components/schemas/V2Error'
-        servers:
-          - url: https://edir.api.ldap.fortifynacho.com.ar:9444/eDirAPI
-            description: Base URL of eDirAPI (the path includes the v2 version)
-        security:
-          - cookieAuth: []
 components:
   securitySchemes:
     cookieAuth:
