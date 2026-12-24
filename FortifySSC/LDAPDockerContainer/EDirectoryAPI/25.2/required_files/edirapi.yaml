@@ -1500,7 +1500,7 @@ paths:
                 $ref: '#/components/schemas/Error'
   '/ot-tree/{partition DN}/removeReplica':
     post:
-      summary: Remove the present Replica
+      summary: Remove the present  Replica
       tags:
         - Partition And Replica
       operationId: RemoveReplica
@@ -3180,7 +3180,7 @@ paths:
                 $ref: "#/components/schemas/Error"
   "/ot-tree/pki/certificateAuthority/getCertificates":
     post:
-      summary: Get the certificates  of the CA
+      summary: Get the certificates of the CA
       tags:
         - Certificate Management
       operationId: getCACertificates

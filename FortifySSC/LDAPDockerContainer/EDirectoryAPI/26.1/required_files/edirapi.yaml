@@ -2799,7 +2799,7 @@ paths:
     post:
       summary: Get the user certificate
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: getUserCertificate
       requestBody:
         description: parameters for Get user certificate
@@ -2809,27 +2809,27 @@ paths:
             schema:
               $ref: '#/components/schemas/GetUserRequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '200':
           description: User Certificate Retrieved successfull
@@ -2845,11 +2845,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/userCertificates/importCertificate:
+  "/ot-tree/pki/userCertificates/importCertificate":
     post:
       summary: Create the User Certificate with import method
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: importUserCertificate
       requestBody:
         description: parameters for Create user certificate with import method
@@ -2859,27 +2859,27 @@ paths:
             schema:
               $ref: '#/components/schemas/ImportUserRequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '201':
           description: Certificate Created Successfully
@@ -2895,11 +2895,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/userCertificates/revokeCertificate:
+  "/ot-tree/pki/userCertificates/revokeCertificate":
     post:
       summary: Revoke the user certificate
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: revokeUserCertificate
       requestBody:
         description: parameters for Revoke user certificate
@@ -2909,27 +2909,27 @@ paths:
             schema:
               $ref: '#/components/schemas/RevokeUserRequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '200':
           description: Certificate revoked successfully
@@ -2945,11 +2945,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/userCertificates/validateCertificate:
+  "/ot-tree/pki/userCertificates/validateCertificate":
     post:
       summary: Validate the user certificate
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: validateUserCertificate
       requestBody:
         description: parameters for validate user certificate
@@ -2959,27 +2959,27 @@ paths:
             schema:
               $ref: '#/components/schemas/ExportUserRequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '200':
           description: Certificate validate successfully
@@ -2995,11 +2995,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/trustedRootCertificates/getCertificates:
+  "/ot-tree/pki/trustedRootCertificates/getCertificates":
     post:
       summary: Get the trustedRoot certificate
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: getTrustedRootCertificate
       requestBody:
         description: parameters for Get TrustedRoot certificate
@@ -3009,27 +3009,27 @@ paths:
             schema:
               $ref: '#/components/schemas/GetTrustedRequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '200':
           description: Certificate Retrieved successfull
@@ -3045,11 +3045,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/trustedRootCertificates/validateCertificate:
+  "/ot-tree/pki/trustedRootCertificates/validateCertificate":
     post:
       summary: Get the trustedRoot certificate
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: validateTrustedRootCertificate
       requestBody:
         description: parameters for validate TrustedRoot certificate
@@ -3059,27 +3059,27 @@ paths:
             schema:
               $ref: '#/components/schemas/ValidateTrustedRequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '200':
           description: Certificate validated successfully
@@ -3095,11 +3095,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/certificateAuthority/backupCertificate:
+  "/ot-tree/pki/certificateAuthority/backupCertificate":
     post:
       summary: Backup an existing CA certificate into a PKCS12 file
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: backupCACertificate
       requestBody:
         description: parameters  backupcertificate
@@ -3109,27 +3109,27 @@ paths:
             schema:
               $ref: '#/components/schemas/BackupCARequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '200':
           description: Certificate backup successfull
@@ -3145,11 +3145,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/certificateAuthority/createCertificateAuthority:
+  "/ot-tree/pki/certificateAuthority/createCertificateAuthority":
     post:
       summary: Create Certificate Authority
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: createCertificateAuthority
       requestBody:
         description: "Parameters for createCertificateAuthority.\n\nStandard Method Example (use validityPeriod):\n\n```json\n{\n  \"serverDN\": \"serverName.novell\",\n  \"certificateAuthorityName\": \"cert\",\n  \"keyAlgorithm\": [1, 4],\n  \"keySize\": [2048, 384],\n  \"keyUsage\": 1536,\n  \"keyUsageExtensionFlag\": 0,\n  \"extendedKeyUsageFlag\": 1,\n  \"allowExportPrivateKey\": 1,\n  \"basicConstraintsExtensionFlag\": 256,\n  \"subjectDN\": \"CN=serverName.o=treeName\",\n  \"signatureAlgorithm\": [8, 128],\n  \"validityPeriod\": 10,\n  \"CRLs\": [\n    {\n      \"CRLName\": \"CRL_RSA\",\n      \"CRLAlgorithm\": 0,\n      \"CRLConfigurationName\": \"CRL_RSA - Configuration\",\n      \"CRLFileLocation\": \"/var/opt/novell/eDirectory/data/nds-http/crl/CRL_RSA.crl\",\n      \"CRLLdapDistributionPoints\": [\n        \"ldap://10.10.10.10:389/CN=CRL_RSA,CN=CRL_RSA - Configuration,CN=CRL Container,CN=Security\",\n        \"ldap://serverName:389/CN=CRL_RSA,CN=CRL_RSA - Configuration,CN=CRL Container,CN=Security\"\n      ],\n      \"CRLHttpDistributionPoints\": [\n        \"http://10.10.10.10:8028/crl/CRL_RSA.crl\",\n        \"http://serverName:8028/crl/CRL_RSA.crl\"\n      ]\n    },\n    {\n      \"CRLName\": \"CRL_EC\",\n      \"CRLAlgorithm\": 1,\n      \"CRLConfigurationName\": \"CRL_EC - Configuration\",\n      \"CRLFileLocation\": \"/var/opt/novell/eDirectory/data/nds-http/crl/CRL_EC.crl\",\n      \"CRLLdapDistributionPoints\": [\n        \"ldap://10.10.10.10:389/CN=CRL_EC,CN=CRL_EC - Configuration,CN=CRL Container,CN=Security\",\n        \"ldap://serverName:389/CN=CRL_EC,CN=CRL_EC - Configuration,CN=CRL Container,CN=Security\"\n      ],\n      \"CRLHttpDistributionPoints\": [\n        \"http://10.10.10.10:8028/crl/CRL_EC.crl\",\n        \"http://serverName:8028/crl/CRL_EC.crl\"\n      ]\n    }\n  ]\n}\n```\n\nCustom Method Example (use validFrom and validTo):\n\n```json\n{\n  \"serverDN\": \"serverName.novell\",\n  \"certificateAuthorityName\": \"cert\",\n  \"keyAlgorithm\": [1, 4],\n  \"keySize\": [2048, 384],\n  \"keyUsage\": 1536,\n  \"keyUsageExtensionFlag\": 0,\n  \"extendedKeyUsageFlag\": 1,\n  \"allowExportPrivateKey\": 1,\n  \"basicConstraintsExtensionFlag\": 256,\n  \"subjectDN\": \"CN=serverName.o=treeName\",\n  \"signatureAlgorithm\": [8, 128],\n  \"validFrom\": 1771829991,\n  \"validTo\": 1866393000,\n  \"CRLs\": [\n    {\n      \"CRLName\": \"CRL_1\",\n      \"CRLAlgorithm\": 0,\n      \"CRLConfigurationName\": \"CRL_RSA - Configuration\",\n      \"CRLFileLocation\": \"/var/opt/novell/eDirectory/data/nds-http/crl/CRL_RSA.crl\",\n      \"CRLLdapDistributionPoints\": [\n        \"ldap://10.10.10.10:389/CN=CRL_RSA,CN=CRL_RSA - Configuration,CN=CRL Container,CN=Security\",\n        \"ldap://serverName:389/CN=CRL_RSA,CN=CRL_RSA - Configuration,CN=CRL Container,CN=Security\"\n      ],\n      \"CRLHttpDistributionPoints\": [\n        \"http://10.10.10.10:8028/crl/CRL_RSA.crl\",\n        \"http://serverName:8028/crl/CRL_RSA.crl\"\n      ]\n    },\n    {\n      \"CRLName\": \"CRL_EC\",\n      \"CRLAlgorithm\": 1,\n      \"CRLConfigurationName\": \"CRL_EC - Configuration\",\n      \"CRLFileLocation\": \"/var/opt/novell/eDirectory/data/nds-http/crl/CRL_EC.crl\",\n      \"CRLLdapDistributionPoints\": [\n        \"ldap://10.10.10.10:389/CN=CRL_EC,CN=CRL_EC - Configuration,CN=CRL Container,CN=Security\",\n        \"ldap://serverName:389/CN=CRL_EC,CN=CRL_EC - Configuration,CN=CRL Container,CN=Security\"\n      ],\n      \"CRLHttpDistributionPoints\": [\n        \"http://10.10.10.10:8028/crl/CRL_EC.crl\",\n        \"http://serverName:8028/crl/CRL_EC.crl\"\n      ]\n    }\n  ]\n}\n```\n"
@@ -3159,27 +3159,27 @@ paths:
             schema:
               $ref: '#/components/schemas/CreateCARequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '201':
           description: Certificate Authority Created
@@ -3201,11 +3201,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/certificateAuthority/createCRL:
+  "/ot-tree/pki/certificateAuthority/createCRL":
     post:
       summary: Create CRL
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: createCRL
       requestBody:
         description: parameters for createCRL
@@ -3215,27 +3215,27 @@ paths:
             schema:
               $ref: '#/components/schemas/CreateCRLRequest'
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '201':
           description: CRL Created
@@ -3251,34 +3251,34 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/certificateAuthority/getCertificates:
+  "/ot-tree/pki/certificateAuthority/getCertificates":
     post:
-      summary: Get the certificates  of the CA
+      summary: Get the certificates of the CA
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: getCACertificates
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '200':
           description: CA Certificate retrieved successfull
@@ -3294,34 +3294,34 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/certificateAuthority/getChain:
+  "/ot-tree/pki/certificateAuthority/getChain":
     post:
       summary: Get the certificate chain of CA
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: getChainCertificateCA
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '200':
           description: chain Certificate Retrieved successfull
@@ -3337,34 +3337,34 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/certificateAuthority/getCAConfiguration:
+  "/ot-tree/pki/certificateAuthority/getCAConfiguration":
     post:
       summary: Get CA Configuration settings
       tags:
-      - v1 - Certificate Management
+        - v1 - Certificate Management
       operationId: getCAConfiguration
       parameters:
-      - in: header
-        name: Content-Type
-        required: true
-        description: The media type of the resource
-        schema:
-          type: string
-          example: application/json
-      - in: header
-        name: X-CSRF-Token
-        required: true
-        description: The anti-CSRF token
-        schema:
-          type: string
-          example: HuyS8gAPgtfzE4KhUXzNHJzB
-      - in: header
-        name: Origin
-        required: true
-        description: The Origin header for anti-CSRF
-        schema:
-          type: string
-          example: https://hostname:port
+        - in: header
+          name: Content-Type
+          required: true
+          description: The media type of the resource
+          schema:
+            type: string
+            example: application/json
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          description: The anti-CSRF token
+          schema:
+            type: string
+            example: HuyS8gAPgtfzE4KhUXzNHJzB
+        - in: header
+          name: Origin
+          required: true
+          description: The Origin header for anti-CSRF
+          schema:
+            type: string
+            example: https://hostname:port
       responses:
         '200':
           description: CA Configuration  settings retrieved
@@ -3380,7 +3380,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /ot-tree/pki/certificateAuthority/getCRLs:
+  "/ot-tree/pki/certificateAuthority/getCRLs":
     post:
       summary: Get CRLs
       tags:
