@@ -3,7 +3,7 @@ openapi: 3.0.0
 info:
   version: '26.1'
   title: eDirectory API REST
-  description: "\nThis document provides the list of all endpoints and their JSON request/response details of eDirectory REST API. eDirectory REST API (eDirAPI) is JSON format based ldap access application programming Interface(API) that uses HTTP(s) requests to perform ldap operations. REST is architectural style for distributed hypermedia systems. Using these APIs, web application can provide customized secure access to ldap directory. Users can view and manipulate users, groups, objects.\n\n\n\nFor connecting with eDirAPI in headless mode, make sure you have http redirects based on location header enabled.\n\nFor using REST endpoints, the following endpoints must be called beforehand in given order:-\n\n\n\n1. Create session for eDirAPI using the /session endpoint with HTTP POST request (refer to POST /session call in Session section). Please note that tree name is removed in URLs for all the session endpoints (e.g., https://10.10.10.10:9000/eDirAPI/v1/session). It will send session cookie named \"RSESSIONID\" which is required for further communication with eDirAPI.\n\nEx:- \n\nPOST request to https://{HostName}:{PortName}/eDirAPI/v1/session\n\nPOST request to https://10.10.10.10:9000/eDirAPI/v1/session\n\nHeaders:-\n\n          Content-Type: application/json\n          Origin: https://10.10.10.10:9000\n\nBody:- \n\n    {\"dn\":\"cn=admin,o=novell\",\"password\":\"novell\",\"ldapserver\":\"10.10.10.10:636\"}\n\nOn successful creation response code of 200 is returned along with RSESSIONID cookie.\n\nNote:- Make sure you capture the RSESSIONID cookie which is returned as response to this request and set this cookie for further requests.\n\n\n\n2. Get the anti CSRF Token (refer to GET /getanticsrftoken call in AntiCsrfToken section). The token value returned in the response should be included as X-CSRF-Token header value in further calls to eDirAPI.\n\nGET request to https://{HostName}:{PortName}/eDirAPI/v1/{TreeName}/getanticsrftoken\n\n\n\n3. For further requests, make sure to set the X-CSRF-Token header with the value you were given when you made the /getanticsrftoken GET request.\n\nEx:-\n\nGET request to https://{HostName}:{PortName)/eDirAPI/v1/{TreeName)/rbs/GetUserAssociatedTasks\n\nHeaders:- \n\n          X-CSRF-Token: pU8TxA25D2vIet4Be5qyM4cK\n          Cookie: RSESSIONID=MPLcFGmSIQEP5IQbrsKIEkT5lX4Vbuyvv-iEXI1OsXw=\n\nNOTE: The treename parameter is case sensitive.\n\n\nThis document also includes the V2 endpoints (IDC 26.1 and later), grouped under the 'v2 - ' tags. Type 'v1' or 'v2' in the filter box to show only the v1 or v2 endpoints and served from the /eDirAPI/v2 base URL.\n"
+  description: "\nThis document provides the list of all endpoints and their JSON request/response details of eDirectory REST API. eDirectory REST API (eDirAPI) is JSON format based ldap access application programming Interface(API) that uses HTTP(s) requests to perform ldap operations. REST is architectural style for distributed hypermedia systems. Using these APIs, web application can provide customized secure access to ldap directory. Users can view and manipulate users, groups, objects.\n\n\n\nFor connecting with eDirAPI in headless mode, make sure you have http redirects based on location header enabled.\n\nFor using REST endpoints, the following endpoints must be called beforehand in given order:-\n\n\n\n1. Create session for eDirAPI using the /session endpoint with HTTP POST request (refer to POST /session call in Session section). Please note that tree name is removed in URLs for all the session endpoints (e.g., https://10.10.10.10:9000/eDirAPI/v1/session). It will send session cookie named \"RSESSIONID\" which is required for further communication with eDirAPI.\n\nEx:- \n\nPOST request to https://{HostName}:{PortName}/eDirAPI/v1/session\n\nPOST request to https://10.10.10.10:9000/eDirAPI/v1/session\n\nHeaders:-\n\n          Content-Type: application/json\n          Origin: https://10.10.10.10:9000\n\nBody:- \n\n    {\"dn\":\"cn=admin,o=novell\",\"password\":\"novell\",\"ldapserver\":\"10.10.10.10:636\"}\n\nOn successful creation response code of 200 is returned along with RSESSIONID cookie.\n\nNote:- Make sure you capture the RSESSIONID cookie which is returned as response to this request and set this cookie for further requests.\n\n\n\n2. Get the anti CSRF Token (refer to GET /getanticsrftoken call in AntiCsrfToken section). The token value returned in the response should be included as X-CSRF-Token header value in further calls to eDirAPI.\n\nGET request to https://{HostName}:{PortName}/eDirAPI/v1/{TreeName}/getanticsrftoken\n\n\n\n3. For further requests, make sure to set the X-CSRF-Token header with the value you were given when you made the /getanticsrftoken GET request.\n\nEx:-\n\nGET request to https://{HostName}:{PortName)/eDirAPI/v1/{TreeName)/rbs/GetUserAssociatedTasks\n\nHeaders:- \n\n          X-CSRF-Token: pU8TxA25D2vIet4Be5qyM4cK\n          Cookie: RSESSIONID=MPLcFGmSIQEP5IQbrsKIEkT5lX4Vbuyvv-iEXI1OsXw=\n\nNOTE: The treename parameter is case sensitive.\n\n\nThis document also includes the v2 versions of the backupCertificate and replaceCertificate endpoints (IDC 26.1 and later). Select 'v2' in the server 'version' variable to send those requests to the /eDirAPI/v2 base URL.\n"
   license:
     name: Commercial
 servers:
@@ -17,36 +17,34 @@ servers:
         - v2
       description: eDirAPI version - v1 (IDC 25.2, 25.4 and 26.1) or v2 (IDC 26.1 and later, only for the endpoints tagged v2)
 tags:
-- name: v1 - Initialize
+- name: Initialize
   description: API Discovery and entry point
-- name: v1 - Session
+- name: Session
   description: User login, logout, and session validation
-- name: v1 - AntiCsrfToken
+- name: AntiCsrfToken
   description: Security token generation
-- name: v1 - Syntaxes
+- name: Syntaxes
   description: Metadata operations for LDAP Syntaxes
-- name: v1 - Attributes
+- name: Attributes
   description: Metadata operations for LDAP Attributes
-- name: v1 - ObjectClasses
+- name: ObjectClasses
   description: Metadata operations for LDAP Object Classes
-- name: v1 - Search
+- name: Search
   description: Advanced LDAP and VLV search operations
-- name: v1 - Resource Management
+- name: Resource Management
   description: CRUD operations for directory objects
-- name: v1 - Partition And Replica
+- name: Partition And Replica
   description: Management of eDirectory partitions and replicas
-- name: v1 - Certificate Management
+- name: Certificate Management
   description: PKI, CA, and SSL certificate operations
-- name: v1 - Enhanced Background Authentication
+- name: Enhanced Background Authentication
   description: EBA and NCP certificate security operations
-- name: v2 - Certificate Management
-  description: PKI and SSL server certificate operations with enhanced validation (eDirAPI v2, IDC 26.1 and later)
 paths:
   /:
     get:
       summary: List all the endpoints. Note that the url should be until port number. e.g.,https://10.10.10.10:9000/
       tags:
-        - v1 - Initialize
+        - Initialize
       operationId: initialize
       servers:
         - url: 'https://edir.api.ldap.fortifynacho.com.ar:9444/eDirAPI'
@@ -85,7 +83,7 @@ paths:
     get:
       summary: List all Syntaxes
       tags:
-        - v1 - Syntaxes
+        - Syntaxes
       operationId: listSyntaxes
       security:
         - cookieAuth: []
@@ -121,7 +119,7 @@ paths:
     get:
       summary: List syntax referred by {id}
       tags:
-        - v1 - Syntaxes
+        - Syntaxes
       operationId: getSyntax
       security:
         - cookieAuth: []
@@ -166,7 +164,7 @@ paths:
     get:
       summary: List all attributes
       tags:
-        - v1 - Attributes
+        - Attributes
       operationId: listAttributes
       security:
         - cookieAuth: []
@@ -201,7 +199,7 @@ paths:
     post:
       summary: Create an attribute definition
       tags:
-        - v1 - Attributes
+        - Attributes
       operationId: postAttribute
       requestBody:
         description: The attribute definition
@@ -253,7 +251,7 @@ paths:
     get:
       summary: Get attribute definition defined by {name}
       tags:
-        - v1 - Attributes
+        - Attributes
       operationId: getAttribute
       security:
         - cookieAuth: []
@@ -296,7 +294,7 @@ paths:
     delete:
       summary: Delete an attribute definition
       tags:
-        - v1 - Attributes
+        - Attributes
       operationId: delAttribute
       parameters:
         - in: header
@@ -343,7 +341,7 @@ paths:
     get:
       summary: List all objectClasses
       tags:
-        - v1 - ObjectClasses
+        - ObjectClasses
       operationId: listObjectClass
       security:
         - cookieAuth: []
@@ -378,7 +376,7 @@ paths:
     post:
       summary: Create an objectClass definition
       tags:
-        - v1 - ObjectClasses
+        - ObjectClasses
       operationId: postObjectClass
       parameters:
         - in: header
@@ -429,7 +427,7 @@ paths:
     put:
       summary: Update the objectClass definition
       tags:
-        - v1 - ObjectClasses
+        - ObjectClasses
       operationId: putObjectClass
       parameters:
         - in: header
@@ -481,7 +479,7 @@ paths:
     get:
       summary: Get an ObjectClass definition specified by {name}
       tags:
-        - v1 - ObjectClasses
+        - ObjectClasses
       operationId: getObjectClass
       security:
         - cookieAuth: []
@@ -524,7 +522,7 @@ paths:
     delete:
       summary: Delete an ObjectClass definition
       tags:
-        - v1 - ObjectClasses
+        - ObjectClasses
       operationId: delObjectClass
       parameters:
         - in: header
@@ -571,7 +569,7 @@ paths:
     get:
       summary: Find if session is valid. Please note that url should not include treename, e.g., https://10.10.10.10:9000/eDirAPI/v1/session
       tags:
-        - v1 - Session
+        - Session
       operationId: validateSession
       security:
         - cookieAuth: []
@@ -604,7 +602,7 @@ paths:
     post:
       summary: Create a session - Login. Please note that url should not include treename, e.g., https://10.10.10.10:9000/eDirAPI/v1/session
       tags:
-        - v1 - Session
+        - Session
       operationId: createSession
       parameters:
         - in: header
@@ -653,7 +651,7 @@ paths:
     delete:
       summary: Delete a session - Logout. Please note that url should not include treename, e.g., https://10.10.10.10:9000/eDirAPI/v1/session
       tags:
-        - v1 - Session
+        - Session
       operationId: deleteSession
       security:
         - cookieAuth: []
@@ -694,7 +692,7 @@ paths:
     get:
       summary: Get session status details. Please note that url should not include treename, e.g., https://10.10.10.10:9000/eDirAPI/v1/sessionDetails
       tags:
-      - v1 - Session
+      - Session
       operationId: getSessionDetails
       security:
       - cookieAuth: []
@@ -725,7 +723,7 @@ paths:
     get:
       summary: Extend the idle session timeout. Please note that url should not include treename, e.g., https://10.10.10.10:9000/eDirAPI/v1/idleSessionExtend
       tags:
-      - v1 - Session
+      - Session
       operationId: extendIdleSession
       security:
       - cookieAuth: []
@@ -756,7 +754,7 @@ paths:
     get:
       summary: Generate the aticsrftoken and provide the Generated token in the header name "X-CSRF-Token" for the next requests. Call this endpoint once just after session creation.
       tags:
-        - v1 - AntiCsrfToken
+        - AntiCsrfToken
       operationId: getanicsrftoken
       security:
         - cookieAuth: []
@@ -784,7 +782,7 @@ paths:
     post:
       summary: Create a search request. Note that in case of tree root as the base, just use '/search' without any extra empty '/' characters in the url. Ex:- 'https://10.10.10.10:9000/eDirAPI/v1/{treename}/search' for root search, 'https://10.10.10.10:9000/eDirAPI/v1/{treename}/{dn}/search' for base dn search.
       tags:
-        - v1 - Search
+        - Search
       operationId: createSearch
       requestBody:
         description: Parameters of the search request
@@ -845,7 +843,7 @@ paths:
     post:
       summary: Create a vlv search request. Note that in case of tree root as the base, /vlvSearch should be used.
       tags:
-        - v1 - Search
+        - Search
       operationId: createVLVSearch
       requestBody:
         description: Parameters of the search request
@@ -906,7 +904,7 @@ paths:
     get:
       summary: List children of objects under resource DN
       tags:
-        - v1 - Resource Management
+        - Resource Management
       operationId: listEntry
       parameters:
         - in: header
@@ -957,7 +955,7 @@ paths:
     post:
       summary: Create an entry
       tags:
-        - v1 - Resource Management
+        - Resource Management
       operationId: postEntry
       parameters:
         - in: header
@@ -1016,7 +1014,7 @@ paths:
     get:
       summary: Get an object referred to by resource DN
       tags:
-        - v1 - Resource Management
+        - Resource Management
       operationId: readEntry
       parameters:
         - in: header
@@ -1060,7 +1058,7 @@ paths:
     delete:
       summary: Delete an entry
       tags:
-        - v1 - Resource Management
+        - Resource Management
       operationId: deleteEntry
       parameters:
         - in: header
@@ -1107,7 +1105,7 @@ paths:
     patch:
       summary: Modify an entry
       tags:
-        - v1 - Resource Management
+        - Resource Management
       operationId: patchEntry
       parameters:
         - in: header
@@ -1164,7 +1162,7 @@ paths:
     post:
       summary: Moves, renames and/or copies an entry
       tags:
-        - v1 - Resource Management
+        - Resource Management
       operationId: moveEntry
       requestBody:
         description: The entry move, rename and/or copy data in JSON format
@@ -1214,7 +1212,7 @@ paths:
     post:
       summary: Compares the value(s) of given attribute of a dn
       tags:
-        - v1 - Resource Management
+        - Resource Management
       operationId: compareEntry
       parameters:
         - in: header
@@ -1267,7 +1265,7 @@ paths:
     post:
       summary: Get the privileges list of trustee DN for the resource DN for a given set of attributes
       tags:
-        - v1 - Resource Management
+        - Resource Management
       operationId: getPrivList
       requestBody:
         description: Trustee DN and a list of attributes of the trustee DN for which the rights are asked
@@ -1330,7 +1328,7 @@ paths:
     post:
       summary: Split the Partitons rooted at DN from  parent partition
       tags:
-        - v1 - Partition And Replica
+        - Partition And Replica
       operationId: splitPartions
       requestBody:
         description: Split the  partitions
@@ -1387,7 +1385,7 @@ paths:
     post:
       summary: Merge the Partitons rooted at DN with parent partition
       tags:
-        - v1 - Partition And Replica
+        - Partition And Replica
       operationId: mergePartions
       requestBody:
         description: Merge the splited partitions
@@ -1444,7 +1442,7 @@ paths:
     post:
       summary: Add Replica
       tags:
-        - v1 - Partition And Replica
+        - Partition And Replica
       operationId: addReplica
       requestBody:
         description: |-
@@ -1508,7 +1506,7 @@ paths:
     post:
       summary: Change the type of Replica to the new type specifies by replica type
       tags:
-        - v1 - Partition And Replica
+        - Partition And Replica
       operationId: changeReplica
       requestBody:
         description: |-
@@ -1572,7 +1570,7 @@ paths:
     post:
       summary: Remove the present Replica
       tags:
-        - v1 - Partition And Replica
+        - Partition And Replica
       operationId: RemoveReplica
       requestBody:
         description: |-
@@ -1636,7 +1634,7 @@ paths:
     post:
       summary: Get the  Replica Information
       tags:
-        - v1 - Partition And Replica
+        - Partition And Replica
       operationId: getReplicaInfo
       requestBody:
         description: |-
@@ -1704,7 +1702,7 @@ paths:
     get:
       summary: List Of Replica that reside on specific server
       tags:
-        - v1 - Partition And Replica
+        - Partition And Replica
       operationId: listReplica
       parameters:
         - in: header
@@ -1758,7 +1756,7 @@ paths:
     post:
       summary: Set the Filter on the server
       tags:
-        - v1 - Partition And Replica
+        - Partition And Replica
       operationId: setReplicaFilter
       requestBody:
         description: set the filters to server Replica
@@ -1815,7 +1813,7 @@ paths:
     get:
       summary: get the filter Replica details on that server
       tags:
-        - v1 - Partition And Replica
+        - Partition And Replica
       operationId: getReplicaFilter
       parameters:
         - in: header
@@ -1869,7 +1867,7 @@ paths:
     post:
       summary: Update prSync on given objects
       tags:
-      - v1 - Partition And Replica
+      - Partition And Replica
       operationId: updatePrSync
       requestBody:
         description: Request to update prSync
@@ -1920,7 +1918,7 @@ paths:
     post:
       summary: LDAP Password Modify Extended Operation
       tags:
-        - v1 - Resource Management
+        - Resource Management
       operationId: PasswordModifyExtended
       requestBody:
         description: oldpassword and newPassword will be present in the request body and UserIdentity will be passed in the URL as resource DN. oldpassword and newPassword will be in base64 encoded format
@@ -1989,7 +1987,7 @@ paths:
     post:
       summary: Trigger Limber background process on the server DN
       tags:
-        - v1 - Resource Management
+        - Resource Management
       operationId: triggerLimber
       requestBody:
         description: Request body will be empty
@@ -2048,7 +2046,7 @@ paths:
     post:
       summary: Create the Server Certificate
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: createServerCertificate
       requestBody:
         description: parameters for Create  server certificate
@@ -2098,7 +2096,7 @@ paths:
     post:
       summary: Create the Server Certificate with import method
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: importServerCertificate
       requestBody:
         description: parameters for Create server certificate with import method
@@ -2149,8 +2147,7 @@ paths:
       summary: Backup the server certificate (v1 - IDC 25.4 / v2 - IDC 26.1 and later)
       description: Backs up a server certificate. Select the server version - `v1` for IDC 25.4 or `v2` for IDC 26.1 and later (enhanced validation). Use BackupServerRequest / BackupResponse with v1 and V2BackupServerRequest / V2BackupResponse with v2.
       tags:
-        - v1 - Certificate Management
-        - v2 - Certificate Management
+        - Certificate Management
       operationId: backupServerCertificate
       security:
         - cookieAuth: []
@@ -2222,7 +2219,7 @@ paths:
     post:
       summary: Export the server certificate
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: exportServerCertificate
       requestBody:
         description: parameters for Export server Certificate
@@ -2272,7 +2269,7 @@ paths:
     post:
       summary: Decode the Certificate
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: decodeCSR
       requestBody:
         description: parameters for decode certificate
@@ -2322,7 +2319,7 @@ paths:
     post:
       summary: Get the server certificate
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: getServerCertificate
       requestBody:
         description: parameters for Get server certificate
@@ -2372,7 +2369,7 @@ paths:
     post:
       summary: Get the chain certificate
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: getChainCertificate
       requestBody:
         description: parameters for Certificate Hierarchy
@@ -2422,7 +2419,7 @@ paths:
     post:
       summary: Get the CSR(Certificate Signing Request)
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: getCSR
       requestBody:
         description: parameters for Get CSR
@@ -2473,8 +2470,7 @@ paths:
       summary: Replace the server certificate (v1 - IDC 25.4 / v2 - IDC 26.1 and later)
       description: Replaces a server certificate. Select the server version - `v1` for IDC 25.4 or `v2` for IDC 26.1 and later (enhanced validation). Use ReplaceRequest / SuccessResponse with v1 and V2ReplaceRequestV2 / V2SuccessResponse with v2.
       tags:
-        - v1 - Certificate Management
-        - v2 - Certificate Management
+        - Certificate Management
       operationId: replaceCertificate
       security:
         - cookieAuth: []
@@ -2542,7 +2538,7 @@ paths:
     post:
       summary: Revoke the server certificate
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: revokeCertificate
       requestBody:
         description: parameters for Revoke server certificate
@@ -2592,7 +2588,7 @@ paths:
     post:
       summary: Validate the server certificate
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: validateCertificate
       requestBody:
         description: parameters for Validate Server Certificate
@@ -2642,7 +2638,7 @@ paths:
     post:
       summary: Issue the certificate using CSR
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: issueCertificate
       requestBody:
         description: parameters for Issue Certificate
@@ -2692,7 +2688,7 @@ paths:
     post:
       summary: Create the user Certificate
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: createUserCertificate
       requestBody:
         description: parameters for Create user certificate
@@ -2742,7 +2738,7 @@ paths:
     post:
       summary: Backup the user certificate
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: backupUserCertificate
       requestBody:
         description: parameters for Backup user Certificate
@@ -2792,7 +2788,7 @@ paths:
     post:
       summary: Export the user certificate
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: exportUserCertificate
       requestBody:
         description: parameters for Export user Certificate
@@ -2842,7 +2838,7 @@ paths:
     post:
       summary: Get the user certificate
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: getUserCertificate
       requestBody:
         description: parameters for Get user certificate
@@ -2892,7 +2888,7 @@ paths:
     post:
       summary: Create the User Certificate with import method
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: importUserCertificate
       requestBody:
         description: parameters for Create user certificate with import method
@@ -2942,7 +2938,7 @@ paths:
     post:
       summary: Revoke the user certificate
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: revokeUserCertificate
       requestBody:
         description: parameters for Revoke user certificate
@@ -2992,7 +2988,7 @@ paths:
     post:
       summary: Validate the user certificate
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: validateUserCertificate
       requestBody:
         description: parameters for validate user certificate
@@ -3042,7 +3038,7 @@ paths:
     post:
       summary: Get the trustedRoot certificate
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: getTrustedRootCertificate
       requestBody:
         description: parameters for Get TrustedRoot certificate
@@ -3092,7 +3088,7 @@ paths:
     post:
       summary: Get the trustedRoot certificate
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: validateTrustedRootCertificate
       requestBody:
         description: parameters for validate TrustedRoot certificate
@@ -3142,7 +3138,7 @@ paths:
     post:
       summary: Backup an existing CA certificate into a PKCS12 file
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: backupCACertificate
       requestBody:
         description: parameters  backupcertificate
@@ -3192,7 +3188,7 @@ paths:
     post:
       summary: Create Certificate Authority
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: createCertificateAuthority
       requestBody:
         description: "Parameters for createCertificateAuthority.\n\nStandard Method Example (use validityPeriod):\n\n```json\n{\n  \"serverDN\": \"serverName.novell\",\n  \"certificateAuthorityName\": \"cert\",\n  \"keyAlgorithm\": [1, 4],\n  \"keySize\": [2048, 384],\n  \"keyUsage\": 1536,\n  \"keyUsageExtensionFlag\": 0,\n  \"extendedKeyUsageFlag\": 1,\n  \"allowExportPrivateKey\": 1,\n  \"basicConstraintsExtensionFlag\": 256,\n  \"subjectDN\": \"CN=serverName.o=treeName\",\n  \"signatureAlgorithm\": [8, 128],\n  \"validityPeriod\": 10,\n  \"CRLs\": [\n    {\n      \"CRLName\": \"CRL_RSA\",\n      \"CRLAlgorithm\": 0,\n      \"CRLConfigurationName\": \"CRL_RSA - Configuration\",\n      \"CRLFileLocation\": \"/var/opt/novell/eDirectory/data/nds-http/crl/CRL_RSA.crl\",\n      \"CRLLdapDistributionPoints\": [\n        \"ldap://10.10.10.10:389/CN=CRL_RSA,CN=CRL_RSA - Configuration,CN=CRL Container,CN=Security\",\n        \"ldap://serverName:389/CN=CRL_RSA,CN=CRL_RSA - Configuration,CN=CRL Container,CN=Security\"\n      ],\n      \"CRLHttpDistributionPoints\": [\n        \"http://10.10.10.10:8028/crl/CRL_RSA.crl\",\n        \"http://serverName:8028/crl/CRL_RSA.crl\"\n      ]\n    },\n    {\n      \"CRLName\": \"CRL_EC\",\n      \"CRLAlgorithm\": 1,\n      \"CRLConfigurationName\": \"CRL_EC - Configuration\",\n      \"CRLFileLocation\": \"/var/opt/novell/eDirectory/data/nds-http/crl/CRL_EC.crl\",\n      \"CRLLdapDistributionPoints\": [\n        \"ldap://10.10.10.10:389/CN=CRL_EC,CN=CRL_EC - Configuration,CN=CRL Container,CN=Security\",\n        \"ldap://serverName:389/CN=CRL_EC,CN=CRL_EC - Configuration,CN=CRL Container,CN=Security\"\n      ],\n      \"CRLHttpDistributionPoints\": [\n        \"http://10.10.10.10:8028/crl/CRL_EC.crl\",\n        \"http://serverName:8028/crl/CRL_EC.crl\"\n      ]\n    }\n  ]\n}\n```\n\nCustom Method Example (use validFrom and validTo):\n\n```json\n{\n  \"serverDN\": \"serverName.novell\",\n  \"certificateAuthorityName\": \"cert\",\n  \"keyAlgorithm\": [1, 4],\n  \"keySize\": [2048, 384],\n  \"keyUsage\": 1536,\n  \"keyUsageExtensionFlag\": 0,\n  \"extendedKeyUsageFlag\": 1,\n  \"allowExportPrivateKey\": 1,\n  \"basicConstraintsExtensionFlag\": 256,\n  \"subjectDN\": \"CN=serverName.o=treeName\",\n  \"signatureAlgorithm\": [8, 128],\n  \"validFrom\": 1771829991,\n  \"validTo\": 1866393000,\n  \"CRLs\": [\n    {\n      \"CRLName\": \"CRL_1\",\n      \"CRLAlgorithm\": 0,\n      \"CRLConfigurationName\": \"CRL_RSA - Configuration\",\n      \"CRLFileLocation\": \"/var/opt/novell/eDirectory/data/nds-http/crl/CRL_RSA.crl\",\n      \"CRLLdapDistributionPoints\": [\n        \"ldap://10.10.10.10:389/CN=CRL_RSA,CN=CRL_RSA - Configuration,CN=CRL Container,CN=Security\",\n        \"ldap://serverName:389/CN=CRL_RSA,CN=CRL_RSA - Configuration,CN=CRL Container,CN=Security\"\n      ],\n      \"CRLHttpDistributionPoints\": [\n        \"http://10.10.10.10:8028/crl/CRL_RSA.crl\",\n        \"http://serverName:8028/crl/CRL_RSA.crl\"\n      ]\n    },\n    {\n      \"CRLName\": \"CRL_EC\",\n      \"CRLAlgorithm\": 1,\n      \"CRLConfigurationName\": \"CRL_EC - Configuration\",\n      \"CRLFileLocation\": \"/var/opt/novell/eDirectory/data/nds-http/crl/CRL_EC.crl\",\n      \"CRLLdapDistributionPoints\": [\n        \"ldap://10.10.10.10:389/CN=CRL_EC,CN=CRL_EC - Configuration,CN=CRL Container,CN=Security\",\n        \"ldap://serverName:389/CN=CRL_EC,CN=CRL_EC - Configuration,CN=CRL Container,CN=Security\"\n      ],\n      \"CRLHttpDistributionPoints\": [\n        \"http://10.10.10.10:8028/crl/CRL_EC.crl\",\n        \"http://serverName:8028/crl/CRL_EC.crl\"\n      ]\n    }\n  ]\n}\n```\n"
@@ -3248,7 +3244,7 @@ paths:
     post:
       summary: Create CRL
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: createCRL
       requestBody:
         description: parameters for createCRL
@@ -3298,7 +3294,7 @@ paths:
     post:
       summary: Get the certificates of the CA
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: getCACertificates
       parameters:
         - in: header
@@ -3341,7 +3337,7 @@ paths:
     post:
       summary: Get the certificate chain of CA
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: getChainCertificateCA
       parameters:
         - in: header
@@ -3384,7 +3380,7 @@ paths:
     post:
       summary: Get CA Configuration settings
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: getCAConfiguration
       parameters:
         - in: header
@@ -3427,7 +3423,7 @@ paths:
     post:
       summary: Get CRLs
       tags:
-      - v1 - Certificate Management
+      - Certificate Management
       operationId: getCRLs
       parameters:
       - in: header
@@ -3470,7 +3466,7 @@ paths:
     post:
       summary: Restore CA Certificate by importing PKCS12 file
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: importCACertificate
       requestBody:
         description: parameters for importCertificate.
@@ -3520,7 +3516,7 @@ paths:
     post:
       summary: Issue CRL
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: issueCRL
       requestBody:
         description: parameters for issueCRL
@@ -3570,7 +3566,7 @@ paths:
     post:
       summary: Revoke Certificate
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: revokeCACertificate
       requestBody:
         description: parameters for revokeCertificate
@@ -3620,7 +3616,7 @@ paths:
     post:
       summary: Update CA Configuration settings
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: updateCAConfiguration
       requestBody:
         description: parameters for updateCAConfiguration
@@ -3670,7 +3666,7 @@ paths:
     post:
       summary: Validate the certificate
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: validateCACertificate
       requestBody:
         description: |-
@@ -3724,7 +3720,7 @@ paths:
     post:
       summary: Update CRL
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: updateCRL
       requestBody:
         description: parameters for updateCRL
@@ -3774,7 +3770,7 @@ paths:
     post:
       summary: Create the SAS Service Object
       tags:
-        - v1 - Certificate Management
+        - Certificate Management
       operationId: createSASServiceObject
       requestBody:
         description: parameters for createSASServiceObject
@@ -3824,7 +3820,7 @@ paths:
     post:
       summary: Get the NCP Certificates
       tags:
-        - v1 - Enhanced Background Authentication
+        - Enhanced Background Authentication
       operationId: getNCPCertificates
       requestBody:
         description: parameters for getNCPCertificates
@@ -3874,7 +3870,7 @@ paths:
     post:
       summary: Revoke the NCP Certificates
       tags:
-        - v1 - Enhanced Background Authentication
+        - Enhanced Background Authentication
       operationId: revokeNCPCertificate
       requestBody:
         description: parameters for revokeNCPCertificate
@@ -3924,7 +3920,7 @@ paths:
     post:
       summary: Get the UAP Certificates
       tags:
-        - v1 - Enhanced Background Authentication
+        - Enhanced Background Authentication
       operationId: getUAPCACertificate
       requestBody:
         description: parameters for getUAPCACertificate
@@ -3974,7 +3970,7 @@ paths:
     post:
       summary: Get the UAP CSR Certificates
       tags:
-        - v1 - Enhanced Background Authentication
+        - Enhanced Background Authentication
       operationId: getUAPCSRCertificate
       requestBody:
         description: parameters for getUAPCSRCertificate
@@ -4024,7 +4020,7 @@ paths:
     post:
       summary: Approve the UAP CSR Certificates
       tags:
-        - v1 - Enhanced Background Authentication
+        - Enhanced Background Authentication
       operationId: approveUAPCSRCertificate
       requestBody:
         description: parameters for approveUAPCSRCertificate
@@ -4074,7 +4070,7 @@ paths:
     post:
       summary: Renew EBA Certificate
       tags:
-        - v1 - Enhanced Background Authentication
+        - Enhanced Background Authentication
       operationId: renewEBACertificate
       requestBody:
         description: Parameters for renewEBACertificate
