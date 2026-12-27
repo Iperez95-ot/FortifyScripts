@@ -77,7 +77,7 @@ REGISTRY_PASSWORD=                                                      # Privat
 
 The values are at the discretion of each user.
 
-```makefile
+```env
 # Defines the variables
 MYSQL_IMAGE_NAME=                 # MySQL Docker Image name
 MYSQL_IMAGE_TAG=                  # MySQL Docker Image tag
