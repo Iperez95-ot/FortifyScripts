@@ -54,7 +54,7 @@ pip install requests python-dotenv termcolor
 
 The values are at the discretion of each user.
 
-```makefile
+```env
 FORTIFY_SSC_API_URL=""     # Base URL for Fortify SSC REST API 
 OUTPUT_LOG_FILE_PATH=""    # Full path to the log file where execution details will be written
 ```
