@@ -166,7 +166,7 @@ chmod +x edirectory_api_docker_container_destroyer.sh
 
 The values are at the discretion of each user.
 
-```makefile
+```env
 # Defines the variables
 EDIRECTORY_API_VERSION=                                                      # EDirectory API version to deploy on a container
 EDIRECTORY_VERSION=                                                          # EDirectory version deployed on a Docker Container
@@ -205,7 +205,7 @@ EDIRECTORY_API_SWAGGER_URL=                                                  # E
 
 The values are at the discretion of each user.
 
-```makefile
+```env
 # Defines the variables
 EDIRECTORY_API_VERSION=                                                      # EDirectory API version to deployed on a container
 EDIRECTORY_API_VERSION_FULL=                                                 # EDirectory API version number without dots
