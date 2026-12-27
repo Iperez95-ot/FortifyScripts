@@ -144,7 +144,7 @@ chmod +x edirectory_api_docker_container_destroyer.sh
 ./edirectory_api_docker_container_destroyer.sh
 ```
 
-### 🪄 Steps Performed
+### 📋 Steps Performed
 
 1. Stop and remove containers.
 2. Delete certificate and basic authentication files.
@@ -196,7 +196,7 @@ Based on a comparison between the v1.9.0, 25.2, 25.4 (olderS) and v26.1 (newer) 
 
 The values are at the discretion of each user.
 
-```makefile
+```env
 # Defines the variables
 EDIRECTORY_API_VERSION=                                                      # EDirectory API version to deploy on a container
 EDIRECTORY_VERSION=                                                          # EDirectory version deployed on a Docker Container
@@ -235,7 +235,7 @@ EDIRECTORY_API_SWAGGER_URL=                                                  # E
 
 The values are at the discretion of each user.
 
-```makefile
+```env
 # Defines the variables
 EDIRECTORY_API_VERSION=                                                      # EDirectory API version to deployed on a container
 EDIRECTORY_API_VERSION_FULL=                                                 # EDirectory API version number without dots
