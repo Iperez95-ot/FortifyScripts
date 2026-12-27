@@ -42,7 +42,7 @@ The script performs the following operations:
 
 The values are at the discretion of each user.
 
-```makefile
+```env
 MYSQL_HOST=                                     # Hostname of the host machine running the MySQL Docker Container
 MYSQL_PORT=                                     # Port of the MySQL Docker Container (e.g., 3306)
 MYSQL_IMAGE_NAME=                               # MySQL Docker Image name (e.g., mysql)
