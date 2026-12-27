@@ -1,6 +1,6 @@
 openapi: 3.0.0
 info:
-  version: 25.4
+  version: '25.4'
   title: eDirectory API REST
   description: "\nThis document provides the list of all endpoints and their JSON request/response details of eDirectory REST API. eDirectory REST API (eDirAPI) is JSON format based ldap access application programming Interface(API) that uses HTTP(s) requests to perform ldap operations. REST is architectural style for distributed hypermedia systems. Using these APIs, web application can provide customized secure access to ldap directory. Users can view and manipulate users, groups, objects.\n\n\n\nFor connecting with eDirAPI in headless mode, make sure you have http redirects based on location header enabled.\n\nFor using REST endpoints, the following endpoints must be called beforehand in given order:-\n\n\n\n1. Create session for eDirAPI using the /session endpoint with HTTP POST request (refer to POST /session call in Session section). Please note that tree name is removed in URLs for all the session endpoints (e.g., https://10.10.10.10:9000/eDirAPI/v1/session). It will send session cookie named \"RSESSIONID\" which is required for further communication with eDirAPI.\n\nEx:- \n\nPOST request to https://{HostName}:{PortName}/eDirAPI/v1/session\n\nPOST request to https://10.10.10.10:9000/eDirAPI/v1/session\n\nHeaders:-\n\n          Content-Type: application/json\n          Origin: https://10.10.10.10:9000\n\nBody:- \n\n    {\"dn\":\"cn=admin,o=novell\",\"password\":\"novell\",\"ldapserver\":\"10.10.10.10:636\"}\n\nOn successful creation response code of 200 is returned along with RSESSIONID cookie.\n\nNote:- Make sure you capture the RSESSIONID cookie which is returned as response to this request and set this cookie for further requests.\n\n\n\n2. Get the anti CSRF Token (refer to GET /getanticsrftoken call in AntiCsrfToken section). The token value returned in the response should be included as X-CSRF-Token header value in further calls to eDirAPI.\n\nGET request to https://{HostName}:{PortName}/eDirAPI/v1/{TreeName}/getanticsrftoken\n\n\n\n3. For further requests, make sure to set the X-CSRF-Token header with the value you were given when you made the /getanticsrftoken GET request.\n\nEx:-\n\nGET request to https://{HostName}:{PortName)/eDirAPI/v1/{TreeName)/rbs/GetUserAssociatedTasks\n\nHeaders:- \n\n          X-CSRF-Token: pU8TxA25D2vIet4Be5qyM4cK\n          Cookie: RSESSIONID=MPLcFGmSIQEP5IQbrsKIEkT5lX4Vbuyvv-iEXI1OsXw=\n\nNOTE: The treename parameter is case sensitive.\n\n"
   license:
@@ -8,6 +8,31 @@ info:
 servers:
   - url: 'https://edir.api.ldap.fortifynacho.com.ar:9444/eDirAPI/v1'
     description: Base URL where the proxied REST API calls will be hosted
+tags:
+  - name: Initialize
+    description: API Discovery and entry point
+  - name: Session
+    description: User login, logout, and session validation
+  - name: AntiCsrfToken
+    description: Security token generation
+  - name: Syntaxes
+    description: Metadata operations for LDAP Syntaxes
+  - name: Attributes
+    description: Metadata operations for LDAP Attributes
+  - name: ObjectClasses
+    description: Metadata operations for LDAP Object Classes
+  - name: Search
+    description: Advanced LDAP and VLV search operations
+  - name: Resource Management
+    description: CRUD operations for directory objects
+  - name: Partition And Replica
+    description: Management of eDirectory partitions and replicas
+  - name: Certificate Management
+    description: PKI, CA, and SSL certificate operations
+  - name: Enhanced Background Authentication
+    description: EBA and NCP certificate security operations
+  - name: LDAP Configuration
+    description: LDAP server configuration operations (refresh)
 paths:
   /:
     get:
@@ -15,6 +40,9 @@ paths:
       tags:
         - Initialize
       operationId: initialize
+      servers:
+        - url: 'https://edir.api.ldap.fortifynacho.com.ar:9444/eDirAPI'
+          description: Endpoint that redirects to the Root API endpoint on eDirAPI
       security:
         - cookieAuth: []
       parameters:
@@ -45,7 +73,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /schema/syntaxes:
+  /ot-tree/schema/syntaxes:
     get:
       summary: List all Syntaxes
       tags:
@@ -81,7 +109,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  '/schema/syntaxes/{id}':
+  '/ot-tree/schema/syntaxes/{id}':
     get:
       summary: 'List syntax referred by {id}'
       tags:
@@ -126,7 +154,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /schema/attributes:
+  /ot-tree/schema/attributes:
     get:
       summary: List all attributes
       tags:
@@ -213,7 +241,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  '/schema/attributes/{name}':
+  '/ot-tree/schema/attributes/{name}':
     get:
       summary: 'Get attribute definition defined by {name}'
       tags:
@@ -303,7 +331,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /schema/objectClasses:
+  /ot-tree/schema/objectClasses:
     get:
       summary: List all objectClasses
       tags:
@@ -441,7 +469,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  '/schema/objectClasses/{name}':
+  '/ot-tree/schema/objectClasses/{name}':
     get:
       summary: 'Get an ObjectClass definition specified by {name}'
       tags:
@@ -655,7 +683,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  '/getanticsrftoken':
+  '/ot-tree/getanticsrftoken':
     get:
       summary: Generate the aticsrftoken and provide the Generated token in the header name "X-CSRF-Token" for the next requests. Call this endpoint once just after session creation.
       tags:
@@ -683,7 +711,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  '/{base DN}/search':
+  '/ot-tree/{base DN}/search':
     post:
       summary: Create a search request. Note that in case of tree root as the base, just use '/search' without any extra empty '/' characters in the url. Ex:- 'https://10.10.10.10:9000/eDirAPI/v1/{treename}/search' for root search, 'https://10.10.10.10:9000/eDirAPI/v1/{treename}/{dn}/search' for base dn search.
       tags:
@@ -744,7 +772,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  '/{base DN}/vlvSearch':
+  '/ot-tree/{base DN}/vlvSearch':
     post:
       summary: Create a vlv search request. Note that in case of tree root as the base, /vlvSearch should be used.
       tags:
@@ -805,7 +833,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  '/{resource DN}/':
+  '/ot-tree/{resource DN}/':
     get:
       summary: List children of objects under resource DN
       tags:
@@ -856,7 +884,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  '/{container DN}':
+  '/ot-tree/{container DN}':
     post:
       summary: Create an entry
       tags:
@@ -915,7 +943,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  '/{resource DN}':
+  '/ot-tree/{resource DN}':
     get:
       summary: 'Get an object referred to by resource DN'
       tags:
@@ -1063,7 +1091,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  '/move':
+  '/ot-tree/move':
     post:
       summary: 'Moves, renames and/or copies an entry'
       tags:
@@ -1113,7 +1141,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MoveResponse'
-  '/{resource DN}/compare':
+  '/ot-tree/{resource DN}/compare':
     post:
       summary: 'Compares the value(s) of given attribute of a dn'
       tags:
@@ -1166,7 +1194,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  '/{resource DN}/privileges':
+  '/ot-tree/{resource DN}/privileges':
     post:
       summary: Get the privileges list of trustee DN for the resource DN for a given set of attributes
       tags:
@@ -1229,7 +1257,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  '/{partition DN}/splitPartition':
+  '/ot-tree/{partition DN}/splitPartition':
     post:
       summary: Split the Partitons rooted at DN from  parent partition
       tags:
@@ -1286,7 +1314,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  '/{partition DN}/mergePartitions':
+  '/ot-tree/{partition DN}/mergePartitions':
     post:
       summary: Merge the Partitons rooted at DN with parent partition
       tags:
@@ -1343,7 +1371,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  '/{partition DN}/addReplica':
+  '/ot-tree/{partition DN}/addReplica':
     post:
       summary: Add Replica
       tags:
@@ -1407,7 +1435,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  '/{partition DN}/changeReplica':
+  '/ot-tree/{partition DN}/changeReplica':
     post:
       summary: Change the type of Replica to the new type specifies by replica type
       tags:
@@ -1471,7 +1499,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  '/{partition DN}/removeReplica':
+  '/ot-tree/{partition DN}/removeReplica':
     post:
       summary: Remove the present  Replica
       tags:
@@ -1535,7 +1563,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  '/{partition DN}/getReplicaInfo':
+  '/ot-tree/{partition DN}/getReplicaInfo':
     post:
       summary: Get the  Replica Information
       tags:
@@ -1603,7 +1631,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  '/{server DN}/listReplicas':
+  '/ot-tree/{server DN}/listReplicas':
     get:
       summary: List Of Replica that reside on specific server
       tags:
@@ -1657,7 +1685,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  '/{server DN}/setReplicaFilter':
+  '/ot-tree/{server DN}/setReplicaFilter':
     post:
       summary: Set the Filter on the server
       tags:
@@ -1714,7 +1742,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  '/{server DN}/getReplicaFilter':
+  '/ot-tree/{server DN}/getReplicaFilter':
     get:
       summary: get the filter Replica details on that server
       tags:
@@ -1769,7 +1797,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
   
-  '/prSyncUpdate':
+  '/ot-tree/prSyncUpdate':
       post:
         summary: Update prSync on given objects
         tags:
@@ -1826,7 +1854,7 @@ paths:
                   $ref: "#/components/schemas/Error"
   
   
-  '/{resource DN}/passwordModify':
+  '/ot-tree/{resource DN}/passwordModify':
     post:
       summary: LDAP Password Modify Extended Operation
       tags:
@@ -1895,7 +1923,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  '/{server DN}/triggerLimber':
+  '/ot-tree/{server DN}/triggerLimber':
     post:
       summary: Trigger Limber background process on the server DN
       tags:
@@ -1954,7 +1982,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  "/pki/serverCertificates/createCertificate":
+  "/ot-tree/pki/serverCertificates/createCertificate":
     post:
       summary: Create the Server Certificate
       tags:
@@ -2004,7 +2032,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/serverCertificates/importCertificate":
+  "/ot-tree/pki/serverCertificates/importCertificate":
     post:
       summary: Create the Server Certificate with import method
       tags:
@@ -2054,7 +2082,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/serverCertificates/backupCertificate":
+  "/ot-tree/pki/serverCertificates/backupCertificate":
     post:
       summary: Backup the server certificate
       tags:
@@ -2104,7 +2132,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/serverCertificates/exportCertificate":
+  "/ot-tree/pki/serverCertificates/exportCertificate":
     post:
       summary: Export the server certificate
       tags:
@@ -2154,7 +2182,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/serverCertificates/decodeCSR":
+  "/ot-tree/pki/serverCertificates/decodeCSR":
     post:
       summary: Decode the Certificate
       tags:
@@ -2204,7 +2232,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/serverCertificates/getCertificates":
+  "/ot-tree/pki/serverCertificates/getCertificates":
     post:
       summary: Get the server certificate
       tags:
@@ -2254,7 +2282,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/serverCertificates/getChain":
+  "/ot-tree/pki/serverCertificates/getChain":
     post:
       summary: Get the chain certificate
       tags:
@@ -2304,7 +2332,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/serverCertificates/getCSR":
+  "/ot-tree/pki/serverCertificates/getCSR":
     post:
       summary: Get the CSR(Certificate Signing Request)
       tags:
@@ -2354,7 +2382,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/serverCertificates/replaceCertificate":
+  "/ot-tree/pki/serverCertificates/replaceCertificate":
     post:
       summary: Replace the server certificate
       tags:
@@ -2404,7 +2432,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/serverCertificates/revokeCertificate":
+  "/ot-tree/pki/serverCertificates/revokeCertificate":
     post:
       summary: Revoke the server certificate
       tags:
@@ -2454,7 +2482,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/serverCertificates/validateCertificate":
+  "/ot-tree/pki/serverCertificates/validateCertificate":
     post:
       summary: Validate the server certificate
       tags:
@@ -2504,7 +2532,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/serverCertificates/issueCertificate":
+  "/ot-tree/pki/serverCertificates/issueCertificate":
     post:
       summary: Issue the certificate using CSR
       tags:
@@ -2554,7 +2582,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/userCertificates/createCertificate":
+  "/ot-tree/pki/userCertificates/createCertificate":
     post:
       summary: Create the user Certificate
       tags:
@@ -2604,7 +2632,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/userCertificates/backupCertificate":
+  "/ot-tree/pki/userCertificates/backupCertificate":
     post:
       summary: Backup the user certificate
       tags:
@@ -2654,7 +2682,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/userCertificates/exportCertificate":
+  "/ot-tree/pki/userCertificates/exportCertificate":
     post:
       summary: Export the user certificate
       tags:
@@ -2704,7 +2732,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/userCertificates/getCertificates":
+  "/ot-tree/pki/userCertificates/getCertificates":
     post:
       summary: Get the user certificate
       tags:
@@ -2754,7 +2782,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/userCertificates/importCertificate":
+  "/ot-tree/pki/userCertificates/importCertificate":
     post:
       summary: Create the User Certificate with import method
       tags:
@@ -2804,7 +2832,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/userCertificates/revokeCertificate":
+  "/ot-tree/pki/userCertificates/revokeCertificate":
     post:
       summary: Revoke the user certificate
       tags:
@@ -2854,7 +2882,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/userCertificates/validateCertificate":
+  "/ot-tree/pki/userCertificates/validateCertificate":
     post:
       summary: Validate the user certificate
       tags:
@@ -2904,7 +2932,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/trustedRootCertificates/getCertificates":
+  "/ot-tree/pki/trustedRootCertificates/getCertificates":
     post:
       summary: Get the trustedRoot certificate
       tags:
@@ -2954,7 +2982,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/trustedRootCertificates/validateCertificate":
+  "/ot-tree/pki/trustedRootCertificates/validateCertificate":
     post:
       summary: Get the trustedRoot certificate
       tags:
@@ -3004,7 +3032,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/certificateAuthority/backupCertificate":
+  "/ot-tree/pki/certificateAuthority/backupCertificate":
     post:
       summary: Backup an existing CA certificate into a PKCS12 file
       tags:
@@ -3054,7 +3082,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/certificateAuthority/createCertificateAuthority":
+  "/ot-tree/pki/certificateAuthority/createCertificateAuthority":
     post:
       summary: Create Certificate Authority
       tags:
@@ -3104,7 +3132,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/certificateAuthority/createCRL":
+  "/ot-tree/pki/certificateAuthority/createCRL":
     post:
       summary: Create CRL
       tags:
@@ -3154,7 +3182,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/certificateAuthority/getCertificates":
+  "/ot-tree/pki/certificateAuthority/getCertificates":
     post:
       summary: Get the certificates  of the CA
       tags:
@@ -3197,7 +3225,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/certificateAuthority/getChain":
+  "/ot-tree/pki/certificateAuthority/getChain":
     post:
       summary: Get the certificate chain of CA
       tags:
@@ -3240,7 +3268,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/certificateAuthority/getCAConfiguration":
+  "/ot-tree/pki/certificateAuthority/getCAConfiguration":
     post:
       summary: Get CA Configuration settings
       tags:
@@ -3283,7 +3311,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/certificateAuthority/getCRLs":
+  "/ot-tree/pki/certificateAuthority/getCRLs":
     post:
       summary: Get CRLs
       tags:
@@ -3326,7 +3354,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/certificateAuthority/importCertificate":
+  "/ot-tree/pki/certificateAuthority/importCertificate":
     post:
       summary: Restore CA Certificate by importing PKCS12 file
       tags:
@@ -3376,7 +3404,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/certificateAuthority/issueCRL":
+  "/ot-tree/pki/certificateAuthority/issueCRL":
     post:
       summary: Issue CRL
       tags:
@@ -3426,7 +3454,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/certificateAuthority/revokeCertificate":
+  "/ot-tree/pki/certificateAuthority/revokeCertificate":
     post:
       summary: Revoke Certificate
       tags:
@@ -3476,7 +3504,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/certificateAuthority/updateCAConfiguration":
+  "/ot-tree/pki/certificateAuthority/updateCAConfiguration":
     post:
       summary: Update CA Configuration settings
       tags:
@@ -3526,7 +3554,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/certificateAuthority/validateCertificate":
+  "/ot-tree/pki/certificateAuthority/validateCertificate":
     post:
       summary: Validate the certificate
       tags:
@@ -3580,7 +3608,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/certificateAuthority/updateCRL":
+  "/ot-tree/pki/certificateAuthority/updateCRL":
     post:
       summary: Update CRL
       tags:
@@ -3630,7 +3658,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/pki/createSASServiceObject":
+  "/ot-tree/pki/createSASServiceObject":
     post:
       summary: Create the SAS Service Object
       tags:
@@ -3680,7 +3708,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/eba/getNCPCertificates":
+  "/ot-tree/eba/getNCPCertificates":
     post:
       summary: Get the NCP Certificates
       tags:
@@ -3730,7 +3758,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/eba/revokeNCPCertificate":
+  "/ot-tree/eba/revokeNCPCertificate":
     post:
       summary: Revoke the NCP Certificates
       tags:
@@ -3780,7 +3808,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/eba/getUAPCACertificate":
+  "/ot-tree/eba/getUAPCACertificate":
     post:
       summary: Get the UAP Certificates
       tags:
@@ -3830,7 +3858,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/eba/getUAPCSRCertificate":
+  "/ot-tree/eba/getUAPCSRCertificate":
     post:
       summary: Get the UAP CSR Certificates
       tags:
@@ -3880,7 +3908,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  "/eba/approveUAPCSRCertificate":
+  "/ot-tree/eba/approveUAPCSRCertificate":
     post:
       summary: Approve the UAP CSR Certificates
       tags:
@@ -3931,7 +3959,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
 
-  "/eba/renewEBACACertificate":
+  "/ot-tree/eba/renewEBACACertificate":
     post:
       summary: Renew EBA CA Certificate
       tags:
@@ -3980,7 +4008,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
 
-  "/ldap/refresh":
+  "/ot-tree/ldap/refresh":
       post:
         summary: Refresh LDAP server (Not applicable for TLS Configuration)
         tags:
