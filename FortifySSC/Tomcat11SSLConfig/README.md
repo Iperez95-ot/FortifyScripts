@@ -37,7 +37,7 @@ Tomcat9SSLConfig/
 
 The values are at the discretion of each user.
 
-```makefile
+```env
 CERTIFICATES_DIR=                                 # Directory where the certificate files for Fortify SSC are stored
 APP_PROPERTIES_FILE=                              # Directory where the app.properties file from Fortify SSC is stored
 SCRIPT_DIR=                                       # Directory where this script is stored
