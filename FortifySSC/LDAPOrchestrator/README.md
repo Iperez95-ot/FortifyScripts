@@ -60,7 +60,7 @@ Each orchestrator loads a `.env` file from the **current working directory** (`i
 
 The values are at the discretion of each user.
 
-```makefile
+```env
 BASE_DIR=""    # Base directory containing the LDAPDockerContainer and FortifySSCAPIScripts folders.
 LOG_FILE=""    # Path to the log file where the orchestrator execution output will be saved.
 ```
@@ -69,7 +69,7 @@ LOG_FILE=""    # Path to the log file where the orchestrator execution output wi
 
 The values are at the discretion of each user.
 
-```makefile
+```env
 # Defines the local variables used in the script
 BASE_DIR=""    # Base directory containing the LDAPDockerContainer and FortifySSCAPIScripts folders.
 LOG_FILE=""    # Path to the log file where the orchestrator execution output will be saved.
