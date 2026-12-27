@@ -46,7 +46,7 @@ pip install requests python-dotenv termcolor
 
 The values are at the discretion of each user.
 
-```makefile
+```env
 FORTIFY_SSC_DEFAULT_ADMIN_USER=               # Fortify SSC Default admin user
 FORTIFY_SSC_DEFAULT_ADMIN_USER_PASSWORD=      # Fortify SSC Default admin user password
 FORTIFY_SSC_API_URL=                          # Fortify SSC API URL
