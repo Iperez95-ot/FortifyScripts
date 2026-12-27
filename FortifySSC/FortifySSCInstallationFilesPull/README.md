@@ -31,7 +31,7 @@ Before running the script, create a `.env` file in the same directory as the scr
 
 The values are at the discretion of each user.
 
-```makefile
+```env
 FORTIFY_SSC_VERSION=                     # Fortify SSC version to be installed and backed up
 FORTIFY_SSC_BACKUP_DIR=                  # Back Up directory where Fortify SSC version 23.2 files will be stored
 FORTIFY_SSC_INSTALLATION_DIR=            # Installation directory where Fortify SSC version 23.2 files will be installed    
