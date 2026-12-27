@@ -48,7 +48,7 @@ Removes all MySQL components created for Fortify SSC database.
 
 The values are at the discretion of each user.
 
-```makefile
+```env
 # Defines the variables
 FORTIFY_SSC_VERSION=                                                    # Current Fortify SSC version in use
 MYSQL_HOST=                                                             # Hostname of the host machine running the MySQL Docker Container
