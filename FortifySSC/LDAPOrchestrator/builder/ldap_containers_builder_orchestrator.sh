@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Script that Orchestrates the Deployment of the LDAP services (eDirectory Application, eDirectory API and IdentityConsole)
-# and their integration with OpenText Application Security (Fortify Software Security Center)
+# versions 25.2, 25.4, 26.1 and beyond and their integration with OpenText Application Security (Fortify Software Security Center)
 
 # Exits immediately if a command exits with a non-zero status
 set -e
