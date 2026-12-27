@@ -50,7 +50,7 @@ The values are at the discretion of each user.
 
 Example:
 
-```makefile
+```env
 # Docker Hub Credentials
 DOCKER_HUB_USER=mydockerhubuser
 DOCKER_HUB_TOKEN=mydockerhubtoken
