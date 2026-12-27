@@ -132,7 +132,7 @@ chmod +x identityconsole_docker_container_destroyer.sh
 
 ## 📄 .env file used to use on the Identity Console Appllication Docker Container Builder script (generic example)
 
-```makefile
+```env
 # Defines the variables
 IDENTITYCONSOLE_VERSION=                                                     # IdentityConsole version to deploy on a container
 EDIRECTORY_VERSION=                                                          # EDirectory version using
@@ -161,7 +161,7 @@ IDENTITYCONSOLE_EDIRECTORY_DEFAULT_PFX_FILE=                                 # I
 
 ## 📄 .env file used to use on the Identity Console Appllication Docker Container Destroyer script (generic example)
 
-```makefile
+```env
 # Defines the variables
 IDENTITYCONSOLE_VERSION=                                                          # IdentityConsole version to deployed on a container    
 IDENTITYCONSOLE_VERSION_FULL=                                                     # IdentityConsole version number without dots
