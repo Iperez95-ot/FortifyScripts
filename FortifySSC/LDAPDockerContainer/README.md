@@ -85,12 +85,12 @@ LDAPDockerContainer/
    - **OpenText eDirectory (NetIQ) API (BackEnd & Swagger UI Documentation)**.
 
 6. Run the deployment scripts in the following order:
-   ```makefile
+   ```env
    flow:
 	   edirectory_build_script -> identityconsole_build_script -> edirectory_api_build_script
    ```
 7. Run the destory scripts in the following order:
-   ```makefile
+   ```env
    flow:
 	   edirectory_api_destroy_script -> indentityconsole_destroy_script -> edirectory_destroy_script
    ```
