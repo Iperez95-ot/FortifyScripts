@@ -113,7 +113,7 @@ chmod +x edirectory_api_docker_container_builder.sh
 ./edirectory_api_docker_container_builder.sh
 ```
 
-### 🪄 Steps Performed
+### 📋 Steps Performed
 
 1. Load variables from `.env`.
 2. Extracts and install SSL certificates.
