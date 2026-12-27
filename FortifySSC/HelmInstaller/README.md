@@ -30,7 +30,7 @@ You can define optional variables in the `.env` file to customize the installati
 
 The values are at the discretion of each user.
 
-```makefile
+```env
 # .env example
 HELM_STANDARD_DIRECTORY=/usr/local/bin/helm        # Helm installation directory
 ```
