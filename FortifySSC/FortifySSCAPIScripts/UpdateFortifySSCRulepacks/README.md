@@ -47,7 +47,7 @@ Creates a `.env` file in the **same directory** where you run the script:
 
 The values are at the discretion of each user.
 
-```makefile
+```env
 FORTIFY_SSC_DEFAULT_ADMIN_USER=            # Fortify SSC local Admin user (used for HTTP Basic Auth on token creation/deletion)
 FORTIFY_SSC_DEFAULT_ADMIN_USER_PASSWORD=   # Fortify SSC local Admin password (used for HTTP Basic Auth on token creation/deletion)
 FORTIFY_SSC_API_URL=                       # Fortify SSC REST API v1 Base URL (no trailing slash)
