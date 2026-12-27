@@ -38,7 +38,7 @@ Tomcat101Installer/
 
 The values are at the discretion of each user.
 
-  ```makefile
+  ```env
   HOME_DIR=/path/to/home               # Home Back Up files directory of the Fortify SSC server
   FORTIFY_SSC_DIR=/path/to/fortify     # Binary files directory of the Fortify SSC server 
   ```
