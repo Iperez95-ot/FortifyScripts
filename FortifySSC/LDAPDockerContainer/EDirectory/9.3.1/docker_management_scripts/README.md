@@ -158,7 +158,7 @@ chmod +x edirectory_docker_container_destroyer.sh
 
 The values are at the discretion of each user.
 
-```makefile
+```env
 # Defines the variables
 EDIRECTORY_VERSION=                                               # EDirectory version to deploy on a container
 EDIRECTORY_VERSION_FULL=                                          # EDirectory version number without dots
@@ -212,7 +212,7 @@ EDIRECTORY_CERTIFICATE_SUBJECT=                                   # Subject valu
 
 The values are at the discretion of each user.
 
-```makefile
+```env
 # Defines the variables
 EDIRECTORY_VERSION=                                               # EDirectory version to deployed on a container
 EDIRECTORY_VERSION_FULL=                                          # EDirectory version number without dots
